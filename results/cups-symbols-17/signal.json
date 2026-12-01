@@ -1,0 +1,18 @@
+{
+  "updates": 1024,
+  "questions": 4096,
+  "informative_questions": 455,
+  "zero_advantage_updates": 794,
+  "last_informative_update": 256,
+  "trailing_zero_advantage_updates": 768,
+  "sources": [
+    "2026-12-01T03-31-22.948+00-00_cups-symbols-17--train.jsonl.gz",
+    "2026-12-01T03-41-21.253+00-00-recovered_cups-symbols-17--train.jsonl.gz",
+    "2026-12-01T03-41-21.253+00-00_cups-symbols-17--train.jsonl.gz",
+    "2026-12-01T05-33-31.345+00-00_cups-symbols-17--train.jsonl.gz"
+  ],
+  "incomplete_interrupted_segments": [
+    "2026-12-01T03-41-21.253+00-00_cups-symbols-17--train.jsonl.gz"
+  ],
+  "training_finished": "2026-12-01T05:45:54.346+00:00"
+}

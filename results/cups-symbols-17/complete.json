@@ -1,0 +1,14 @@
+{
+  "spec": {
+    "run": "cups-symbols-17",
+    "arm": "symbols",
+    "task": "cups",
+    "seed": 17,
+    "initial": null,
+    "delayed": false,
+    "warm": null,
+    "updates": 1024
+  },
+  "finished": "2026-12-01T05:45:54.346+00:00",
+  "trainable_parameters": 1179648
+}

@@ -19,5 +19,7 @@ Configuration as executed
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | cups-symbols-17 | valid-00000 | 128 | 24.22 | 23.44 | — | — | 0.78 | -3.91 to 6.25 |
 | cups-symbols-17 | valid-00512 | 128 | 25.00 | 25.00 | — | — | 0.00 | 0.00 to 0.00 |
+| cups-symbols-17 | valid-00768 | 128 | 25.00 | 25.00 | — | — | 0.00 | 0.00 to 0.00 |
+| cups-symbols-17 | valid-01024 | 128 | 25.00 | 25.00 | — | — | 0.00 | 0.00 to 0.00 |
 
 [Raw measurements](../../../results/cups-symbols-17)

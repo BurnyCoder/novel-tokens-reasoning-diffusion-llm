@@ -9,3 +9,5 @@ cups-init-17 on test-cups produced 4096 distinct scratchpads. Its most frequent 
 ## cups-symbols-17
 
 Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 455 had both a correct and an incorrect rollout. The last 768 optimizer updates had zero leave-one-out advantage in every group.
