@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01T16:39:45.233+00:00",
-  "status": "Current stage: cups-warm-text-17-rl--test-cups.",
+  "updated": "2026-12-01T16:51:32.019+00:00",
+  "status": "Current stage: cups-warm-distill-17--train. Update 256 of 256.",
   "runs": [
     {
       "id": "cups-init-17",
@@ -2319,6 +2319,318 @@
         },
         "distinct_traces": 128,
         "donor_answer_changes": 26
+      }
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "stage": "valid-00000",
+      "arm": "symbols",
+      "seed": 17,
+      "task": "cups",
+      "split": "valid",
+      "n": 128,
+      "independent_groups": 128,
+      "accuracy": 0.2421875,
+      "donor_accuracy": 0.234375,
+      "delta": 0.0078125,
+      "ci": [
+        -0.0390625,
+        0.0625
+      ],
+      "verdict": "inconclusive",
+      "novel_rate": 1.0,
+      "novel_mass": 1.0,
+      "conditions": {
+        "intact": 0.2421875,
+        "donor": 0.234375
+      },
+      "condition_n": {
+        "intact": 128,
+        "donor": 128
+      },
+      "cf_accuracy": null,
+      "same_accuracy": null,
+      "raw": "valid-00000.jsonl.gz",
+      "symbol_counts": {
+        "<|z00|>": 53,
+        "<|z01|>": 53,
+        "<|z02|>": 3,
+        "<|z03|>": 13,
+        "<|z04|>": 58,
+        "<|z05|>": 25,
+        "<|z06|>": 80,
+        "<|z07|>": 37,
+        "<|z08|>": 3,
+        "<|z09|>": 19,
+        "<|z10|>": 14,
+        "<|z11|>": 70,
+        "<|z12|>": 36,
+        "<|z13|>": 84,
+        "<|z14|>": 19,
+        "<|z15|>": 27,
+        "<|z16|>": 18,
+        "<|z17|>": 19,
+        "<|z18|>": 16,
+        "<|z19|>": 26,
+        "<|z20|>": 32,
+        "<|z21|>": 1,
+        "<|z22|>": 10,
+        "<|z23|>": 22,
+        "<|z24|>": 6,
+        "<|z25|>": 15,
+        "<|z26|>": 14,
+        "<|z27|>": 124,
+        "<|z28|>": 2,
+        "<|z29|>": 43,
+        "<|z30|>": 19,
+        "<|z31|>": 63
+      },
+      "symbol_entropy_bits": 4.501934662529541,
+      "effective_symbols": 22.657780851663524,
+      "sampled": {
+        "n": 128,
+        "answer_counts": {
+          "D": 47,
+          "A": 12,
+          "C": 38,
+          "B": 31
+        },
+        "distinct_traces": 128,
+        "donor_answer_changes": 23
+      }
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "stage": "valid-00128",
+      "arm": "symbols",
+      "seed": 17,
+      "task": "cups",
+      "split": "valid",
+      "n": 128,
+      "independent_groups": 128,
+      "accuracy": 0.234375,
+      "donor_accuracy": 0.234375,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "verdict": "rules out material effect",
+      "novel_rate": 1.0,
+      "novel_mass": 1.0,
+      "conditions": {
+        "intact": 0.234375,
+        "donor": 0.234375
+      },
+      "condition_n": {
+        "intact": 128,
+        "donor": 128
+      },
+      "cf_accuracy": null,
+      "same_accuracy": null,
+      "raw": "valid-00128.jsonl.gz",
+      "symbol_counts": {
+        "<|z00|>": 1024,
+        "<|z01|>": 0,
+        "<|z02|>": 0,
+        "<|z03|>": 0,
+        "<|z04|>": 0,
+        "<|z05|>": 0,
+        "<|z06|>": 0,
+        "<|z07|>": 0,
+        "<|z08|>": 0,
+        "<|z09|>": 0,
+        "<|z10|>": 0,
+        "<|z11|>": 0,
+        "<|z12|>": 0,
+        "<|z13|>": 0,
+        "<|z14|>": 0,
+        "<|z15|>": 0,
+        "<|z16|>": 0,
+        "<|z17|>": 0,
+        "<|z18|>": 0,
+        "<|z19|>": 0,
+        "<|z20|>": 0,
+        "<|z21|>": 0,
+        "<|z22|>": 0,
+        "<|z23|>": 0,
+        "<|z24|>": 0,
+        "<|z25|>": 0,
+        "<|z26|>": 0,
+        "<|z27|>": 0,
+        "<|z28|>": 0,
+        "<|z29|>": 0,
+        "<|z30|>": 0,
+        "<|z31|>": 0
+      },
+      "symbol_entropy_bits": -0.0,
+      "effective_symbols": 1.0,
+      "sampled": {
+        "n": 128,
+        "answer_counts": {
+          "C": 21,
+          "D": 10,
+          "A": 34,
+          "B": 63
+        },
+        "distinct_traces": 1,
+        "donor_answer_changes": 0
+      }
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "stage": "valid-00192",
+      "arm": "symbols",
+      "seed": 17,
+      "task": "cups",
+      "split": "valid",
+      "n": 128,
+      "independent_groups": 128,
+      "accuracy": 0.21875,
+      "donor_accuracy": 0.21875,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "verdict": "rules out material effect",
+      "novel_rate": 1.0,
+      "novel_mass": 1.0,
+      "conditions": {
+        "intact": 0.21875,
+        "donor": 0.21875
+      },
+      "condition_n": {
+        "intact": 128,
+        "donor": 128
+      },
+      "cf_accuracy": null,
+      "same_accuracy": null,
+      "raw": "valid-00192.jsonl.gz",
+      "symbol_counts": {
+        "<|z00|>": 1024,
+        "<|z01|>": 0,
+        "<|z02|>": 0,
+        "<|z03|>": 0,
+        "<|z04|>": 0,
+        "<|z05|>": 0,
+        "<|z06|>": 0,
+        "<|z07|>": 0,
+        "<|z08|>": 0,
+        "<|z09|>": 0,
+        "<|z10|>": 0,
+        "<|z11|>": 0,
+        "<|z12|>": 0,
+        "<|z13|>": 0,
+        "<|z14|>": 0,
+        "<|z15|>": 0,
+        "<|z16|>": 0,
+        "<|z17|>": 0,
+        "<|z18|>": 0,
+        "<|z19|>": 0,
+        "<|z20|>": 0,
+        "<|z21|>": 0,
+        "<|z22|>": 0,
+        "<|z23|>": 0,
+        "<|z24|>": 0,
+        "<|z25|>": 0,
+        "<|z26|>": 0,
+        "<|z27|>": 0,
+        "<|z28|>": 0,
+        "<|z29|>": 0,
+        "<|z30|>": 0,
+        "<|z31|>": 0
+      },
+      "symbol_entropy_bits": -0.0,
+      "effective_symbols": 1.0,
+      "sampled": {
+        "n": 128,
+        "answer_counts": {
+          "D": 47,
+          "A": 24,
+          "B": 29,
+          "C": 28
+        },
+        "distinct_traces": 1,
+        "donor_answer_changes": 0
+      }
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "stage": "valid-00256",
+      "arm": "symbols",
+      "seed": 17,
+      "task": "cups",
+      "split": "valid",
+      "n": 128,
+      "independent_groups": 128,
+      "accuracy": 0.1875,
+      "donor_accuracy": 0.1875,
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "verdict": "rules out material effect",
+      "novel_rate": 1.0,
+      "novel_mass": 1.0,
+      "conditions": {
+        "intact": 0.1875,
+        "donor": 0.1875
+      },
+      "condition_n": {
+        "intact": 128,
+        "donor": 128
+      },
+      "cf_accuracy": null,
+      "same_accuracy": null,
+      "raw": "valid-00256.jsonl.gz",
+      "symbol_counts": {
+        "<|z00|>": 1024,
+        "<|z01|>": 0,
+        "<|z02|>": 0,
+        "<|z03|>": 0,
+        "<|z04|>": 0,
+        "<|z05|>": 0,
+        "<|z06|>": 0,
+        "<|z07|>": 0,
+        "<|z08|>": 0,
+        "<|z09|>": 0,
+        "<|z10|>": 0,
+        "<|z11|>": 0,
+        "<|z12|>": 0,
+        "<|z13|>": 0,
+        "<|z14|>": 0,
+        "<|z15|>": 0,
+        "<|z16|>": 0,
+        "<|z17|>": 0,
+        "<|z18|>": 0,
+        "<|z19|>": 0,
+        "<|z20|>": 0,
+        "<|z21|>": 0,
+        "<|z22|>": 0,
+        "<|z23|>": 0,
+        "<|z24|>": 0,
+        "<|z25|>": 0,
+        "<|z26|>": 0,
+        "<|z27|>": 0,
+        "<|z28|>": 0,
+        "<|z29|>": 0,
+        "<|z30|>": 0,
+        "<|z31|>": 0
+      },
+      "symbol_entropy_bits": -0.0,
+      "effective_symbols": 1.0,
+      "sampled": {
+        "n": 128,
+        "answer_counts": {
+          "D": 31,
+          "A": 45,
+          "B": 31,
+          "C": 21
+        },
+        "distinct_traces": 1,
+        "donor_answer_changes": 0
       }
     },
     {
@@ -62549,6 +62861,1554 @@
       "novel_mass": 0.0,
       "accuracy": 0.2578125,
       "delta": 0.015625
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 0,
+      "accuracy": 0.2421875,
+      "delta": 0.0078125
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 1,
+      "seconds": 2.8999070999998366,
+      "loss": 2.3867913633584976
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 2,
+      "seconds": 2.4211581999988994,
+      "loss": 2.214082583785057
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 3,
+      "seconds": 2.506367499998305,
+      "loss": 2.3664282709360123
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 4,
+      "seconds": 2.5602929000015138,
+      "loss": 2.276391640305519
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 5,
+      "seconds": 2.3088360999972792,
+      "loss": 1.742370642721653
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 6,
+      "seconds": 2.5102798999942024,
+      "loss": 2.1735080927610397
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 7,
+      "seconds": 2.5015862000000197,
+      "loss": 1.2085492461919785
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 8,
+      "seconds": 2.4240804000000935,
+      "loss": 1.6541433706879616
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 9,
+      "seconds": 2.476309500001662,
+      "loss": 1.7794047892093658
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 10,
+      "seconds": 2.4311071999982232,
+      "loss": 1.7736617922782898
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 11,
+      "seconds": 2.4964721000069403,
+      "loss": 1.4440465867519379
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 12,
+      "seconds": 2.5013049999979557,
+      "loss": 1.2088678926229477
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 13,
+      "seconds": 2.165289500000654,
+      "loss": 1.4740509688854218
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 14,
+      "seconds": 2.5578421000027447,
+      "loss": 0.8893638364970684
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 15,
+      "seconds": 2.391462400002638,
+      "loss": 0.8575042560696602
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 16,
+      "seconds": 2.422004599997308,
+      "loss": 0.9810284748673439
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 17,
+      "seconds": 2.4232944999967003,
+      "loss": 1.437233880162239
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 18,
+      "seconds": 2.4185204000023077,
+      "loss": 0.8832919076085091
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 19,
+      "seconds": 2.5095342000058736,
+      "loss": 0.6881313323974609
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 20,
+      "seconds": 2.548996500001522,
+      "loss": 0.8483026959002018
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 21,
+      "seconds": 2.41005320000113,
+      "loss": 0.6068970132619143
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 22,
+      "seconds": 2.2582849000027636,
+      "loss": 0.8434242233633995
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 23,
+      "seconds": 2.4210179000001517,
+      "loss": 0.5594103187322617
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 24,
+      "seconds": 2.4678581999978633,
+      "loss": 0.8986364975571632
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 25,
+      "seconds": 2.28374420000182,
+      "loss": 1.0174720957875252
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 26,
+      "seconds": 2.5383829999991576,
+      "loss": 1.1228590309619904
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 27,
+      "seconds": 2.422637899995607,
+      "loss": 1.0970485508441925
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 28,
+      "seconds": 2.214142400000128,
+      "loss": 0.9041475206613541
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 29,
+      "seconds": 2.4943725999983144,
+      "loss": 0.9638974219560623
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 30,
+      "seconds": 2.4254930000024615,
+      "loss": 1.101838119328022
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 31,
+      "seconds": 2.3247530999942683,
+      "loss": 1.2704311311244965
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 32,
+      "seconds": 2.16740690000006,
+      "loss": 0.8132752757519484
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 33,
+      "seconds": 2.416589499996917,
+      "loss": 0.9990519061684608
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 34,
+      "seconds": 2.432522399998561,
+      "loss": 1.0946473181247711
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 35,
+      "seconds": 2.4925763999999617,
+      "loss": 1.1954027488827705
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 36,
+      "seconds": 2.539494399999967,
+      "loss": 1.7236708104610443
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 37,
+      "seconds": 2.4436659999992116,
+      "loss": 1.45538792014122
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 38,
+      "seconds": 2.891546999999264,
+      "loss": 1.6872002631425858
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 39,
+      "seconds": 2.524512700001651,
+      "loss": 1.1467289105057716
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 40,
+      "seconds": 2.5172793000019738,
+      "loss": 1.4133769795298576
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 41,
+      "seconds": 2.5263854000004358,
+      "loss": 1.5915678441524506
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 42,
+      "seconds": 2.519007999995665,
+      "loss": 1.0516344457864761
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 43,
+      "seconds": 2.516390800003137,
+      "loss": 1.0489438027143478
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 44,
+      "seconds": 2.5976754000002984,
+      "loss": 1.056311845779419
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 45,
+      "seconds": 2.5197120000011637,
+      "loss": 1.250784881412983
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 46,
+      "seconds": 2.6201656999983243,
+      "loss": 0.6960617303848267
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 47,
+      "seconds": 2.4717783000014606,
+      "loss": 0.759542241692543
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 48,
+      "seconds": 2.2862481999982265,
+      "loss": 1.0081547275185585
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 49,
+      "seconds": 2.530804599999101,
+      "loss": 0.9438876062631607
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 50,
+      "seconds": 2.7240210000018124,
+      "loss": 0.5721219424158335
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 51,
+      "seconds": 2.498037099998328,
+      "loss": 0.761060044169426
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 52,
+      "seconds": 2.517591199997696,
+      "loss": 0.3573385616764426
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 53,
+      "seconds": 3.3518605999997817,
+      "loss": 0.4023999832570553
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 54,
+      "seconds": 2.810511299998325,
+      "loss": 0.26258640829473734
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 55,
+      "seconds": 2.611881800003175,
+      "loss": 0.7800115058198571
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 56,
+      "seconds": 2.6220217000009143,
+      "loss": 0.44949011504650116
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 57,
+      "seconds": 2.416897400005837,
+      "loss": 0.555485223652795
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 58,
+      "seconds": 2.6123298999955296,
+      "loss": 0.8983413204550743
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 59,
+      "seconds": 2.456624299993564,
+      "loss": 0.6031212769448757
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 60,
+      "seconds": 2.751985599999898,
+      "loss": 0.20898804999887943
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 61,
+      "seconds": 2.2340972000019974,
+      "loss": 0.23000118788331747
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 62,
+      "seconds": 2.319802300000447,
+      "loss": 0.5376612283289433
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 63,
+      "seconds": 2.4292419999983395,
+      "loss": 0.290953959338367
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 64,
+      "seconds": 2.4181471999982023,
+      "loss": 0.14179482962936163
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 65,
+      "seconds": 2.4209832999986247,
+      "loss": 0.6107600769028068
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 66,
+      "seconds": 2.579984999996668,
+      "loss": 0.27096544578671455
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 67,
+      "seconds": 2.481685300001118,
+      "loss": 0.20645343186333776
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 68,
+      "seconds": 2.596753500001796,
+      "loss": 0.49004822690039873
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 69,
+      "seconds": 2.7498782999973628,
+      "loss": 0.3014826560392976
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 70,
+      "seconds": 2.6133434000003035,
+      "loss": 0.49174322467297316
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 71,
+      "seconds": 2.5470042999950238,
+      "loss": 0.8701960742473602
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 72,
+      "seconds": 2.564620199998899,
+      "loss": 0.27663800586014986
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 73,
+      "seconds": 2.352558999999019,
+      "loss": 0.4568197578191757
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 74,
+      "seconds": 2.5792622000008123,
+      "loss": 0.5720274746417999
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 75,
+      "seconds": 2.5390626000007614,
+      "loss": 0.9604066656902432
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 76,
+      "seconds": 2.716127299994696,
+      "loss": 0.7310652583837509
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 77,
+      "seconds": 2.672268399997847,
+      "loss": 1.1609632670879364
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 78,
+      "seconds": 2.5943416000009165,
+      "loss": 0.8919321224093437
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 79,
+      "seconds": 2.559589299999061,
+      "loss": 0.674027131870389
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 80,
+      "seconds": 2.567102699998941,
+      "loss": 0.6127723902463913
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 81,
+      "seconds": 2.492652499997348,
+      "loss": 0.9799539018422365
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 82,
+      "seconds": 3.2630317000002833,
+      "loss": 0.5506677348166704
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 83,
+      "seconds": 2.5352001000064774,
+      "loss": 0.7323979930952191
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 84,
+      "seconds": 2.6331321000034222,
+      "loss": 0.39385256404057145
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 85,
+      "seconds": 2.632455699997081,
+      "loss": 0.5549339335411787
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 86,
+      "seconds": 2.4745796999995946,
+      "loss": 0.4679891854757443
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 87,
+      "seconds": 2.411554599995725,
+      "loss": 0.46134899865137413
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 88,
+      "seconds": 2.524562099999457,
+      "loss": 0.3309851434023585
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 89,
+      "seconds": 2.445669300002919,
+      "loss": 0.3993015945889056
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 90,
+      "seconds": 2.5541448000003584,
+      "loss": 0.2528499049221864
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 91,
+      "seconds": 2.512958699997398,
+      "loss": 0.3179624751501251
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 92,
+      "seconds": 2.5339773000014247,
+      "loss": 0.34820407727966085
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 93,
+      "seconds": 2.639693299999635,
+      "loss": 0.24700783692969708
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 94,
+      "seconds": 2.7430011999967974,
+      "loss": 0.24597871651349124
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 95,
+      "seconds": 2.3712596999976085,
+      "loss": 0.2021676549084077
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 96,
+      "seconds": 2.2548959999985527,
+      "loss": 0.18081522024658625
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 97,
+      "seconds": 3.188810999999987,
+      "loss": 0.39184344353270717
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 98,
+      "seconds": 2.323283800003992,
+      "loss": 0.19164313804685662
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 99,
+      "seconds": 2.6068602000013925,
+      "loss": 0.34741984320862684
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 100,
+      "seconds": 2.4555159999945317,
+      "loss": 0.24336534550275246
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 101,
+      "seconds": 2.5769736000002013,
+      "loss": 0.18706656757149176
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 102,
+      "seconds": 2.405736500004423,
+      "loss": 0.15225722480317927
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 103,
+      "seconds": 2.5403701000032015,
+      "loss": 0.16737279551307438
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 104,
+      "seconds": 2.4396052999945823,
+      "loss": 0.48153675065623247
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 105,
+      "seconds": 2.589241399997263,
+      "loss": 0.15517981765697186
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 106,
+      "seconds": 2.60499439999694,
+      "loss": 0.2340268515763455
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 107,
+      "seconds": 2.5348890999957803,
+      "loss": 0.23205694126954768
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 108,
+      "seconds": 2.443778500004555,
+      "loss": 0.21965334567812533
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 109,
+      "seconds": 2.4624477999968803,
+      "loss": 0.18308368409725517
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 110,
+      "seconds": 2.558621600001061,
+      "loss": 0.20025632085526013
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 111,
+      "seconds": 2.637393400000292,
+      "loss": 0.1458845442011807
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 112,
+      "seconds": 2.4176396999973804,
+      "loss": 0.2002316139296454
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 113,
+      "seconds": 2.47948069999984,
+      "loss": 0.17182401447644224
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 114,
+      "seconds": 2.562853299998096,
+      "loss": 0.16222377513622632
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 115,
+      "seconds": 2.5358276999977534,
+      "loss": 0.15886855009011924
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 116,
+      "seconds": 2.4832722999999532,
+      "loss": 0.1501651959533774
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 117,
+      "seconds": 2.542650899995351,
+      "loss": 0.1448706430560378
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 118,
+      "seconds": 2.330479899996135,
+      "loss": 0.15272326261629132
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 119,
+      "seconds": 2.495164100000693,
+      "loss": 0.16344170023307925
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 120,
+      "seconds": 2.536339999998745,
+      "loss": 0.1539699088245925
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 121,
+      "seconds": 2.587646300002234,
+      "loss": 0.18323679408854332
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 122,
+      "seconds": 2.5915953000003356,
+      "loss": 0.11201455123978121
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 123,
+      "seconds": 2.5317935999992187,
+      "loss": 0.1272179736176895
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 124,
+      "seconds": 2.2263801000008243,
+      "loss": 0.17190248118618
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 125,
+      "seconds": 2.307431799999904,
+      "loss": 0.10664125028392846
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 126,
+      "seconds": 2.445560599997407,
+      "loss": 0.12797454160704547
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 127,
+      "seconds": 2.360231400001794,
+      "loss": 0.18423268680953697
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 128,
+      "seconds": 2.4800340000001597,
+      "loss": 0.21344464238870842,
+      "accuracy": 0.234375,
+      "delta": 0.0
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 129,
+      "seconds": 2.4527516000016476,
+      "loss": 0.1877864765299364
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 130,
+      "seconds": 2.376716699996905,
+      "loss": 0.11235452747814634
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 131,
+      "seconds": 2.4889254000008805,
+      "loss": 0.1165665369691169
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 132,
+      "seconds": 2.512698899998213,
+      "loss": 0.17376961883712738
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 133,
+      "seconds": 2.5091915000011795,
+      "loss": 0.11674973462322669
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 134,
+      "seconds": 2.382738000000245,
+      "loss": 0.1618437259124903
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 135,
+      "seconds": 2.5205493999965256,
+      "loss": 0.14205504178767114
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 136,
+      "seconds": 2.463194999996631,
+      "loss": 0.15372594952486907
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 137,
+      "seconds": 2.2064328999986174,
+      "loss": 0.1822166809497503
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 138,
+      "seconds": 2.605060499998217,
+      "loss": 0.14768258934873302
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 139,
+      "seconds": 2.4470485000056215,
+      "loss": 0.15033958370099754
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 140,
+      "seconds": 2.5305179999995744,
+      "loss": 0.1683420293280733
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 141,
+      "seconds": 2.390395200003695,
+      "loss": 0.16175978811043024
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 142,
+      "seconds": 2.4944246000013663,
+      "loss": 0.19477618211681147
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 143,
+      "seconds": 2.5034324000007473,
+      "loss": 0.16288327944653247
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 144,
+      "seconds": 2.5755223000014666,
+      "loss": 0.16691007086092213
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 145,
+      "seconds": 2.2765657999989344,
+      "loss": 0.16008425259792602
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 146,
+      "seconds": 2.4518470999973943,
+      "loss": 0.15695594135513602
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 147,
+      "seconds": 2.4951501000032295,
+      "loss": 0.14158456739392022
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 148,
+      "seconds": 3.0268530000030296,
+      "loss": 0.15483953275543172
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 149,
+      "seconds": 2.48641370000405,
+      "loss": 0.1612772076426836
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 150,
+      "seconds": 2.537273699999787,
+      "loss": 0.15852931506401546
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 151,
+      "seconds": 2.5471402000039234,
+      "loss": 0.16734367316155385
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 152,
+      "seconds": 2.5544371000069077,
+      "loss": 0.1343220345456757
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 153,
+      "seconds": 2.544636200000241,
+      "loss": 0.13419761543332243
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 154,
+      "seconds": 2.478305900003761,
+      "loss": 0.17731230736467296
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 155,
+      "seconds": 2.517166300000099,
+      "loss": 0.18553938337822728
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 156,
+      "seconds": 2.3708800000022165,
+      "loss": 0.1521890654823892
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 157,
+      "seconds": 2.299633000002359,
+      "loss": 0.16636654056492262
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 158,
+      "seconds": 2.554321200004779,
+      "loss": 0.16838430480765965
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 159,
+      "seconds": 2.665562099995441,
+      "loss": 0.15598626975179286
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 160,
+      "seconds": 2.7000431999986176,
+      "loss": 0.13702203442062455
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 161,
+      "seconds": 2.5857524999955785,
+      "loss": 0.1398603949974131
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 162,
+      "seconds": 2.6454595000031986,
+      "loss": 0.17384959914511455
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 163,
+      "seconds": 2.6178092999980436,
+      "loss": 0.14732152780197794
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 164,
+      "seconds": 2.546809800005576,
+      "loss": 0.15585909463356984
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 165,
+      "seconds": 2.613219899998512,
+      "loss": 0.15549644897419057
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 166,
+      "seconds": 2.617134599997371,
+      "loss": 0.16701089610000963
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 167,
+      "seconds": 2.7571501999991597,
+      "loss": 0.14933214167604092
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 168,
+      "seconds": 2.6199380999969435,
+      "loss": 0.16982387851726344
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 169,
+      "seconds": 2.5589643999992404,
+      "loss": 0.15710854848327926
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 170,
+      "seconds": 2.595488999999361,
+      "loss": 0.14765205366416012
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 171,
+      "seconds": 2.6637574000051245,
+      "loss": 0.4154994190002981
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 172,
+      "seconds": 2.6433564000035403,
+      "loss": 0.1482793448881239
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 173,
+      "seconds": 2.3616380999956164,
+      "loss": 0.15726329196968436
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 174,
+      "seconds": 2.8678524999995716,
+      "loss": 0.15161009014127558
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 175,
+      "seconds": 2.6272409000011976,
+      "loss": 0.16431746545185888
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 176,
+      "seconds": 2.4978142000036314,
+      "loss": 0.14229480738458733
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 177,
+      "seconds": 2.571178800004418,
+      "loss": 0.15457039662123861
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 178,
+      "seconds": 2.6268198000034317,
+      "loss": 0.16449129954435193
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 179,
+      "seconds": 2.606868900002155,
+      "loss": 0.14894307706663312
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 180,
+      "seconds": 2.533918499997526,
+      "loss": 0.14263382490116783
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 181,
+      "seconds": 2.6495986000008998,
+      "loss": 0.16701364848449884
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 182,
+      "seconds": 2.5521003999965615,
+      "loss": 0.16564246220832501
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 183,
+      "seconds": 2.6670582000006107,
+      "loss": 0.16047994868313253
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 184,
+      "seconds": 2.488596100003633,
+      "loss": 0.15142583536362508
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 185,
+      "seconds": 2.4994581999999355,
+      "loss": 0.15492606777570472
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 186,
+      "seconds": 2.6392953999966267,
+      "loss": 0.14870035297144568
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 187,
+      "seconds": 2.95945130000473,
+      "loss": 0.1575530232598794
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 188,
+      "seconds": 2.5851927999974578,
+      "loss": 0.17351013975530805
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 189,
+      "seconds": 2.2931935000015073,
+      "loss": 0.13951283854521535
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 190,
+      "seconds": 2.5522795999931986,
+      "loss": 0.15347407761237264
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 191,
+      "seconds": 2.579909200001566,
+      "loss": 0.17450801728955412
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 192,
+      "seconds": 2.4715821999998298,
+      "loss": 0.15311506204807301,
+      "accuracy": 0.21875,
+      "delta": 0.0
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 193,
+      "seconds": 2.4884013000046252,
+      "loss": 0.15844333265613386
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 194,
+      "seconds": 2.5753068999983952,
+      "loss": 0.1699761681088603
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 195,
+      "seconds": 2.64980359999754,
+      "loss": 0.1690872543979367
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 196,
+      "seconds": 2.5516170999981114,
+      "loss": 0.1453915204247096
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 197,
+      "seconds": 2.55313830000523,
+      "loss": 0.1583114564632524
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 198,
+      "seconds": 2.6691872000010335,
+      "loss": 0.15580063197148775
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 199,
+      "seconds": 2.674891299997398,
+      "loss": 0.1477949887066643
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 200,
+      "seconds": 2.4189744999966933,
+      "loss": 0.15782099525040394
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 201,
+      "seconds": 2.4966597000020556,
+      "loss": 0.1524867594139323
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 202,
+      "seconds": 2.488877300005697,
+      "loss": 0.14901047481180285
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 203,
+      "seconds": 2.556849599997804,
+      "loss": 0.17015674652566304
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 204,
+      "seconds": 2.5657894000032684,
+      "loss": 0.1525725163082825
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 205,
+      "seconds": 2.2392266000024392,
+      "loss": 0.13940105852134366
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 206,
+      "seconds": 2.4556232999966596,
+      "loss": 0.16252584821904748
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 207,
+      "seconds": 2.468974999996135,
+      "loss": 0.167890086841453
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 208,
+      "seconds": 2.450806699998793,
+      "loss": 0.17322563114839795
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 209,
+      "seconds": 2.560837899996841,
+      "loss": 0.16762993117481528
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 210,
+      "seconds": 2.4814790000018547,
+      "loss": 0.1619349826769394
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 211,
+      "seconds": 2.4470719000019017,
+      "loss": 0.16114906036045795
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 212,
+      "seconds": 2.35679070000333,
+      "loss": 0.15708772621610478
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 213,
+      "seconds": 2.593502299998363,
+      "loss": 0.14535828147654684
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 214,
+      "seconds": 2.607521700003417,
+      "loss": 0.1503758818037113
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 215,
+      "seconds": 2.479194900006405,
+      "loss": 0.1602458397674127
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 216,
+      "seconds": 2.5870633000013186,
+      "loss": 0.1597858088985049
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 217,
+      "seconds": 2.284522100002505,
+      "loss": 0.15902921184624574
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 218,
+      "seconds": 2.529855300002964,
+      "loss": 0.14922084209638342
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 219,
+      "seconds": 2.433039399998961,
+      "loss": 0.1380678139239535
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 220,
+      "seconds": 2.51890640000056,
+      "loss": 0.13284980402431756
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 221,
+      "seconds": 2.319835199996305,
+      "loss": 0.17101660340540548
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 222,
+      "seconds": 2.46917439999379,
+      "loss": 0.1634537143356738
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 223,
+      "seconds": 2.772358100002748,
+      "loss": 0.15676829930816893
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 224,
+      "seconds": 2.5335384999998496,
+      "loss": 0.1349079554772743
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 225,
+      "seconds": 2.6224608999982593,
+      "loss": 0.16004623735511814
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 226,
+      "seconds": 2.512567500001751,
+      "loss": 0.14504792806565092
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 227,
+      "seconds": 2.4296599000008428,
+      "loss": 0.16026757567101413
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 228,
+      "seconds": 2.548226999999315,
+      "loss": 0.16758699710294422
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 229,
+      "seconds": 2.5168474999954924,
+      "loss": 0.13508130648756378
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 230,
+      "seconds": 2.431730999996944,
+      "loss": 0.16533213165462257
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 231,
+      "seconds": 2.5400776999958907,
+      "loss": 0.2059849052222944
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 232,
+      "seconds": 2.2759841000006418,
+      "loss": 0.1600002092268369
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 233,
+      "seconds": 2.457197300005646,
+      "loss": 0.15992379572253412
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 234,
+      "seconds": 2.4745131000017864,
+      "loss": 0.16337597094275225
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 235,
+      "seconds": 2.554266399994958,
+      "loss": 0.1611023188015679
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 236,
+      "seconds": 2.408569400002307,
+      "loss": 0.15236475621190948
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 237,
+      "seconds": 2.4882399999987683,
+      "loss": 0.1384936839360762
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 238,
+      "seconds": 2.5858939999961876,
+      "loss": 0.15536491076727543
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 239,
+      "seconds": 2.382337800001551,
+      "loss": 0.15865798346658266
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 240,
+      "seconds": 2.5781141000043135,
+      "loss": 0.17062793274794785
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 241,
+      "seconds": 2.4256155000039143,
+      "loss": 0.16569939845680892
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 242,
+      "seconds": 2.426462299998093,
+      "loss": 0.15833714930249698
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 243,
+      "seconds": 2.4764439999999013,
+      "loss": 0.16015211386297779
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 244,
+      "seconds": 2.546323799993843,
+      "loss": 0.15139408719619496
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 245,
+      "seconds": 2.5618471000052523,
+      "loss": 0.14024265468447084
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 246,
+      "seconds": 2.4432836000050884,
+      "loss": 0.15951990437474706
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 247,
+      "seconds": 2.542474600006244,
+      "loss": 0.1466323401309637
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 248,
+      "seconds": 2.668584599996393,
+      "loss": 0.13949286340357503
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 249,
+      "seconds": 2.4915080000064336,
+      "loss": 0.16349669811643253
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 250,
+      "seconds": 2.568697800001246,
+      "loss": 0.1590427550440836
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 251,
+      "seconds": 2.5148650000046473,
+      "loss": 0.15100461742758853
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 252,
+      "seconds": 2.503628900005424,
+      "loss": 0.14424278208662145
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 253,
+      "seconds": 2.5153372999993735,
+      "loss": 0.1620892165319674
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 254,
+      "seconds": 2.5923942999943392,
+      "loss": 0.12816943846223694
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 255,
+      "seconds": 2.6636295999996946,
+      "loss": 0.14342221782635534
+    },
+    {
+      "id": "cups-warm-distill-17",
+      "step": 256,
+      "seconds": 2.583384199999273,
+      "loss": 0.15153185007102365,
+      "accuracy": 0.1875,
+      "delta": 0.0
     },
     {
       "id": "cups-warm-text-17",
@@ -184829,6 +186689,2358 @@
           25411,
           35,
           198
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 0, 2)/(5, 4, 3, 5, 1, 3, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z29|>",
+        "<|z13|>",
+        "<|z27|>",
+        "<|z13|>",
+        "<|z26|>",
+        "<|z27|>",
+        "<|z29|>",
+        "<|z13|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151699,
+          151683,
+          151697,
+          151683,
+          151696,
+          151697,
+          151699,
+          151683
+        ],
+        "donor": [
+          151670,
+          151676,
+          151701,
+          151673,
+          151673,
+          151699,
+          151701,
+          151681
+        ]
+      }
+    },
+    {
+      "key": "(2, 1, 3, 0)/(0, 2, 2, 5, 3, 3, 5, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z20|>",
+        "<|z10|>",
+        "<|z01|>",
+        "<|z13|>",
+        "<|z20|>",
+        "<|z13|>",
+        "<|z03|>",
+        "<|z30|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151690,
+          151680,
+          151671,
+          151683,
+          151690,
+          151683,
+          151673,
+          151700
+        ],
+        "donor": [
+          151697,
+          151683,
+          151683,
+          151684,
+          151696,
+          151682,
+          151695,
+          151674
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(2, 5, 0, 4, 0, 3, 5, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z01|>",
+        "<|z15|>",
+        "<|z07|>",
+        "<|z07|>",
+        "<|z07|>",
+        "<|z14|>",
+        "<|z05|>",
+        "<|z03|>"
+      ],
+      "gold": "D",
+      "answer": "D",
+      "correct": true,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151685,
+          151677,
+          151677,
+          151677,
+          151684,
+          151675,
+          151673
+        ],
+        "donor": [
+          151697,
+          151701,
+          151697,
+          151697,
+          151695,
+          151695,
+          151697,
+          151695
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(4, 0, 4, 5, 2, 0)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z29|>",
+        "<|z19|>",
+        "<|z10|>",
+        "<|z11|>",
+        "<|z25|>",
+        "<|z28|>",
+        "<|z29|>",
+        "<|z01|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151699,
+          151689,
+          151680,
+          151681,
+          151695,
+          151698,
+          151699,
+          151671
+        ],
+        "donor": [
+          151670,
+          151674,
+          151697,
+          151696,
+          151671,
+          151671,
+          151683,
+          151682
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(3, 3, 4, 1, 2, 3, 1, 0)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z29|>",
+        "<|z11|>",
+        "<|z14|>",
+        "<|z04|>",
+        "<|z06|>",
+        "<|z25|>",
+        "<|z09|>",
+        "<|z01|>"
+      ],
+      "gold": "D",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151699,
+          151681,
+          151684,
+          151674,
+          151676,
+          151695,
+          151679,
+          151671
+        ],
+        "donor": [
+          151697,
+          151682,
+          151682,
+          151675,
+          151697,
+          151683,
+          151683,
+          151683
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(0, 4, 4, 0)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z11|>",
+        "<|z00|>",
+        "<|z30|>",
+        "<|z22|>",
+        "<|z29|>",
+        "<|z13|>",
+        "<|z06|>"
+      ],
+      "gold": "C",
+      "answer": "C",
+      "correct": true,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151681,
+          151670,
+          151700,
+          151692,
+          151699,
+          151683,
+          151676
+        ],
+        "donor": [
+          151699,
+          151677,
+          151674,
+          151679,
+          151697,
+          151679,
+          151679,
+          151679
+        ]
+      }
+    },
+    {
+      "key": "(2, 3, 0, 1)/(5, 5, 1, 0, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z27|>",
+        "<|z05|>",
+        "<|z10|>",
+        "<|z13|>",
+        "<|z01|>",
+        "<|z27|>",
+        "<|z26|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151697,
+          151675,
+          151680,
+          151683,
+          151671,
+          151697,
+          151696
+        ],
+        "donor": [
+          151670,
+          151676,
+          151697,
+          151670,
+          151697,
+          151670,
+          151676,
+          151697
+        ]
+      }
+    },
+    {
+      "key": "(3, 0, 1, 2)/(1, 5, 1, 1, 2, 5)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z14|>",
+        "<|z12|>",
+        "<|z13|>",
+        "<|z23|>",
+        "<|z19|>",
+        "<|z31|>"
+      ],
+      "gold": "C",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151684,
+          151682,
+          151683,
+          151693,
+          151689,
+          151701
+        ],
+        "donor": [
+          151688,
+          151690,
+          151683,
+          151697,
+          151690,
+          151676,
+          151683,
+          151697
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 2, 0)/(5, 2, 2, 3, 4, 3)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z05|>",
+        "<|z04|>",
+        "<|z11|>",
+        "<|z27|>",
+        "<|z27|>",
+        "<|z27|>",
+        "<|z01|>",
+        "<|z14|>"
+      ],
+      "gold": "B",
+      "answer": "B",
+      "correct": true,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151675,
+          151674,
+          151681,
+          151697,
+          151697,
+          151697,
+          151671,
+          151684
+        ],
+        "donor": [
+          151670,
+          151699,
+          151699,
+          151693,
+          151701,
+          151670,
+          151676,
+          151687
+        ]
+      }
+    },
+    {
+      "key": "(2, 0, 3, 1)/(5, 0, 2, 2)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z11|>",
+        "<|z00|>",
+        "<|z31|>",
+        "<|z31|>",
+        "<|z11|>",
+        "<|z27|>",
+        "<|z11|>",
+        "<|z31|>"
+      ],
+      "gold": "C",
+      "answer": "C",
+      "correct": true,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151681,
+          151670,
+          151701,
+          151701,
+          151681,
+          151697,
+          151681,
+          151701
+        ],
+        "donor": [
+          151687,
+          151684,
+          151680,
+          151699,
+          151670,
+          151681,
+          151678,
+          151697
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(5, 0, 0, 0, 1, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z05|>",
+        "<|z11|>",
+        "<|z23|>",
+        "<|z23|>",
+        "<|z11|>",
+        "<|z11|>",
+        "<|z11|>",
+        "<|z07|>"
+      ],
+      "gold": "D",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151675,
+          151681,
+          151693,
+          151693,
+          151681,
+          151681,
+          151681,
+          151677
+        ],
+        "donor": [
+          151687,
+          151700,
+          151683,
+          151676,
+          151684,
+          151701,
+          151682,
+          151696
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(1, 2, 2, 5, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z11|>",
+        "<|z15|>",
+        "<|z15|>",
+        "<|z06|>",
+        "<|z19|>",
+        "<|z04|>",
+        "<|z19|>",
+        "<|z04|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151681,
+          151685,
+          151685,
+          151676,
+          151689,
+          151674,
+          151689,
+          151674
+        ],
+        "donor": [
+          151670,
+          151700,
+          151674,
+          151681,
+          151690,
+          151697,
+          151670,
+          151687
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 0, 2)/(5, 4, 3, 5, 1, 3, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "C",
+      "correct": true,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 1, 3, 0)/(0, 2, 2, 5, 3, 3, 5, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(2, 5, 0, 4, 0, 3, 5, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "D",
+      "correct": true,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(4, 0, 4, 5, 2, 0)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(3, 3, 4, 1, 2, 3, 1, 0)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(0, 4, 4, 0)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 3, 0, 1)/(5, 5, 1, 0, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 0, 1, 2)/(1, 5, 1, 1, 2, 5)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 2, 0)/(5, 2, 2, 3, 4, 3)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "B",
+      "correct": true,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 0, 3, 1)/(5, 0, 2, 2)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(5, 0, 0, 0, 1, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(1, 2, 2, 5, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00128",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 0, 2)/(5, 4, 3, 5, 1, 3, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 1, 3, 0)/(0, 2, 2, 5, 3, 3, 5, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(2, 5, 0, 4, 0, 3, 5, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "D",
+      "correct": true,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(4, 0, 4, 5, 2, 0)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(3, 3, 4, 1, 2, 3, 1, 0)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(0, 4, 4, 0)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 3, 0, 1)/(5, 5, 1, 0, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 0, 1, 2)/(1, 5, 1, 1, 2, 5)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 2, 0)/(5, 2, 2, 3, 4, 3)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 0, 3, 1)/(5, 0, 2, 2)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(5, 0, 0, 0, 1, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(1, 2, 2, 5, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00192",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 0, 2)/(5, 4, 3, 5, 1, 3, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: CD, BD, BC, CD, AC, BC, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 1, 3, 0)/(0, 2, 2, 5, 3, 3, 5, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, AD, AD, CD, BC, BC, CD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(2, 5, 0, 4, 0, 3, 5, 2)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AD, CD, AB, BD, AB, BC, CD, AD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "D",
+      "correct": true,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(4, 0, 4, 5, 2, 0)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: BD, AB, BD, CD, AD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(3, 3, 4, 1, 2, 3, 1, 0)/2",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, BC, BD, AC, AD, BC, AC, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(0, 4, 4, 0)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AB, BD, BD, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 3, 0, 1)/(5, 5, 1, 0, 0)/3",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=gold, C=red, D=blue. Swap these pairs in order: CD, CD, AC, AB, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 0, 1, 2)/(1, 5, 1, 1, 2, 5)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: AC, CD, AC, AC, AD, CD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 2, 0)/(5, 2, 2, 3, 4, 3)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: CD, AD, AD, BC, BD, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "B",
+      "correct": true,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 0, 3, 1)/(5, 0, 2, 2)/1",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AB, AD, AD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "C",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(5, 0, 0, 0, 1, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: CD, AB, AB, AB, AC, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ]
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(1, 2, 2, 5, 4)/0",
+      "run": "cups-warm-distill-17",
+      "kind": "valid-00256",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AC, AD, AD, CD, BD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
+        ],
+        "donor": [
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670,
+          151670
         ]
       }
     },
