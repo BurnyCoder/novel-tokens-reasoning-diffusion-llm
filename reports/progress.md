@@ -1,6 +1,6 @@
 # Progress
 
-Updated 2026-12-01T03:49:20.993+00:00. Current stage: cups-symbols-17--train. Update 317 of 1024. Completed 0 of 17 fixed training runs (0%), plus 0 conditional runs. Stored evaluation panels: 2. At recent throughput, approximately 24 minutes of optimizer time remain in this run, plus validation and publication.
+Updated 2026-12-01T03:53:38.310+00:00. Current stage: cups-symbols-17--train. Update 439 of 1024. Completed 0 of 17 fixed training runs (0%), plus 0 conditional runs. Stored evaluation panels: 2. At recent throughput, approximately 20 minutes of optimizer time remain in this run, plus validation and publication.
 
 - cups locked budget: 1024 updates, 1.97 measured seconds per update at the slower calibration condition.
 
