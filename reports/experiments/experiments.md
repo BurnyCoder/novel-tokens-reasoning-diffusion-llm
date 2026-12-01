@@ -1,9 +1,11 @@
 # Experiment index
 
-Accuracy is the share of questions answered exactly. A donor trace comes from another puzzle. Effect is the paired difference in percentage points.
+Accuracy is the share of questions answered exactly. A donor trace comes from another puzzle. Effect is the paired difference in percentage points. Each row uses the same pretrained Tiny-A2D model. RLOO subtracts the mean reward of the other rollouts of the same question. A delayed reader sees only the written trace and a fresh continuation. [Methods](../../docs/methods.md) · [Hyperparameters and budgets](../preregistration.md)
 
-- [cups-init-17](cups-init-17/experiment.md)
-- [cups-symbols-17](cups-symbols-17/experiment.md)
+| Run | Scratchpad | Reader | Objective | Training task | Initial checkpoint | Updates |
+|---|---|---|---|---|---|---:|
+| [cups-init-17](cups-init-17/experiment.md) | symbols | full question | frozen | — | pinned base | 0 |
+| [cups-symbols-17](cups-symbols-17/experiment.md) | symbols | full question | outcome-only RLOO | cups | pinned base | 1024 |
 
 | Run | Evaluation | Problems | Own % | Donor % | Random % | Direct % | Difference pp | 95% CI pp |
 |---|---|---:|---:|---:|---:|---:|---:|---|

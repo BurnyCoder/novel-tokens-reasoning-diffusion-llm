@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01T03:39:02.990+00:00",
-  "status": "Current stage: cups-symbols-17--train. Update 117 of 1024.",
+  "updated": "2026-12-01T03:48:02.411+00:00",
+  "status": "Current stage: cups-symbols-17--train. Update 283 of 1024.",
   "runs": [
     {
       "id": "cups-init-17",
@@ -1383,7 +1383,7 @@
     {
       "id": "cups-symbols-17",
       "step": 113,
-      "seconds": 1.9621779999870341,
+      "seconds": 14.40326069999719,
       "reward": 0.1875,
       "loss": 0.7064656615257263,
       "grad_norm": 26.181222915649414,
@@ -1394,7 +1394,7 @@
     {
       "id": "cups-symbols-17",
       "step": 114,
-      "seconds": 2.062918500014348,
+      "seconds": 2.150492500019027,
       "reward": 0.1875,
       "loss": -0.17910648882389069,
       "grad_norm": 13.27328109741211,
@@ -1405,7 +1405,7 @@
     {
       "id": "cups-symbols-17",
       "step": 115,
-      "seconds": 2.1647246000065934,
+      "seconds": 2.0712876000034157,
       "reward": 0.25,
       "loss": 0.2064201831817627,
       "grad_norm": 10.257331848144531,
@@ -1416,7 +1416,7 @@
     {
       "id": "cups-symbols-17",
       "step": 116,
-      "seconds": 2.047662400000263,
+      "seconds": 2.062980000016978,
       "reward": 0.25,
       "loss": -0.5873479843139648,
       "grad_norm": 13.50179672241211,
@@ -1427,11 +1427,1837 @@
     {
       "id": "cups-symbols-17",
       "step": 117,
-      "seconds": 1.9906999999948312,
+      "seconds": 1.8942412000033073,
       "reward": 0.1875,
       "loss": 0.13299144804477692,
       "grad_norm": 12.149785995483398,
       "replay_error": 2.980232238769531e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 118,
+      "seconds": 2.130642699979944,
+      "reward": 0.4375,
+      "loss": 0.11443881690502167,
+      "grad_norm": 6.627781867980957,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 119,
+      "seconds": 2.0096636999805924,
+      "reward": 0.4375,
+      "loss": -0.3436564803123474,
+      "grad_norm": 14.097800254821777,
+      "replay_error": 4.172325134277344e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 120,
+      "seconds": 2.0926048000110313,
+      "reward": 0.25,
+      "loss": 0.2412363886833191,
+      "grad_norm": 12.136820793151855,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 121,
+      "seconds": 2.1260020000045188,
+      "reward": 0.25,
+      "loss": -0.4096924960613251,
+      "grad_norm": 8.66808795928955,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 122,
+      "seconds": 1.8290472999797203,
+      "reward": 0.75,
+      "loss": -0.18041256070137024,
+      "grad_norm": 12.037636756896973,
+      "replay_error": 4.470348358154297e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 123,
+      "seconds": 2.069817699986743,
+      "reward": 0.1875,
+      "loss": -0.2832999527454376,
+      "grad_norm": 7.92173433303833,
+      "replay_error": 2.682209014892578e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 124,
+      "seconds": 1.877056099998299,
+      "reward": 0.1875,
+      "loss": -0.38498401641845703,
+      "grad_norm": 7.222323894500732,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 125,
+      "seconds": 2.000833700003568,
+      "reward": 0.1875,
+      "loss": 0.3343956172466278,
+      "grad_norm": 11.036015510559082,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 126,
+      "seconds": 2.142330899980152,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 127,
+      "seconds": 2.1010970999777783,
+      "reward": 0.0625,
+      "loss": 0.08817291259765625,
+      "grad_norm": 7.701591491699219,
+      "replay_error": 3.2782554626464844e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 128,
+      "seconds": 2.237301799992565,
+      "reward": 0.375,
+      "loss": -0.20860323309898376,
+      "grad_norm": 7.074185371398926,
+      "replay_error": 4.0978193283081055e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 129,
+      "seconds": 2.1042949999973644,
+      "reward": 0.125,
+      "loss": -0.3128364682197571,
+      "grad_norm": 9.004551887512207,
+      "replay_error": 4.470348358154297e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 130,
+      "seconds": 2.139108600007603,
+      "reward": 0.3125,
+      "loss": 0.4809011220932007,
+      "grad_norm": 24.282596588134766,
+      "replay_error": 3.8743019104003906e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 131,
+      "seconds": 1.9726465000130702,
+      "reward": 0.375,
+      "loss": 0.025016486644744873,
+      "grad_norm": 16.641862869262695,
+      "replay_error": 3.8743019104003906e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 132,
+      "seconds": 1.998939600016456,
+      "reward": 0.375,
+      "loss": -0.3571370244026184,
+      "grad_norm": 16.32207489013672,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 133,
+      "seconds": 2.107217499986291,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.1606683731079102e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 134,
+      "seconds": 1.9901469000033103,
+      "reward": 0.25,
+      "loss": 0.025916114449501038,
+      "grad_norm": 14.708627700805664,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 135,
+      "seconds": 2.070303700020304,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 5.960464477539062e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 136,
+      "seconds": 2.005575899995165,
+      "reward": 0.125,
+      "loss": 0.4524601697921753,
+      "grad_norm": 13.984044075012207,
+      "replay_error": 3.688037395477295e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 137,
+      "seconds": 2.1317462000006344,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 4.172325134277344e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 138,
+      "seconds": 1.9403063999779988,
+      "reward": 0.1875,
+      "loss": 0.10753686726093292,
+      "grad_norm": 6.9441986083984375,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 139,
+      "seconds": 2.213795100018615,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 140,
+      "seconds": 1.9025353999750223,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 141,
+      "seconds": 2.0387838000024203,
+      "reward": 0.3125,
+      "loss": 0.05635805428028107,
+      "grad_norm": 5.37615442276001,
+      "replay_error": 4.6193599700927734e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 142,
+      "seconds": 2.0765926000021864,
+      "reward": 0.0625,
+      "loss": 0.10202223062515259,
+      "grad_norm": 13.485587120056152,
+      "replay_error": 4.172325134277344e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 143,
+      "seconds": 1.9309048000141047,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.980232238769531e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 144,
+      "seconds": 1.9426739000191446,
+      "reward": 0.25,
+      "loss": -0.1337764859199524,
+      "grad_norm": 19.11956787109375,
+      "replay_error": 9.238719940185547e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 145,
+      "seconds": 2.0500259999826085,
+      "reward": 0.125,
+      "loss": -0.046373605728149414,
+      "grad_norm": 16.401567459106445,
+      "replay_error": 4.1350722312927246e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 146,
+      "seconds": 2.1973101000185125,
+      "reward": 0.125,
+      "loss": 0.42283105850219727,
+      "grad_norm": 11.950725555419922,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 147,
+      "seconds": 1.985347100009676,
+      "reward": 0.5,
+      "loss": -0.2558516263961792,
+      "grad_norm": 12.357786178588867,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 148,
+      "seconds": 1.9634786000242457,
+      "reward": 0.25,
+      "loss": 0.04117833822965622,
+      "grad_norm": 11.690773963928223,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 149,
+      "seconds": 1.9454096999834292,
+      "reward": 0.5,
+      "loss": 0.4750280976295471,
+      "grad_norm": 14.707623481750488,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 150,
+      "seconds": 2.110169399995357,
+      "reward": 0.5,
+      "loss": -0.0831383466720581,
+      "grad_norm": 6.565405368804932,
+      "replay_error": 2.980232238769531e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 151,
+      "seconds": 2.276902900019195,
+      "reward": 0.1875,
+      "loss": -0.5318570137023926,
+      "grad_norm": 15.356661796569824,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 152,
+      "seconds": 2.2554910000180826,
+      "reward": 0.5,
+      "loss": 0.31439507007598877,
+      "grad_norm": 14.289217948913574,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 153,
+      "seconds": 2.105328300007386,
+      "reward": 0.1875,
+      "loss": 0.5070319771766663,
+      "grad_norm": 11.936999320983887,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 154,
+      "seconds": 2.0157083999947645,
+      "reward": 0.375,
+      "loss": 0.06486672163009644,
+      "grad_norm": 11.977465629577637,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 155,
+      "seconds": 2.1006501999800093,
+      "reward": 0.5625,
+      "loss": -0.1247776448726654,
+      "grad_norm": 17.09428596496582,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 156,
+      "seconds": 2.0064373999775853,
+      "reward": 0.5,
+      "loss": -0.04045236110687256,
+      "grad_norm": 16.205968856811523,
+      "replay_error": 2.682209014892578e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 157,
+      "seconds": 2.1146481999894604,
+      "reward": 0.1875,
+      "loss": -0.2989439070224762,
+      "grad_norm": 11.658636093139648,
+      "replay_error": 2.980232238769531e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 158,
+      "seconds": 1.8998811999917962,
+      "reward": 0.375,
+      "loss": 0.6682872772216797,
+      "grad_norm": 15.728944778442383,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 159,
+      "seconds": 2.095882800000254,
+      "reward": 0.3125,
+      "loss": -0.18090254068374634,
+      "grad_norm": 21.320098876953125,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 160,
+      "seconds": 2.2033162000006996,
+      "reward": 0.3125,
+      "loss": 0.40900933742523193,
+      "grad_norm": 22.78216552734375,
+      "replay_error": 7.152557373046875e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 161,
+      "seconds": 2.0051912000053562,
+      "reward": 0.3125,
+      "loss": 0.017798304557800293,
+      "grad_norm": 21.87126350402832,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 162,
+      "seconds": 2.103558900009375,
+      "reward": 0.4375,
+      "loss": -0.10956542193889618,
+      "grad_norm": 8.20542049407959,
+      "replay_error": 3.2782554626464844e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 163,
+      "seconds": 2.0957860999915283,
+      "reward": 0.375,
+      "loss": -0.42082861065864563,
+      "grad_norm": 24.71133041381836,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 164,
+      "seconds": 2.0884417000052053,
+      "reward": 0.1875,
+      "loss": 0.06300774216651917,
+      "grad_norm": 15.556126594543457,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 165,
+      "seconds": 2.042844999989029,
+      "reward": 0.25,
+      "loss": 0.15894824266433716,
+      "grad_norm": 12.921199798583984,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 166,
+      "seconds": 2.136733399995137,
+      "reward": 0.375,
+      "loss": 0.32882410287857056,
+      "grad_norm": 22.047273635864258,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 167,
+      "seconds": 2.0699010000098497,
+      "reward": 0.125,
+      "loss": 0.1625271439552307,
+      "grad_norm": 12.939388275146484,
+      "replay_error": 4.023313522338867e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 168,
+      "seconds": 2.182448099978501,
+      "reward": 0.375,
+      "loss": -0.14967793226242065,
+      "grad_norm": 19.135417938232422,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 169,
+      "seconds": 2.0199381000129506,
+      "reward": 0.25,
+      "loss": -0.0845080018043518,
+      "grad_norm": 16.328216552734375,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 170,
+      "seconds": 1.959438499994576,
+      "reward": 0.25,
+      "loss": -0.21907833218574524,
+      "grad_norm": 20.05807113647461,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 171,
+      "seconds": 2.079465999995591,
+      "reward": 0.375,
+      "loss": 0.457792192697525,
+      "grad_norm": 13.58202075958252,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 172,
+      "seconds": 1.904693699994823,
+      "reward": 0.25,
+      "loss": 0.13288265466690063,
+      "grad_norm": 10.931683540344238,
+      "replay_error": 4.172325134277344e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 173,
+      "seconds": 1.8302085000032093,
+      "reward": 0.25,
+      "loss": -0.15632838010787964,
+      "grad_norm": 11.618494987487793,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 174,
+      "seconds": 1.9242330999986734,
+      "reward": 0.125,
+      "loss": 0.027977317571640015,
+      "grad_norm": 10.192533493041992,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 175,
+      "seconds": 2.0496449999918696,
+      "reward": 0.3125,
+      "loss": -0.14559026062488556,
+      "grad_norm": 13.591772079467773,
+      "replay_error": 4.172325134277344e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 176,
+      "seconds": 2.1256104000203777,
+      "reward": 0.4375,
+      "loss": 0.02277064323425293,
+      "grad_norm": 8.13001537322998,
+      "replay_error": 4.0978193283081055e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 177,
+      "seconds": 2.017855799989775,
+      "reward": 0.3125,
+      "loss": -0.04044590890407562,
+      "grad_norm": 14.473466873168945,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 178,
+      "seconds": 1.907493600010639,
+      "reward": 0.25,
+      "loss": -0.02486395835876465,
+      "grad_norm": 21.703323364257812,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 179,
+      "seconds": 1.9320901999890339,
+      "reward": 0.25,
+      "loss": 0.20146071910858154,
+      "grad_norm": 19.17353057861328,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 180,
+      "seconds": 1.968649699992966,
+      "reward": 0.125,
+      "loss": 0.5664016008377075,
+      "grad_norm": 10.572705268859863,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 181,
+      "seconds": 2.007852200011257,
+      "reward": 0.0625,
+      "loss": -0.16678696870803833,
+      "grad_norm": 4.664116382598877,
+      "replay_error": 4.3213367462158203e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 182,
+      "seconds": 1.96601780000492,
+      "reward": 0.125,
+      "loss": -0.18428032100200653,
+      "grad_norm": 15.800568580627441,
+      "replay_error": 4.470348358154297e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 183,
+      "seconds": 2.1567437000048812,
+      "reward": 0.0625,
+      "loss": 0.1889556646347046,
+      "grad_norm": 15.875432968139648,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 184,
+      "seconds": 2.1904314999992494,
+      "reward": 0.1875,
+      "loss": -0.5789434909820557,
+      "grad_norm": 12.386029243469238,
+      "replay_error": 9.5367431640625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 185,
+      "seconds": 2.036529100005282,
+      "reward": 0.1875,
+      "loss": -0.4130937457084656,
+      "grad_norm": 17.527477264404297,
+      "replay_error": 4.172325134277344e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 186,
+      "seconds": 2.0387614000064787,
+      "reward": 0.625,
+      "loss": -0.18575716018676758,
+      "grad_norm": 14.003271102905273,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 187,
+      "seconds": 2.013533500023186,
+      "reward": 0.25,
+      "loss": -0.3602258265018463,
+      "grad_norm": 9.497469902038574,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 188,
+      "seconds": 2.025402600003872,
+      "reward": 0.3125,
+      "loss": 0.14624881744384766,
+      "grad_norm": 26.463607788085938,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 189,
+      "seconds": 1.949571900011506,
+      "reward": 0.1875,
+      "loss": 0.5314894914627075,
+      "grad_norm": 13.054906845092773,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 190,
+      "seconds": 2.0486148999771103,
+      "reward": 0.375,
+      "loss": 0.25313031673431396,
+      "grad_norm": 19.418540954589844,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 191,
+      "seconds": 1.953420499979984,
+      "reward": 0.5625,
+      "loss": -0.3589455187320709,
+      "grad_norm": 14.721545219421387,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 192,
+      "seconds": 1.9198818000149913,
+      "reward": 0.3125,
+      "loss": -0.40734779834747314,
+      "grad_norm": 16.872955322265625,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 193,
+      "seconds": 1.8965038000023924,
+      "reward": 0.3125,
+      "loss": 0.16404984891414642,
+      "grad_norm": 10.86207103729248,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 194,
+      "seconds": 2.117892700014636,
+      "reward": 0.1875,
+      "loss": -0.32525408267974854,
+      "grad_norm": 11.077542304992676,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 195,
+      "seconds": 1.9260010000143666,
+      "reward": 0.1875,
+      "loss": -0.28298187255859375,
+      "grad_norm": 10.629233360290527,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 196,
+      "seconds": 2.021065400011139,
+      "reward": 0.1875,
+      "loss": 0.2645489573478699,
+      "grad_norm": 12.652584075927734,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 197,
+      "seconds": 1.8784518000029493,
+      "reward": 0.5,
+      "loss": -0.06428207457065582,
+      "grad_norm": 23.36745834350586,
+      "replay_error": 7.152557373046875e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 198,
+      "seconds": 1.9333996000059415,
+      "reward": 0.3125,
+      "loss": -0.1659964919090271,
+      "grad_norm": 31.76039695739746,
+      "replay_error": 2.682209014892578e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 199,
+      "seconds": 2.1583871000038926,
+      "reward": 0.25,
+      "loss": -0.22878366708755493,
+      "grad_norm": 18.723987579345703,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 200,
+      "seconds": 2.0331741999834776,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 201,
+      "seconds": 2.0572279000189155,
+      "reward": 0.4375,
+      "loss": 0.46657904982566833,
+      "grad_norm": 16.213769912719727,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 202,
+      "seconds": 2.0847857000189833,
+      "reward": 0.125,
+      "loss": 0.20809394121170044,
+      "grad_norm": 13.991703033447266,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 203,
+      "seconds": 2.110147900006268,
+      "reward": 0.125,
+      "loss": -0.41803592443466187,
+      "grad_norm": 12.09683895111084,
+      "replay_error": 4.172325134277344e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 204,
+      "seconds": 2.0105047000106424,
+      "reward": 0.0625,
+      "loss": -0.13767579197883606,
+      "grad_norm": 9.707747459411621,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 205,
+      "seconds": 1.999726699985331,
+      "reward": 0.1875,
+      "loss": 0.23046207427978516,
+      "grad_norm": 17.3444881439209,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 206,
+      "seconds": 2.138196899992181,
+      "reward": 0.25,
+      "loss": -0.49339941143989563,
+      "grad_norm": 15.106164932250977,
+      "replay_error": 2.980232238769531e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 207,
+      "seconds": 1.9240290999878198,
+      "reward": 0.1875,
+      "loss": 0.6746699213981628,
+      "grad_norm": 21.855470657348633,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 208,
+      "seconds": 1.9277065999922343,
+      "reward": 0.125,
+      "loss": -0.1815079152584076,
+      "grad_norm": 15.788338661193848,
+      "replay_error": 6.556510925292969e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 209,
+      "seconds": 1.9361631000065245,
+      "reward": 0.25,
+      "loss": -0.19602859020233154,
+      "grad_norm": 18.60006332397461,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 210,
+      "seconds": 1.95668360000127,
+      "reward": 0.4375,
+      "loss": 0.027842402458190918,
+      "grad_norm": 18.93021011352539,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 211,
+      "seconds": 1.853776999982074,
+      "reward": 0.125,
+      "loss": -0.16743093729019165,
+      "grad_norm": 11.940303802490234,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 212,
+      "seconds": 1.833032299997285,
+      "reward": 0.375,
+      "loss": 0.20985421538352966,
+      "grad_norm": 27.927221298217773,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 213,
+      "seconds": 1.9786114000016823,
+      "reward": 0.4375,
+      "loss": 0.007475525140762329,
+      "grad_norm": 21.565608978271484,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 214,
+      "seconds": 2.0662563999940176,
+      "reward": 0.25,
+      "loss": 0.07436323165893555,
+      "grad_norm": 10.234537124633789,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 215,
+      "seconds": 1.948991199984448,
+      "reward": 0.5,
+      "loss": -0.29569700360298157,
+      "grad_norm": 16.967134475708008,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 216,
+      "seconds": 2.153595599986147,
+      "reward": 0.125,
+      "loss": -0.19524569809436798,
+      "grad_norm": 8.105775833129883,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 217,
+      "seconds": 2.0145946000120603,
+      "reward": 0.1875,
+      "loss": -0.09097747504711151,
+      "grad_norm": 21.256486892700195,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 218,
+      "seconds": 2.2769477000110783,
+      "reward": 0.375,
+      "loss": 0.5090794563293457,
+      "grad_norm": 13.780867576599121,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 219,
+      "seconds": 2.020500800019363,
+      "reward": 0.3125,
+      "loss": -0.12090691924095154,
+      "grad_norm": 13.937505722045898,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 220,
+      "seconds": 2.2292207999853417,
+      "reward": 0.0625,
+      "loss": 0.3822900056838989,
+      "grad_norm": 9.39229679107666,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 221,
+      "seconds": 2.1103274000051897,
+      "reward": 0.125,
+      "loss": -0.2990087866783142,
+      "grad_norm": 15.352046966552734,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 222,
+      "seconds": 2.228767200023867,
+      "reward": 0.1875,
+      "loss": 0.3990159034729004,
+      "grad_norm": 21.242198944091797,
+      "replay_error": 1.4901161193847656e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 223,
+      "seconds": 1.8939631000102963,
+      "reward": 0.1875,
+      "loss": -0.34519922733306885,
+      "grad_norm": 11.40182113647461,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 224,
+      "seconds": 1.9588507000007667,
+      "reward": 0.1875,
+      "loss": 0.3386194705963135,
+      "grad_norm": 4.877154350280762,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 225,
+      "seconds": 2.0067747000139207,
+      "reward": 0.3125,
+      "loss": -0.10788524150848389,
+      "grad_norm": 16.94862174987793,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 226,
+      "seconds": 1.9668254999851342,
+      "reward": 0.1875,
+      "loss": -0.17548784613609314,
+      "grad_norm": 9.07650375366211,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 227,
+      "seconds": 2.0690710000053514,
+      "reward": 0.25,
+      "loss": -0.21363961696624756,
+      "grad_norm": 11.944124221801758,
+      "replay_error": 2.980232238769531e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 228,
+      "seconds": 1.9250372999813408,
+      "reward": 0.125,
+      "loss": -0.5072753429412842,
+      "grad_norm": 7.400084495544434,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 229,
+      "seconds": 2.0129432000103407,
+      "reward": 0.0625,
+      "loss": -0.13475492596626282,
+      "grad_norm": 3.694981336593628,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 230,
+      "seconds": 2.0364224999793805,
+      "reward": 0.25,
+      "loss": -0.0023475736379623413,
+      "grad_norm": 5.743497848510742,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 231,
+      "seconds": 2.041838800010737,
+      "reward": 0.1875,
+      "loss": -0.1513882875442505,
+      "grad_norm": 5.208186626434326,
+      "replay_error": 2.086162567138672e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 232,
+      "seconds": 1.873613400006434,
+      "reward": 0.125,
+      "loss": 0.14040492475032806,
+      "grad_norm": 7.827450752258301,
+      "replay_error": 3.5762786865234375e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 233,
+      "seconds": 2.050873900006991,
+      "reward": 0.3125,
+      "loss": -0.23363804817199707,
+      "grad_norm": 5.999629497528076,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 234,
+      "seconds": 2.0687167999858502,
+      "reward": 0.125,
+      "loss": 0.0011327266693115234,
+      "grad_norm": 4.630908012390137,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 235,
+      "seconds": 2.059295699989889,
+      "reward": 0.3125,
+      "loss": 0.011498777195811272,
+      "grad_norm": 5.1942267417907715,
+      "replay_error": 5.960464477539063e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 236,
+      "seconds": 2.0250121999997646,
+      "reward": 0.1875,
+      "loss": 0.29948049783706665,
+      "grad_norm": 8.078934669494629,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 237,
+      "seconds": 2.0895922999770846,
+      "reward": 0.3125,
+      "loss": 0.04306481406092644,
+      "grad_norm": 2.922100067138672,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 238,
+      "seconds": 2.1016273999994155,
+      "reward": 0.5,
+      "loss": 0.33833345770835876,
+      "grad_norm": 6.644561290740967,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 239,
+      "seconds": 2.0924223999900278,
+      "reward": 0.25,
+      "loss": 0.05650976300239563,
+      "grad_norm": 4.623620986938477,
+      "replay_error": 2.384185791015625e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 240,
+      "seconds": 2.027206800004933,
+      "reward": 0.25,
+      "loss": 0.06734645366668701,
+      "grad_norm": 3.9027791023254395,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 241,
+      "seconds": 2.063284100004239,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 5.960464477539063e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 242,
+      "seconds": 2.0622522000048775,
+      "reward": 0.1875,
+      "loss": -0.23106567561626434,
+      "grad_norm": 5.675090789794922,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 243,
+      "seconds": 2.2529055000049993,
+      "reward": 0.1875,
+      "loss": -0.10749262571334839,
+      "grad_norm": 4.529514789581299,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 244,
+      "seconds": 2.118957800004864,
+      "reward": 0.5,
+      "loss": 0.2162749469280243,
+      "grad_norm": 5.450223922729492,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 245,
+      "seconds": 2.0708466000214685,
+      "reward": 0.25,
+      "loss": -0.2151651233434677,
+      "grad_norm": 4.868265628814697,
+      "replay_error": 5.960464477539063e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 246,
+      "seconds": 1.8821346999902744,
+      "reward": 0.25,
+      "loss": 0.11948038637638092,
+      "grad_norm": 4.352963447570801,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 247,
+      "seconds": 1.9497479000128806,
+      "reward": 0.3125,
+      "loss": -0.26119667291641235,
+      "grad_norm": 3.9741291999816895,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 248,
+      "seconds": 2.071816999989096,
+      "reward": 0.125,
+      "loss": 1.099636197090149,
+      "grad_norm": 8.188886642456055,
+      "replay_error": 4.76837158203125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 249,
+      "seconds": 1.946524800005136,
+      "reward": 0.3125,
+      "loss": -0.36564016342163086,
+      "grad_norm": 3.5911104679107666,
+      "replay_error": 8.940696716308594e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 250,
+      "seconds": 2.027300399990054,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.8312206268310547e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 251,
+      "seconds": 1.973240999999689,
+      "reward": 0.0625,
+      "loss": -0.07431620359420776,
+      "grad_norm": 3.5602521896362305,
+      "replay_error": 1.1920928955078125e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 252,
+      "seconds": 1.971212700009346,
+      "reward": 0.4375,
+      "loss": -0.1732439547777176,
+      "grad_norm": 2.3467845916748047,
+      "replay_error": 7.450580596923828e-09,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 253,
+      "seconds": 1.9454249999835156,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.086162567138672e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 254,
+      "seconds": 1.9547776999825146,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.9802322387695312e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 255,
+      "seconds": 1.9372886999917682,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.4901161193847656e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 256,
+      "seconds": 2.1352113999892026,
+      "reward": 0.6875,
+      "loss": -0.2967663109302521,
+      "grad_norm": 2.1917266845703125,
+      "replay_error": 5.960464477539063e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 257,
+      "seconds": 1.9960751000035089,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 5.21540641784668e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 258,
+      "seconds": 1.9344656000030227,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.387670636177063e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 259,
+      "seconds": 2.0648941999825183,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 3.026798367500305e-09,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 260,
+      "seconds": 1.95882959998562,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.9103830456733704e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 261,
+      "seconds": 1.9522222999949008,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.521548256278038e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 262,
+      "seconds": 2.0537559000076726,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.0384246706962585e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 263,
+      "seconds": 2.060847000015201,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 7.89295881986618e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 264,
+      "seconds": 1.9469639000017196,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.8102582544088364e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 265,
+      "seconds": 1.9187619999866001,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 3.259629011154175e-09,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 266,
+      "seconds": 1.9936071000120137,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.1190422810614109e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 267,
+      "seconds": 2.0068579000071622,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 7.3196133598685265e-09,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 268,
+      "seconds": 1.9864692999981344,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.0486110113561153e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 269,
+      "seconds": 1.9414871000044513,
+      "reward": 0.75,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 3.296008799225092e-09,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 270,
+      "seconds": 1.9086567000194918,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.1275551514700055e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 271,
+      "seconds": 2.099965200002771,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.3897079043090343e-09,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 272,
+      "seconds": 2.232645100011723,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.8917489796876907e-09,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 273,
+      "seconds": 2.1222532999818213,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.1691008694469929e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 274,
+      "seconds": 2.2139809000073,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.362721716053784e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 275,
+      "seconds": 2.0779761000012513,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.720036379992962e-08,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 276,
+      "seconds": 2.0736672000202816,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.546585164964199e-10,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 277,
+      "seconds": 2.0113252000010107,
+      "reward": 0.75,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 3.346940502524376e-10,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 278,
+      "seconds": 2.1905849000031594,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 3.383320290595293e-10,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 279,
+      "seconds": 2.088983499997994,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.7280399333685637e-10,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 280,
+      "seconds": 2.0340949000092223,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.9099388737231493e-10,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 281,
+      "seconds": 2.0381078999780584,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.3559550754725933e-07,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 282,
+      "seconds": 2.0177801999961957,
+      "reward": 0.0,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 2.128217602148652e-10,
+      "novel_rate": 1.0,
+      "novel_mass": 1.0
+    },
+    {
+      "id": "cups-symbols-17",
+      "step": 283,
+      "seconds": 1.9694790000212379,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.1752490536309779e-07,
       "novel_rate": 1.0,
       "novel_mass": 1.0
     }
@@ -1457,7 +3283,46 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151676,
+          151695,
+          151680,
+          151695,
+          151674,
+          151678,
+          151694
+        ],
+        "donor": [
+          151671,
+          151697,
+          151695,
+          151671,
+          151690,
+          151683,
+          151679,
+          151699
+        ],
+        "random": [
+          151688,
+          151701,
+          151701,
+          151675,
+          151697,
+          151682,
+          151673,
+          151688
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1479,7 +3344,46 @@
       "correct": false,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C",
+        "random": "C",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151681,
+          151690,
+          151687,
+          151681,
+          151690,
+          151692,
+          151681,
+          151697
+        ],
+        "donor": [
+          151700,
+          151677,
+          151676,
+          151680,
+          151681,
+          151687,
+          151687,
+          151677
+        ],
+        "random": [
+          151698,
+          151687,
+          151682,
+          151670,
+          151678,
+          151692,
+          151699,
+          151671
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1501,7 +3405,46 @@
       "correct": false,
       "donor_answer": "A",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A",
+        "random": "A",
+        "direct": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151690,
+          151676,
+          151683,
+          151676,
+          151697,
+          151700,
+          151689,
+          151683
+        ],
+        "donor": [
+          151670,
+          151700,
+          151700,
+          151700,
+          151695,
+          151692,
+          151687,
+          151687
+        ],
+        "random": [
+          151695,
+          151673,
+          151693,
+          151684,
+          151700,
+          151689,
+          151684,
+          151670
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1523,7 +3466,46 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151697,
+          151697,
+          151671,
+          151697,
+          151677,
+          151697,
+          151670
+        ],
+        "donor": [
+          151670,
+          151700,
+          151701,
+          151701,
+          151700,
+          151700,
+          151700,
+          151701
+        ],
+        "random": [
+          151674,
+          151683,
+          151683,
+          151675,
+          151698,
+          151671,
+          151696,
+          151683
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1545,7 +3527,46 @@
       "correct": true,
       "donor_answer": "A",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "A",
+        "random": "A",
+        "direct": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151700,
+          151682,
+          151681,
+          151674,
+          151682,
+          151677,
+          151682,
+          151677
+        ],
+        "donor": [
+          151694,
+          151676,
+          151674,
+          151679,
+          151685,
+          151674,
+          151674,
+          151697
+        ],
+        "random": [
+          151694,
+          151697,
+          151693,
+          151692,
+          151691,
+          151670,
+          151693,
+          151697
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1567,7 +3588,46 @@
       "correct": true,
       "donor_answer": "B",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "B",
+        "random": "B",
+        "direct": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151697,
+          151694,
+          151697,
+          151671,
+          151683,
+          151697,
+          151670
+        ],
+        "donor": [
+          151689,
+          151700,
+          151670,
+          151701,
+          151677,
+          151699,
+          151700,
+          151695
+        ],
+        "random": [
+          151696,
+          151693,
+          151688,
+          151684,
+          151688,
+          151686,
+          151701,
+          151697
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1589,7 +3649,46 @@
       "correct": false,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C",
+        "random": "C",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151693,
+          151697,
+          151701,
+          151701,
+          151683,
+          151676,
+          151690
+        ],
+        "donor": [
+          151670,
+          151699,
+          151701,
+          151700,
+          151697,
+          151701,
+          151673,
+          151690
+        ],
+        "random": [
+          151687,
+          151673,
+          151680,
+          151679,
+          151670,
+          151682,
+          151701,
+          151677
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1611,7 +3710,46 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "C",
+        "direct": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151685,
+          151700,
+          151677,
+          151677,
+          151677,
+          151677,
+          151681,
+          151677
+        ],
+        "donor": [
+          151701,
+          151683,
+          151676,
+          151682,
+          151701,
+          151697,
+          151701,
+          151701
+        ],
+        "random": [
+          151670,
+          151685,
+          151690,
+          151697,
+          151687,
+          151681,
+          151671,
+          151670
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1633,7 +3771,46 @@
       "correct": false,
       "donor_answer": "A",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A",
+        "random": "B",
+        "direct": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151681,
+          151674,
+          151700,
+          151683,
+          151674,
+          151685,
+          151677,
+          151685
+        ],
+        "donor": [
+          151671,
+          151697,
+          151697,
+          151671,
+          151671,
+          151690,
+          151700,
+          151697
+        ],
+        "random": [
+          151692,
+          151700,
+          151695,
+          151701,
+          151698,
+          151693,
+          151691,
+          151681
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1655,7 +3832,46 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151697,
+          151681,
+          151681,
+          151671,
+          151697,
+          151681,
+          151677
+        ],
+        "donor": [
+          151671,
+          151693,
+          151701,
+          151684,
+          151689,
+          151690,
+          151700,
+          151701
+        ],
+        "random": [
+          151679,
+          151697,
+          151683,
+          151692,
+          151696,
+          151698,
+          151672,
+          151701
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1677,7 +3893,46 @@
       "correct": false,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C",
+        "random": "C",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151697,
+          151671,
+          151697,
+          151671,
+          151697,
+          151670,
+          151682
+        ],
+        "donor": [
+          151670,
+          151687,
+          151700,
+          151682,
+          151677,
+          151699,
+          151692,
+          151699
+        ],
+        "random": [
+          151684,
+          151687,
+          151684,
+          151699,
+          151683,
+          151671,
+          151677,
+          151700
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-init-17",
@@ -1699,7 +3954,46 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151683,
+          151697,
+          151683,
+          151676,
+          151674,
+          151682,
+          151696
+        ],
+        "donor": [
+          151689,
+          151683,
+          151674,
+          151683,
+          151683,
+          151697,
+          151683,
+          151683
+        ],
+        "random": [
+          151697,
+          151692,
+          151683,
+          151699,
+          151677,
+          151695,
+          151684,
+          151695
+        ],
+        "direct": []
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1721,7 +4015,33 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151699,
+          151683,
+          151697,
+          151683,
+          151696,
+          151697,
+          151699,
+          151683
+        ],
+        "donor": [
+          151670,
+          151676,
+          151701,
+          151673,
+          151673,
+          151699,
+          151701,
+          151681
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1743,7 +4063,33 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151690,
+          151680,
+          151671,
+          151683,
+          151690,
+          151683,
+          151673,
+          151700
+        ],
+        "donor": [
+          151697,
+          151683,
+          151683,
+          151684,
+          151696,
+          151682,
+          151695,
+          151674
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1765,7 +4111,33 @@
       "correct": true,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151685,
+          151677,
+          151677,
+          151677,
+          151684,
+          151675,
+          151673
+        ],
+        "donor": [
+          151697,
+          151701,
+          151697,
+          151697,
+          151695,
+          151695,
+          151697,
+          151695
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1787,7 +4159,33 @@
       "correct": false,
       "donor_answer": "A",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151699,
+          151689,
+          151680,
+          151681,
+          151695,
+          151698,
+          151699,
+          151671
+        ],
+        "donor": [
+          151670,
+          151674,
+          151697,
+          151696,
+          151671,
+          151671,
+          151683,
+          151682
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1809,7 +4207,33 @@
       "correct": false,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151699,
+          151681,
+          151684,
+          151674,
+          151676,
+          151695,
+          151679,
+          151671
+        ],
+        "donor": [
+          151697,
+          151682,
+          151682,
+          151675,
+          151697,
+          151683,
+          151683,
+          151683
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1831,7 +4255,33 @@
       "correct": true,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151681,
+          151670,
+          151700,
+          151692,
+          151699,
+          151683,
+          151676
+        ],
+        "donor": [
+          151699,
+          151677,
+          151674,
+          151679,
+          151697,
+          151679,
+          151679,
+          151679
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1853,7 +4303,33 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151697,
+          151675,
+          151680,
+          151683,
+          151671,
+          151697,
+          151696
+        ],
+        "donor": [
+          151670,
+          151676,
+          151697,
+          151670,
+          151697,
+          151670,
+          151676,
+          151697
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1875,7 +4351,33 @@
       "correct": false,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151670,
+          151684,
+          151682,
+          151683,
+          151693,
+          151689,
+          151701
+        ],
+        "donor": [
+          151688,
+          151690,
+          151683,
+          151697,
+          151690,
+          151676,
+          151683,
+          151697
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1897,7 +4399,33 @@
       "correct": true,
       "donor_answer": "B",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151675,
+          151674,
+          151681,
+          151697,
+          151697,
+          151697,
+          151671,
+          151684
+        ],
+        "donor": [
+          151670,
+          151699,
+          151699,
+          151693,
+          151701,
+          151670,
+          151676,
+          151687
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1919,7 +4447,33 @@
       "correct": true,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151681,
+          151670,
+          151701,
+          151701,
+          151681,
+          151697,
+          151681,
+          151701
+        ],
+        "donor": [
+          151687,
+          151684,
+          151680,
+          151699,
+          151670,
+          151681,
+          151678,
+          151697
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1941,7 +4495,33 @@
       "correct": false,
       "donor_answer": "C",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151675,
+          151681,
+          151693,
+          151693,
+          151681,
+          151681,
+          151681,
+          151677
+        ],
+        "donor": [
+          151687,
+          151700,
+          151683,
+          151676,
+          151684,
+          151701,
+          151682,
+          151696
+        ]
+      }
     },
     {
       "run": "cups-symbols-17",
@@ -1963,9 +4543,36 @@
       "correct": false,
       "donor_answer": "D",
       "expected_counterfactual": null,
-      "hybrid_answer": null
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151681,
+          151685,
+          151685,
+          151676,
+          151689,
+          151674,
+          151689,
+          151674
+        ],
+        "donor": [
+          151670,
+          151700,
+          151674,
+          151681,
+          151690,
+          151697,
+          151670,
+          151687
+        ]
+      }
     }
   ],
   "rules": [],
+  "decisions": [],
   "comparisons": []
 }
