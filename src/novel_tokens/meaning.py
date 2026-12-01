@@ -70,9 +70,10 @@ def test_candidate(run,dev_stage,test_stage):
         disc=positive+negative
         p_one=sum(math.comb(disc,k) for k in range(positive,disc+1))/2**disc if disc else 1.
         n=sum(switches.values())
-        result.update(description=f"Slot {slot+1}, ID {token} predicts {COLORS[color]} in cup {CUPS[loc]} before the last swap.",
-                      state_hits=hits,state_n=len(tagged),state_lower95=lower_wilson(hits,len(tagged)),
+        result.update(state_hits=hits,state_n=len(tagged),state_lower95=lower_wilson(hits,len(tagged)),
                       intervention_n=n,changed_toward=positive,changed_away=negative,one_sided_sign_p=p_one,
                       supported=len(tagged)>=20 and n>=20 and lower_wilson(hits,len(tagged))>.25 and p_one<.025)
+        if result["supported"]:
+            result["description"]=f"Slot {slot+1}, ID {token} predicts {COLORS[color]} in cup {CUPS[loc]} before the last swap."
     save_json(directory/"meaning.json",result)
     return result

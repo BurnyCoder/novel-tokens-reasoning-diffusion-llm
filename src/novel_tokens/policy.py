@@ -201,7 +201,12 @@ def step(model,optimizer,problems,arm,rng,numeric=False,delayed=False,calibratio
     norm=torch.nn.utils.clip_grad_norm_((p for p in model.parameters() if p.requires_grad),1.,error_if_nonfinite=True)
     optimizer.step()
     ids=trace.ids.tolist()
+    orders=trace.order.tolist()
     return {"reward":float(rewards.mean()),"loss":float((-weight*total).sum()),"grad_norm":float(norm),"replay_error":error,
             "novel_rate":sum(x in model.new_ids for t in ids for x in t)/(len(ids)*8),"novel_mass":float(trace.novel_mass.mean())},[
-        {"prompt":p.writer if delayed else p.question,"reader":p.reader if delayed else p.question,"trace_ids":t,
-         "trace":trace_strings(model,t),"answer":a,"gold":None if calibration else p.answer} for p,t,a in zip(rows,ids,ans.text)]
+        {"prompt":p.writer if delayed else p.question,"reader":p.reader if delayed else p.question,
+         "writer_prompt_ids":list(model.prompt(p.writer if delayed else p.question)),
+         "reader_prompt_ids":list(model.prompt(p.reader if delayed else p.question)),
+         "reveal_order":order,"trace_ids":t,"trace":trace_strings(model,t),"answer":a,
+         "sampled_trace_logp":sl,"sampled_answer_logp":al,"gold":None if calibration else p.answer}
+        for p,t,a,order,sl,al in zip(rows,ids,ans.text,orders,trace.sampled_logp.tolist(),ans.sampled_logp.tolist())]

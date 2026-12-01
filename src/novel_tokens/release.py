@@ -4,7 +4,6 @@ import subprocess
 from pathlib import Path
 from huggingface_hub import HfApi,CommitOperationAdd
 from .runtime import COLLECTION,HF_REPO,ROOT,STORE,save_json
-from .training import checkpoint_path
 
 
 def git(*args):
@@ -40,7 +39,7 @@ def mirror(message,checkpoint=None,log_path=None):
     if ops:
         api.create_commit(repo_id=HF_REPO,operations=ops,commit_message=message)
     if checkpoint:
-        path=checkpoint_path(checkpoint)
+        path=STORE/"checkpoints"/checkpoint
         meta=json.loads((path/"experiment.json").read_text("utf-8"))
         repo="BurnyCoder/ntrd-"+checkpoint
         readme=f"""---

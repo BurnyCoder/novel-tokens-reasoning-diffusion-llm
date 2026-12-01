@@ -32,7 +32,8 @@ def collect():
             for e in sample:
                 examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","correct","donor_answer","expected_counterfactual","hybrid_answer")})
     phase="Published measurements are available." if runs else "Preregistered. Model measurements are pending."
-    return dict(updated=now(),status=phase,runs=runs,curves=curves,examples=examples)
+    rules=[read(p) for p in sorted(RESULTS.glob("*/meaning.json"))]
+    return dict(updated=now(),status=phase,runs=runs,curves=curves,examples=examples,rules=rules)
 
 
 def pct(x):
@@ -55,7 +56,7 @@ def interpretations(rows):
     for r in rows:
         if r["stage"].startswith("valid"):
             continue
-        out.append(f"{r['id']} on {r['stage']} answered {pct(r['accuracy'])}% correctly with its own trace and {pct(r['donor_accuracy'])}% after the donor swap. The paired difference was {pct(r['delta'])} percentage points. The prespecified interval rule {r['verdict']}.")
+        out.append(f"{r['id']} on {r['stage']} answered {pct(r['accuracy'])}% correctly with its own trace and {pct(r['donor_accuracy'])}% after the donor swap. The paired difference was {pct(r['delta'])} percentage points. Interval classification: {r['verdict']}.")
     return out or ["Confirmatory interpretation awaits the designated held-out evaluation."]
 
 
@@ -109,6 +110,9 @@ def paper(data,figures):
         story.append(tab)
     for sentence in interpretations(rows):
         para(escape(sentence),"SmallLab")
+    for r in data["rules"]:
+        para(escape(r["run"]+" — "+r.get("description","The validation-selected interpretation did not meet the held-out evidence criteria.")+
+                    f" Eligible interventions: {r.get('intervention_n',0)}."),"SmallLab")
     for key in ("accuracy","learning","examples"):
         figure(key)
     aim("Discussion and limitations","A trace-swap effect can arise from encoding a final answer. The delayed question examines whether the same IDs support a newly specified continuation. A small or imprecise intervention effect leaves room for redundant computation. Seed-specific intervals describe uncertainty over puzzles, and public math data may have appeared upstream. A bottleneck-trained checkpoint supports conclusions about that interface.")

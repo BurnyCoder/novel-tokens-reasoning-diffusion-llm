@@ -51,12 +51,14 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
     rng=torch.Generator(device=model.device).manual_seed(seed+500)
     traces=[]
     masses=[]
+    orders=[]
     for i in range(0,len(rows),batch):
         part=rows[i:i+batch]
         writer=model.pack([p.writer if delayed else p.question for p in part])
         tr=scratch(model,writer,arm,rng)
         traces+=tr.ids.tolist()
         masses+=tr.novel_mass.tolist()
+        orders+=tr.order.tolist()
     donors=paired_donors(len(rows),seed)
     if delayed:
         same,changed,expected=state_donors(rows,seed+20)
@@ -113,6 +115,8 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
                 entry={"key":p.key,"run":run,"prompt":p.writer if delayed else p.question,"reader":words[j],"trace_ids":traces[k],
                        "trace":trace_strings(model,traces[k]),"gold":p.answer,"answer":out["intact"],"correct":correct(out["intact"],p.answer,numeric),"donor_answer":out["donor"],
                        "donor_key":rows[donors[k]].key,"program":p.program,"start":p.start,"mid":p.mid,"color":p.color,
+                       "writer_prompt_ids":list(model.prompt(p.writer if delayed else p.question)),"reader_prompt_ids":list(model.prompt(words[j])),
+                       "reveal_order":orders[k],"answer_uniforms":noise[j].tolist(),
                        "intervention_ids":{key:xs[j] for key,xs in intervention_ids.items()},"outputs":out,"kind":stage,
                        "expected_counterfactual":expected[k] if delayed else None,"hybrid_answer":out.get("hybrid"),
                        "hybrid_key":rows[changed[k]].key if delayed and changed[k] is not None else None,
