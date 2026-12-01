@@ -56,7 +56,9 @@ def collect():
             phase="Registered campaign complete."
         elif current:
             phase=f"Current stage: {current}."
-            if state.get("error"):
+            if state.get("postponed"):
+                phase+=" Postponed at the owner's request. This stage can resume."
+            elif state.get("error"):
                 phase+=" Run interrupted. "+str(state["error"])
             elif current.endswith("--train"):
                 run=current.removesuffix("--train")

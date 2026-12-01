@@ -22,6 +22,15 @@ COLLECTION="BurnyCoder/novel-tokens-reasoning-diffusion-llm-6b0e351201cd3f7e9c5f
 _stream=None
 
 
+class CampaignPostponed(Exception):
+    """The owner requested a resumable stop independently of study outcomes."""
+
+
+def check_postponed():
+    if (STORE/"postpone.request").is_file():
+        raise CampaignPostponed("Local campaign postponement requested.")
+
+
 def run_lock(name):
     """Prevent concurrent writers while allowing an OS-restarted process to resume."""
     directory=STORE/"locks"

@@ -15,7 +15,13 @@ from .training import calibrate,checkpoint_path,from_checkpoint,train
 
 def campaign(publish=False):
     with run_lock("campaign"):
-        _run_campaign(publish)
+        try:
+            _run_campaign(publish)
+        except runtime.CampaignPostponed:
+            if runtime._stream:
+                event("campaign_postponed")
+                runtime._stream.close()
+                runtime._stream=None
 
 
 def _run_campaign(publish):
@@ -30,6 +36,7 @@ def _run_campaign(publish):
         save_json(RESULTS/"campaign-status.json",{"current":key,"time":now()})
         finished=computed/(key+".json")
         try:
+            runtime.check_postponed()
             if finished.exists():
                 log=json.loads(finished.read_text("utf-8"))["log"]
             else:
@@ -51,6 +58,9 @@ def _run_campaign(publish):
             else:
                 report()
             save_json(done,{"name":key,"time":now()})
+        except runtime.CampaignPostponed:
+            save_json(RESULTS/"campaign-status.json",{"current":key,"postponed":True,"time":now()})
+            raise
         except Exception as exc:
             save_json(RESULTS/"campaign-status.json",{"current":key,"error":str(exc),"time":now()})
             raise

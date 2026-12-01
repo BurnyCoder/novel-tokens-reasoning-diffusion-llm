@@ -11,7 +11,7 @@ import torch
 from .evaluation import evaluate
 from .model import Canvas,Policy
 from .policy import Trace,inputs,reader_canvas,scratch,scratch_scores,step
-from .runtime import RESULTS,STORE,event,now,replace_ready,run_lock,save_json
+from .runtime import RESULTS,STORE,check_postponed,event,now,replace_ready,run_lock,save_json
 from .tasks import panel,stable
 
 
@@ -55,6 +55,7 @@ def calibrate(domain):
         rng=torch.Generator(device=model.device).manual_seed(192)
         timings=[]
         for i in range(5):
+            check_postponed()
             batch=panel(task,"train",4,5500+i)
             sync_gpu()
             started=time.perf_counter()
@@ -201,6 +202,8 @@ def _train(run,arm,task,seed,initial,delayed,warm,updates):
     optimizer=build_optimizer(model)
     rng=torch.Generator(device=model.device).manual_seed(seed+359)
     done,curves=resume(path,model,optimizer,rng,spec)
+    if done:
+        event("training_resumed",run=run,from_update=done,planned_updates=updates)
     save_json(directory/"spec.json",spec)
     def validation(at):
         measure=evaluate(model,run,arm,task,f"valid-{at:05}","valid",128,delayed,batch=16,controls=False)
@@ -211,6 +214,9 @@ def _train(run,arm,task,seed,initial,delayed,warm,updates):
             model.save_adapter(checkpoint_path("cups-init-17"))
     checks={max(1,updates//2),max(1,3*updates//4),updates}
     for it in range(done+1,updates+1):
+        if (STORE/"postpone.request").is_file():
+            save_restart(path,model,optimizer,rng,it-1,spec,curves)
+            check_postponed()
         started=time.perf_counter()
         batch=panel(task,"train",4,stable((seed,task,it,"warm" if warm else "rl")))
         if warm=="text":
