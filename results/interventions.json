@@ -10,5 +10,17 @@
       "gap": 0.0,
       "gap_given_change": null
     }
+  },
+  {
+    "id": "cups-symbols-17",
+    "stage": "test-open-vocabulary",
+    "targeted": {
+      "n": 4096,
+      "exposed": 2742,
+      "changed": 919,
+      "answers_changed": 0,
+      "gap": 0.0,
+      "gap_given_change": 0.0
+    }
   }
 ]
