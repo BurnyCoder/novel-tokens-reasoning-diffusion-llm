@@ -9,6 +9,7 @@ from xml.sax.saxutils import escape
 from zoneinfo import ZoneInfo
 from .interventions import stored_summary
 from .schedule import fixed_training_runs
+from .signal_audit import audit_run
 from .runtime import ROOT,RESULTS,atomic,now,replace_ready,save_json
 
 
@@ -39,10 +40,9 @@ def collect():
                 total=sum(counts.values())
                 entropy=-sum((v/total)*math.log2(v/total) for v in counts.values() if v) if total else None
                 row.update(symbol_counts=counts,symbol_entropy_bits=entropy,effective_symbols=2**entropy if entropy is not None else None)
-            if {"novel_only","hybrid"} & row.get("conditions",{}).keys():
-                raw=folder/row["raw"]
-                stat=raw.stat()
-                row.update(stored_summary(raw,(stat.st_mtime_ns,stat.st_size),novel_ids))
+            raw=folder/row["raw"]
+            stat=raw.stat()
+            row.update(stored_summary(raw,(stat.st_mtime_ns,stat.st_size),novel_ids))
             runs.append(row)
             for e in sample:
                 examples.append({k:e.get(k) for k in ("key","run","kind","prompt","reader","trace","gold","answer","correct","donor_answer",
@@ -154,6 +154,18 @@ def fallback_findings(decisions):
     return observations
 
 
+def sampled_finding(row):
+    s=row["sampled"]
+    value,n=max(s["answer_counts"].items(),key=lambda item:item[1])
+    return (f"{row['id']} on {row['stage']} produced {s['distinct_traces']} distinct scratchpads. "
+            f"Its most frequent answer was {value} ({n} of {s['n']}). The donor swap changed {s['donor_answer_changes']} sampled answers.")
+
+
+def signal_finding(signal):
+    return (f"Across {signal['questions']} training questions, {signal['informative_questions']} had both a correct and an incorrect rollout. "
+            f"The last {signal['trailing_zero_advantage_updates']} optimizer updates had zero leave-one-out advantage in every group.")
+
+
 def write(path,text):
     atomic(path,(text.rstrip()+"\n").encode())
 
@@ -205,6 +217,11 @@ def paper(data,figures):
                                  ("VALIGN",(0,0),(-1,-1),"TOP"),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f1f5f7")])]))
         story.append(tab)
     para(escape(primary_finding(rows)))
+    primary=next((r for r in rows if r["id"]=="cups-symbols-17" and r["stage"]=="test-cups"),None)
+    if primary:
+        para(escape(sampled_finding(primary)),"SmallLab")
+        if primary["id"] in data["signals"]:
+            para(escape(signal_finding(data["signals"][primary["id"]])),"SmallLab")
     for c in data.get("comparisons",[]):
         interval=c["ci"]
         para(escape(f"Secondary paired comparison, {c['first']} minus {c['second']} on {c['stage']}: "
@@ -260,6 +277,11 @@ def report():
     from .comparisons import paired_comparisons
     data=collect()
     data["comparisons"]=paired_comparisons()
+    data["signals"]={}
+    for finished in RESULTS.glob("*/complete.json"):
+        signal=audit_run(finished.parent)
+        if signal is not None:
+            data["signals"][finished.parent.name]=signal
     save_json(ROOT/"docs/data.json",data)
     figures=render_figures(data,ROOT/"docs/figures")
     actual=[r for r in data["runs"] if not r["stage"].startswith("valid")]
@@ -297,7 +319,10 @@ def report():
                       f"{spec.get('initial') or 'pinned base'} | {spec.get('updates',0)} |")
         write(ex/name/"experiment.md",f"# {name}\n\nConfiguration as executed\n\n```json\n{json.dumps(spec,indent=2)}\n```\n\n"+table(rows)+"\n\n[Raw measurements](../../../results/"+name+")")
         released=[r for r in rows if not r["stage"].startswith("valid")]
-        learn="\n\n".join(interpretations(rows)+intervention_findings(released)+fallback_findings([d for d in data["decisions"] if d["run"]==name]))
+        findings=interpretations(rows)+[sampled_finding(r) for r in released]+intervention_findings(released)
+        if name in data["signals"]:
+            findings.append(signal_finding(data["signals"][name]))
+        learn="\n\n".join(findings+fallback_findings([d for d in data["decisions"] if d["run"]==name]))
         write(ex/name/"learnings.md",f"# {name} findings\n\n"+learn)
         learns.append(f"## {name}\n\n{learn}")
     write(ex/"experiments.md","# Experiment index\n\nAccuracy is the share of questions answered exactly. A donor trace comes from another puzzle. Effect is the paired difference in percentage points. Each row uses the same pretrained Tiny-A2D model. RLOO subtracts the mean reward of the other rollouts of the same question. A delayed reader sees only the written trace and a fresh continuation. [Methods](../../docs/methods.md) · [Hyperparameters and budgets](../preregistration.md)\n\n"+"\n".join(matrix)+"\n\n"+summary)

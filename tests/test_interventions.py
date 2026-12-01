@@ -18,3 +18,13 @@ def test_targeted_replacement_and_counterfactual_truth():
     state = measured["state"]
     assert state["n"] == 2 and state["toward"] == state["away"] == 1
     assert state["before"] == state["after"] == .5
+
+
+def test_zero_advantage_does_not_require_a_whole_batch_to_have_the_same_reward():
+    from novel_tokens.signal_audit import informative_groups
+    def row(prompt,answer):
+        return {"prompt":prompt,"reader":prompt,"gold":"A","answer":answer}
+    outputs=[row("first","A")]*4+[row("second","B")]*4
+    assert informative_groups(outputs,numeric=False)==0
+    outputs[-1]=row("second","A")
+    assert informative_groups(outputs,numeric=False)==1

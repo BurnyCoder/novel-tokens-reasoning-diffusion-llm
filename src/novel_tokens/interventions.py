@@ -15,8 +15,15 @@ def comparable(value):
 
 def summarize(records, novel_ids):
     mixed, state = Counter(), Counter()
+    answer_counts = Counter()
+    traces = set()
+    donor_flips = 0
     for row in records:
         outputs = row["outputs"]
+        answer_counts[comparable(row["answer"])] += 1
+        traces.add(tuple(row["trace_ids"]))
+        if "donor" in outputs:
+            donor_flips += comparable(row["answer"]) != comparable(outputs["donor"])
         if "novel_only" in outputs:
             own, edited = row["trace_ids"], row["intervention_ids"]["novel_only"]
             if len(own) != len(edited) or any(
@@ -33,7 +40,8 @@ def summarize(records, novel_ids):
             expected = row["expected_counterfactual"]
             before, after = row["answer"] == expected, outputs["hybrid"] == expected
             state.update(n=1, before=before, after=after, toward=after and not before, away=before and not after)
-    result = {}
+    result = {"sampled":{"n":answer_counts.total(),"answer_counts":dict(answer_counts),
+                         "distinct_traces":len(traces),"donor_answer_changes":donor_flips}}
     if mixed:
         result["targeted"] = {
             "n": mixed["n"], "exposed": mixed["exposed"], "changed": mixed["changed"],
