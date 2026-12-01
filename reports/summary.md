@@ -7,6 +7,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-init-17 | test-cups | 4096 | 24.80 | 24.93 | 25.00 | 25.17 | -0.12 | -1.00 to 0.78 |
 | cups-init-17 | test-cups2-initialization | 26 | 19.23 | 30.77 | 23.08 | 11.54 | -11.54 | -23.08 to 0.00 |
 | cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
+| cups2-pause-17 | test-cups2 | 26 | 50.00 | 50.00 | 50.00 | 50.00 | 0.00 | 0.00 to 0.00 |
 | cups2-symbols-17 | test-cups2 | 26 | 30.77 | 30.77 | 30.77 | 30.77 | 0.00 | 0.00 to 0.00 |
 | cups2-text-17 | test-cups2 | 26 | 46.15 | 38.46 | 38.46 | 38.46 | 7.69 | 0.00 to 19.23 |
 
@@ -23,6 +24,8 @@ cups-init-17 on test-cups answered 24.80% correctly with its own trace and 24.93
 cups-init-17 on test-cups2-initialization answered 19.23% correctly with its own trace and 30.77% after the donor swap. The paired difference was -11.54 percentage points. Interval classification: rules out material effect.
 
 cups-symbols-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
+
+cups2-pause-17 on test-cups2 answered 50.00% correctly with its own trace and 50.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
 cups2-symbols-17 on test-cups2 answered 30.77% correctly with its own trace and 30.77% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
