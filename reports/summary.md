@@ -8,6 +8,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-init-17 | test-cups1-initialization | 96 | 33.33 | 31.25 | 32.29 | 29.17 | 2.08 | — |
 | cups-init-17 | test-cups2-initialization | 26 | 19.23 | 30.77 | 23.08 | 11.54 | -11.54 | -23.08 to 0.00 |
 | cups-mixed-17 | test-cups | 4096 | 23.44 | 24.27 | 25.17 | 24.68 | -0.83 | -2.37 to 0.66 |
+| cups-old32-17 | test-cups | 4096 | 25.00 | 25.00 | 24.95 | 25.00 | 0.00 | 0.00 to 0.00 |
 | cups-pause-17 | test-cups | 4096 | 25.00 | 25.00 | 25.00 | 25.05 | 0.00 | 0.00 to 0.00 |
 | cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
 | cups-text-17 | test-cups | 4096 | 23.97 | 24.44 | 24.85 | 24.78 | -0.46 | -1.37 to 0.42 |
@@ -27,6 +28,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-symbols-17 | cups-text-17 | test-cups | 1.03 | -0.95 to 3.03 |
 | cups-symbols-17 | cups-mixed-17 | test-cups | 1.56 | -0.46 to 3.64 |
 | cups-symbols-17 | cups-pause-17 | test-cups | 0.00 | -2.17 to 2.15 |
+| cups-symbols-17 | cups-old32-17 | test-cups | 0.00 | -2.17 to 2.15 |
 | cups-symbols-17 | cups-init-17 | test-cups | 0.20 | -1.66 to 2.03 |
 
 cups-mixed-17 on test-cups wrote a novel ID on 0 of 4096 questions. Resampling only novel positions changed 0 traces and 0 answers. The intact accuracy advantage was 0.00 pp.
@@ -42,6 +44,8 @@ cups-init-17 on test-cups1-initialization answered 33.33% correctly with its own
 cups-init-17 on test-cups2-initialization answered 19.23% correctly with its own trace and 30.77% after the donor swap. The paired difference was -11.54 percentage points. Interval classification: rules out material effect.
 
 cups-mixed-17 on test-cups answered 23.44% correctly with its own trace and 24.27% after the donor swap. The paired difference was -0.83 percentage points. Interval classification: rules out material effect.
+
+cups-old32-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
 cups-pause-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
