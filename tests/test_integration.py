@@ -40,8 +40,10 @@ def test_real_checkpoint_replay_rows_and_restart(tmp_path,monkeypatch):
     it,history=resume(tmp_path,model,optimizer,rng,spec)
     assert it==1 and history==[metrics]
     assert torch.equal(expected,scratch(model,pack,"symbols",rng).ids)
-    from novel_tokens import evaluation
+    from novel_tokens import evaluation,runtime
     monkeypatch.setattr(evaluation,"RESULTS",tmp_path/"panels")
+    # The acceptance probe owns its temporary control directory, independently of live experiments.
+    monkeypatch.setattr(runtime,"STORE",tmp_path/"local-controls")
     result=evaluation.evaluate(model,"smoke","symbols","cups","smoke",count=4,batch=4)
     assert result["n"]==4 and set(result["conditions"])=={"intact","donor","random","direct"}
     assert (tmp_path/"panels"/"smoke"/result["raw"]).is_file()
