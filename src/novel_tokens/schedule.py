@@ -4,6 +4,7 @@ WARMUPS = ("text", "distill")
 REPLICATED_ARMS = ("symbols", "text")
 EXTRA_SEEDS = (29, 43)
 MATH_ARMS = ("symbols", "mixed", "text")
+PANEL_SIZES = {"cups":4096,"long":1024,"cups1":128,"cups2":128,"gsm":1319,"math2":1024,"math1":256}
 
 
 def fixed_training_runs():

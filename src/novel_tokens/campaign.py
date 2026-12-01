@@ -9,7 +9,7 @@ from .evaluation import evaluate
 from .model import Policy
 from .reporting import report
 from .runtime import ROOT,RESULTS,STORE,event,now,open_log,run_lock,save_json
-from .schedule import CUP_COMPARISONS,EXTRA_SEEDS,MATH_ARMS,REPLICATED_ARMS,WARMUPS
+from .schedule import CUP_COMPARISONS,EXTRA_SEEDS,MATH_ARMS,PANEL_SIZES,REPLICATED_ARMS,WARMUPS
 from .training import calibrate,checkpoint_path,from_checkpoint,train
 
 
@@ -73,8 +73,7 @@ def _run_campaign(publish):
         milestone(run+"--train",lambda:train(run,arm,task,seed,initial,delayed,warm),run)
     def pair(run,arm="symbols",task="cups",seed=17,initial=None,delayed=False,warm=None):
         fit(run,arm,task,seed,initial,delayed,warm)
-        n={"cups":4096,"long":1024,"cups1":128,"cups2":128,"gsm":1319,"math2":1024,"math1":256}[task]
-        test(run,arm,task,"test-"+task,n,delayed)
+        test(run,arm,task,"test-"+task,PANEL_SIZES[task],delayed)
     def step_down(run,ladder,initial=None):
         parent=run
         visited=[]
@@ -88,6 +87,8 @@ def _run_campaign(publish):
                 break
             visited.append(task)
             parent=f"{task}-symbols-17"
+            # Compare the same initializer on the same held-out items at each new difficulty.
+            test(initial or "cups-init-17","symbols",task,"test-"+task+"-initialization",PANEL_SIZES[task])
             pair(parent,task=task,initial=initial)
             for arm in ("text","pause","old32"):
                 # Math fallbacks inherit the corresponding cup-trained reader and alphabet.
