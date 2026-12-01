@@ -9,6 +9,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-init-17 | test-cups2-initialization | 26 | 19.23 | 30.77 | 23.08 | 11.54 | -11.54 | -23.08 to 0.00 |
 | cups-mixed-17 | test-cups | 4096 | 23.44 | 24.27 | 25.17 | 24.68 | -0.83 | -2.37 to 0.66 |
 | cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
+| cups-text-17 | test-cups | 4096 | 23.97 | 24.44 | 24.85 | 24.78 | -0.46 | -1.37 to 0.42 |
 | cups1-old32-17 | test-cups1 | 96 | 50.00 | 50.00 | 50.00 | 50.00 | 0.00 | — |
 | cups1-pause-17 | test-cups1 | 96 | 25.00 | 25.00 | 25.00 | 25.00 | 0.00 | — |
 | cups1-symbols-17 | test-cups1 | 96 | 25.00 | 25.00 | 26.04 | 25.00 | 0.00 | — |
@@ -22,6 +23,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 
 | First checkpoint | Comparison | Evaluation | Paired accuracy difference pp | 95% CI pp |
 |---|---|---|---:|---|
+| cups-symbols-17 | cups-text-17 | test-cups | 1.03 | -0.95 to 3.03 |
 | cups-symbols-17 | cups-mixed-17 | test-cups | 1.56 | -0.46 to 3.64 |
 | cups-symbols-17 | cups-init-17 | test-cups | 0.20 | -1.66 to 2.03 |
 
@@ -40,6 +42,8 @@ cups-init-17 on test-cups2-initialization answered 19.23% correctly with its own
 cups-mixed-17 on test-cups answered 23.44% correctly with its own trace and 24.27% after the donor swap. The paired difference was -0.83 percentage points. Interval classification: rules out material effect.
 
 cups-symbols-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
+
+cups-text-17 on test-cups answered 23.97% correctly with its own trace and 24.44% after the donor swap. The paired difference was -0.46 percentage points. Interval classification: rules out material effect.
 
 cups1-old32-17 on test-cups1 answered 50.00% correctly with its own trace and 50.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: insufficient independent groups.
 
