@@ -78,7 +78,8 @@ def _run_campaign(publish):
             parent=f"{task}-symbols-17"
             pair(parent,task=task,initial=initial)
             for arm in ("text","pause","old32"):
-                base=("cups-text-17" if arm=="text" else None) if initial else None
+                # Math fallbacks inherit the corresponding cup-trained reader and alphabet.
+                base=f"cups-{arm}-17" if initial else None
                 pair(f"{task}-{arm}-17",arm,task,initial=base)
         if visited:
             curves=json.loads((RESULTS/parent/"curves.json").read_text("utf-8"))

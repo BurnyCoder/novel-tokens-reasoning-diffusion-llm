@@ -2,23 +2,46 @@
 from collections import Counter, defaultdict
 import gzip
 import json
-import os
 import random
 import numpy as np
 import torch
 from .analysis import paired_interval, verdict
 from .policy import answer, correct, scratch, trace_strings, uniform
-from .runtime import RESULTS,event,save_json
+from .runtime import RESULTS,event,replace_ready,save_json
 from .tasks import CUPS,apply_moves,panel,stable
 
 
 def paired_donors(n,seed):
+    """Exchange pairs; an odd secondary panel ends with one three-way exchange."""
+    if n < 2:
+        raise ValueError("A trace interchange requires at least two distinct problems.")
     indices=list(range(n))
     random.Random(seed).shuffle(indices)
     partners=list(range(n))
-    for a,b in zip(indices[::2],indices[1::2]):
+    paired = indices[:-3] if n % 2 else indices
+    for a,b in zip(paired[::2],paired[1::2]):
         partners[a],partners[b]=b,a
+    if n % 2:
+        a,b,c = indices[-3:]
+        partners[a],partners[b],partners[c] = b,c,a
     return partners
+
+
+def donor_blocks(partners):
+    """Recover the independent exchange cycles in recipient index order."""
+    seen = set()
+    blocks = []
+    for start in range(len(partners)):
+        if start in seen:
+            continue
+        group = []
+        index = start
+        while index not in seen:
+            group.append(index)
+            seen.add(index)
+            index = partners[index]
+        blocks.append(group)
+    return blocks
 
 
 def state_donors(rows,seed):
@@ -126,10 +149,11 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
                 event("evaluation_output",stage=stage,record=entry)
                 if len(examples)<12:
                     examples.append(entry)
-    os.replace(temporary,path)
-    blocks=[(differences[i]+differences[j])/2 for i,j in enumerate(donors) if i<j]
+    replace_ready(temporary,path)
+    blocks=donor_blocks(donors)
+    block_means=[sum(differences[i] for i in group)/len(group) for group in blocks]
     groups=len({p.program for p in rows}) if not numeric else len(rows)
-    interval=paired_interval(blocks) if groups==len(rows) else None
+    interval=paired_interval(block_means,block_sizes=[len(group) for group in blocks]) if groups==len(rows) else None
     means={k:sum(v)/len(v) for k,v in scores.items() if v}
     hist=Counter(t for tr in traces for t in tr)
     result={"id":run,"stage":stage,"arm":arm,"seed":model.seed,"task":task,"split":split,"n":len(rows),"independent_groups":groups,
