@@ -15,6 +15,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-symbols-17 | test-delayed | 1024 | 25.00 | 25.00 | 25.20 | 25.20 | 0.00 | 0.00 to 0.00 |
 | cups-symbols-17 | test-long | 1024 | 25.00 | 25.00 | 24.90 | 24.90 | 0.00 | 0.00 to 0.00 |
 | cups-symbols-17 | test-open-vocabulary | 4096 | 25.00 | 25.00 | 25.00 | 25.02 | 0.00 | 0.00 to 0.00 |
+| cups-symbols-17 | transfer-gsm | 1319 | 6.82 | 6.44 | 6.22 | 8.34 | 0.38 | -0.23 to 1.06 |
 | cups-symbols-29 | test-cups | 4096 | 25.05 | 25.05 | 24.76 | 24.29 | 0.00 | 0.00 to 0.00 |
 | cups-symbols-43 | test-cups | 4096 | 25.00 | 25.00 | 25.02 | 25.00 | 0.00 | 0.00 to 0.00 |
 | cups-text-17 | test-cups | 4096 | 23.97 | 24.44 | 24.85 | 24.78 | -0.46 | -1.37 to 0.42 |
@@ -82,6 +83,8 @@ cups-symbols-17 on test-delayed answered 25.00% correctly with its own trace and
 cups-symbols-17 on test-long answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
 cups-symbols-17 on test-open-vocabulary answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
+
+cups-symbols-17 on transfer-gsm answered 6.82% correctly with its own trace and 6.44% after the donor swap. The paired difference was 0.38 percentage points. Interval classification: rules out material effect.
 
 cups-symbols-29 on test-cups answered 25.05% correctly with its own trace and 25.05% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 

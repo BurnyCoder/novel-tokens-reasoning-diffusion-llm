@@ -60,6 +60,8 @@ cups-symbols-17 on test-long answered 25.00% correctly with its own trace and 25
 
 cups-symbols-17 on test-open-vocabulary answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
+cups-symbols-17 on transfer-gsm answered 6.82% correctly with its own trace and 6.44% after the donor swap. The paired difference was 0.38 percentage points. Interval classification: rules out material effect.
+
 cups-symbols-17 on test-cups produced 58 distinct scratchpads. Its most frequent answer was C (4096 of 4096). The donor swap changed 0 sampled answers.
 
 cups-symbols-17 on test-delayed produced 33 distinct scratchpads. Its most frequent answer was C (1024 of 1024). The donor swap changed 0 sampled answers.
@@ -67,6 +69,8 @@ cups-symbols-17 on test-delayed produced 33 distinct scratchpads. Its most frequ
 cups-symbols-17 on test-long produced 22 distinct scratchpads. Its most frequent answer was C (1024 of 1024). The donor swap changed 0 sampled answers.
 
 cups-symbols-17 on test-open-vocabulary produced 4091 distinct scratchpads. Its most frequent answer was C (4095 of 4096). The donor swap changed 2 sampled answers.
+
+cups-symbols-17 on transfer-gsm produced 103 distinct scratchpads. Its most frequent answer was 5 (38 of 1319). The donor swap changed 268 sampled answers.
 
 cups-symbols-17 on test-delayed matched the solver's hybrid answer on 22.75% of 1024 eligible problems before the state exchange and 22.75% after it. The exchange moved 0 answers toward the prediction and 0 away from it.
 
