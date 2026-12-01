@@ -36,8 +36,8 @@ def mirror(message,checkpoint=None,log_path=None,card=None):
                 continue
             source=str(ROOT/name)
             if name=="README.md":
-                card="---\nbase_model: dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1\ntags: [diffusion, reinforcement-learning]\n---\n"
-                source=(card+(ROOT/name).read_text("utf-8")).encode()
+                front_matter="---\nbase_model: dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1\ntags: [diffusion, reinforcement-learning]\n---\n"
+                source=(front_matter+(ROOT/name).read_text("utf-8")).encode()
             ops.append(CommitOperationAdd(path_in_repo=name,path_or_fileobj=source))
     if log_path and Path(log_path).is_file():
         file=Path(log_path)
