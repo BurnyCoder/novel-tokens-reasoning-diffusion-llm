@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore controlled tests of whether a masked diffusion language model learns to reason with a fresh vocabulary.">
+  <title>Can a diffusion LLM invent useful reasoning tokens?</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./explorer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Reasoning tokens</a>
+      <nav aria-label="Explorer"><a href="#results">Results</a><a href="#training">Training</a><a href="#examples">Examples</a></nav>
+    </div>
+  </header>
+  <main class="frame" id="top">
+    <section class="intro" aria-labelledby="study-title">
+      <div>
+        <p class="eyebrow">Experiment explorer</p>
+        <h1 id="study-title">Can a diffusion LLM invent <em>useful reasoning tokens?</em></h1>
+        <p class="lede">A model writes a scratchpad using newly added symbols, then reads it to answer a puzzle. Swapping scratchpads lets us test whether the written symbols change the answer.</p>
+        <div class="links"><a class="primary-link" href="https://github.com/BurnyCoder/novel-tokens-reasoning-diffusion-llm/blob/main/reports/preregistration.md">Read the preregistration</a><a href="https://github.com/BurnyCoder/novel-tokens-reasoning-diffusion-llm">Source repository</a></div>
+      </div>
+      <figure class="architecture">
+        <img src="./architecture.svg" alt="The model receives a question, fills eight scratchpad positions across four reveal rounds, then takes a fresh pass over the question and written IDs to produce an answer.">
+        <figcaption>Architecture of the primary experiment. The grid illustrates one possible reveal order.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="section" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Held-out evaluation</p><h2 id="results-title">Does the scratchpad change the answer?</h2></div>
+        <div class="release"><p id="release-time">Loading release…</p><button id="refresh" type="button">Refresh data</button></div>
+      </div>
+      <p class="section-copy">Each estimate compares accuracy on the same questions with the model’s own trace and with a length-matched donor trace. Positive values favor the original trace. The preregistered threshold is +5 percentage points.</p>
+      <p id="release-status" class="release-status" aria-live="polite"></p>
+      <div class="filters" role="group" aria-label="Filter results">
+        <label>Task<select id="task"></select></label>
+        <label>Training arm<select id="arm"></select></label>
+        <label>Training seed<select id="seed"></select></label>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><h3>Paired accuracy difference</h3><span class="unit">Percentage points</span></div>
+        <div id="effects"></div>
+        <details id="measurement-details">
+          <summary>All measurements <span id="measurement-count"></span></summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Scrollable evaluation table"><table><caption class="sr">Evaluation measurements for the selected filters</caption><thead id="measurement-head"></thead><tbody id="measurement-body"></tbody></table></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="training" class="section" aria-labelledby="training-title">
+      <div class="section-heading"><div><p class="eyebrow">During training</p><h2 id="training-title">Learning curves</h2></div><p class="live-note">Checks for new data every 30 seconds</p></div>
+      <div class="panel">
+        <div class="curve-head">
+          <div class="chart-controls"><label>Run<select id="curve-run"></select></label><label>Metric<select id="curve-metric"></select></label></div>
+          <p id="curve-last" class="readout"></p>
+        </div>
+        <div id="curve"></div>
+        <details id="curve-details"><summary>Recorded values</summary><div class="scroll short" tabindex="0" role="region" aria-label="Scrollable training values"><table><thead><tr><th scope="col">Optimizer step</th><th id="curve-value-head" scope="col">Value</th></tr></thead><tbody id="curve-values"></tbody></table></div></details>
+      </div>
+    </section>
+
+    <section id="examples" class="section" aria-labelledby="examples-title">
+      <div class="section-heading"><div><p class="eyebrow">Individual puzzles</p><h2 id="examples-title">Inspect the traces</h2></div></div>
+      <div class="panel">
+        <div class="curve-head"><div class="chart-controls"><label>Run<select id="example-run"></select></label><label>Outcome<select id="outcome"><option value="">All outcomes</option><option value="correct">Correct</option><option value="incorrect">Incorrect</option><option value="unscored">Unscored</option></select></label></div>
+          <div class="pager"><button id="prev" type="button" aria-label="Previous example">Previous</button><span id="page" aria-live="polite"></span><button id="next" type="button" aria-label="Next example">Next</button></div></div>
+        <article id="example" aria-label="Selected example"></article>
+      </div>
+    </section>
+  </main>
+  <footer class="frame"><p>Libor “Burny” Burian</p><div class="links"><a href="./data.json">Release data</a><a href="https://github.com/BurnyCoder/novel-tokens-reasoning-diffusion-llm/tree/main/reports">Research reports</a><a href="https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1">Base checkpoint</a></div></footer>
+  <noscript><p class="noscript">Enable JavaScript to filter the measurements or open the <a href="./data.json">raw data</a>.</p></noscript>
+</body>
+</html>

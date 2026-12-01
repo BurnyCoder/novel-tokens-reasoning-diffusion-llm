@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="360" viewBox="0 0 620 360" role="img" aria-labelledby="name description">
+  <title id="name">Write and read passes in the symbols-only experiment</title>
+  <desc id="description">The question goes to the writer. Two scratchpad positions are filled in each of four rounds, in an order drawn independently of model confidence. The reader receives the same question and all eight committed IDs. Final-answer correctness provides the training reward.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6" fill="none" stroke="#abd3ce" stroke-width="1.2"/></marker>
+    <rect id="written" width="23" height="15" rx="3" fill="#80dfc6"/>
+    <rect id="masked" width="23" height="15" rx="3" fill="#203f48" stroke="#76949a" stroke-dasharray="2 2"/>
+  </defs>
+  <rect width="620" height="360" rx="14" fill="#16353d"/>
+  <g font-family="Inter, Segoe UI, sans-serif">
+    <text x="28" y="35" fill="#d2e6e3" font-size="15" letter-spacing="1.4" font-weight="600">MASKED-DIFFUSION ROLLOUT</text>
+    <g fill="none" stroke="#abd3ce" stroke-width="1.7" marker-end="url(#arrow)">
+      <path d="M136 94H178"/><path d="M276 120V148"/><path d="M420 208H470V252"/>
+      <path d="M79 118V277H410"/><path d="M482 304V323"/>
+    </g>
+    <rect x="28" y="72" width="108" height="45" rx="9" fill="#284951" stroke="#7ea69f"/>
+    <text x="82" y="100" fill="#f3faf8" font-size="17" text-anchor="middle" font-weight="600">Question</text>
+    <rect x="182" y="68" width="188" height="52" rx="9" fill="#e1f4ef"/>
+    <text x="276" y="90" fill="#133b3a" font-size="18" text-anchor="middle" font-weight="700">Writer</text>
+    <text x="276" y="109" fill="#365b5a" font-size="13" text-anchor="middle">question + masked slots</text>
+    <rect x="145" y="151" width="274" height="104" rx="8" fill="#1b3c45" stroke="#73928e"/>
+    <g fill="#c1d9d4" font-size="12" text-anchor="middle">
+      <text x="163" y="171">1</text><text x="163" y="194">2</text><text x="163" y="217">3</text><text x="163" y="240">4</text>
+    </g>
+    <!-- Each row is an illustrative state after two additional positions are revealed. -->
+    <g transform="translate(179 159)"><use href="#written"/><use href="#masked" x="29"/><use href="#masked" x="58"/><use href="#masked" x="87"/><use href="#masked" x="116"/><use href="#written" x="145"/><use href="#masked" x="174"/><use href="#masked" x="203"/></g>
+    <g transform="translate(179 182)"><use href="#written"/><use href="#masked" x="29"/><use href="#written" x="58"/><use href="#masked" x="87"/><use href="#written" x="116"/><use href="#written" x="145"/><use href="#masked" x="174"/><use href="#masked" x="203"/></g>
+    <g transform="translate(179 205)"><use href="#written"/><use href="#written" x="29"/><use href="#written" x="58"/><use href="#masked" x="87"/><use href="#written" x="116"/><use href="#written" x="145"/><use href="#masked" x="174"/><use href="#written" x="203"/></g>
+    <g transform="translate(179 228)"><use href="#written"/><use href="#written" x="29"/><use href="#written" x="58"/><use href="#written" x="87"/><use href="#written" x="116"/><use href="#written" x="145"/><use href="#written" x="174"/><use href="#written" x="203"/></g>
+    <text x="478" y="198" fill="#d2e6e3" font-size="13">Written IDs</text>
+    <text x="90" y="298" fill="#bdd5d1" font-size="13">Whole question</text>
+    <rect x="414" y="256" width="137" height="49" rx="9" fill="#e1f4ef"/>
+    <text x="482" y="277" fill="#133b3a" font-size="18" text-anchor="middle" font-weight="700">Reader</text>
+    <text x="482" y="295" fill="#365b5a" font-size="13" text-anchor="middle">fresh model pass</text>
+    <text x="482" y="345" fill="#f3faf8" font-size="16" text-anchor="middle" font-weight="600">Final answer</text>
+    <use href="#written" x="28" y="326"/><text x="59" y="338" fill="#d2e6e3" font-size="13">Committed</text>
+    <use href="#masked" x="142" y="326"/><text x="173" y="338" fill="#d2e6e3" font-size="13">Masked</text>
+  </g>
+</svg>
