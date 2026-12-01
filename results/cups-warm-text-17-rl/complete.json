@@ -1,0 +1,14 @@
+{
+  "spec": {
+    "run": "cups-warm-text-17-rl",
+    "arm": "symbols",
+    "task": "cups",
+    "seed": 17,
+    "initial": "cups-warm-text-17",
+    "delayed": false,
+    "warm": null,
+    "updates": 1024
+  },
+  "finished": "2026-12-01T16:35:13.393+00:00",
+  "trainable_parameters": 1179648
+}

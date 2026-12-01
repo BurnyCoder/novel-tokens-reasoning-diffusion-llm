@@ -1,0 +1,13 @@
+{
+  "updates": 1024,
+  "questions": 4096,
+  "informative_questions": 982,
+  "zero_advantage_updates": 570,
+  "last_informative_update": 660,
+  "trailing_zero_advantage_updates": 364,
+  "sources": [
+    "2026-12-01T16-04-05.052+00-00_cups-warm-text-17-rl--train.jsonl.gz"
+  ],
+  "incomplete_interrupted_segments": [],
+  "training_finished": "2026-12-01T16:35:13.393+00:00"
+}
