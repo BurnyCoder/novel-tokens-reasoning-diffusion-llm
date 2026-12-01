@@ -1,0 +1,106 @@
+"""Resume an ordered campaign from durable per-milestone receipts."""
+import gc
+import json
+import time
+import torch
+from . import runtime
+from .analysis import fallback_reason
+from .evaluation import evaluate
+from .model import Policy
+from .reporting import report
+from .runtime import ROOT,RESULTS,STORE,event,now,open_log,save_json
+from .training import calibrate,checkpoint_path,from_checkpoint,train
+
+
+def campaign(publish=False):
+    receipts=STORE/("published-milestones" if publish else "local-milestones")
+    receipts.mkdir(parents=True,exist_ok=True)
+    def milestone(key,call,adapter=None):
+        done=receipts/(key+".json")
+        if done.exists():
+            return
+        save_json(RESULTS/"campaign-status.json",{"current":key,"time":now()})
+        open_log(key)
+        event("milestone_start",name=key)
+        try:
+            call()
+            event("milestone_complete",name=key)
+            log=runtime._stream.name
+            runtime._stream.close()
+            runtime._stream=None
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            report()
+            if publish:
+                from .release import mirror
+                mirror("Record "+key,adapter,log)
+            save_json(done,{"name":key,"time":now()})
+        except Exception as exc:
+            save_json(RESULTS/"campaign-status.json",{"current":key,"error":str(exc),"time":now()})
+            raise
+    def test(run,arm,task,stage,n,delayed=False):
+        def action():
+            model=from_checkpoint(run)
+            evaluate(model,run,arm,task,stage,count=n,delayed=delayed)
+        milestone(f"{run}--{stage}",action)
+    def fit(run,arm="symbols",task="cups",seed=17,initial=None,delayed=False,warm=None):
+        milestone(run+"--train",lambda:train(run,arm,task,seed,initial,delayed,warm),run)
+    def pair(run,arm="symbols",task="cups",seed=17,initial=None,delayed=False,warm=None):
+        fit(run,arm,task,seed,initial,delayed,warm)
+        n={"cups":4096,"long":1024,"cups1":128,"cups2":128,"gsm":1319,"math2":1024,"math1":256}[task]
+        test(run,arm,task,"test-"+task,n,delayed)
+    def step_down(run,ladder,initial=None):
+        parent=run
+        visited=[]
+        for task in ladder:
+            curves=json.loads((RESULTS/parent/"curves.json").read_text("utf-8"))
+            checks=[v for v in curves if "accuracy" in v]
+            reason=fallback_reason(checks[0]["accuracy"],checks[1:])
+            decisions=RESULTS/parent/"fallback.json"
+            save_json(decisions,{"trigger":reason,"next":task,"source":"validation","time":now()})
+            if not reason:
+                break
+            visited.append(task)
+            parent=f"{task}-symbols-17"
+            pair(parent,task=task,initial=initial)
+            for arm in ("text","pause","old32"):
+                base=("cups-text-17" if arm=="text" else None) if initial else None
+                pair(f"{task}-{arm}-17",arm,task,initial=base)
+        if visited:
+            curves=json.loads((RESULTS/parent/"curves.json").read_text("utf-8"))
+            checks=[v for v in curves if "accuracy" in v]
+            if checks[-1]["accuracy"]>checks[0]["accuracy"] and checks[-1]["delta"]>=.05:
+                original="gsm" if ladder[0].startswith("math") else "cups"
+                for task in list(reversed(visited[:-1]))+[original]:
+                    name=f"{parent}-to-{task}"
+                    pair(name,task=task,initial=parent)
+                    parent=name
+    milestone("budget-cups",lambda:calibrate("cups"))
+    def frozen():
+        model=Policy(17,"symbols")
+        model.save_adapter(checkpoint_path("cups-init-17"))
+    milestone("cups-init-17--save",frozen,"cups-init-17")
+    test("cups-init-17","symbols","cups","test-cups",4096)
+    pair("cups-symbols-17")
+    step_down("cups-symbols-17",["cups2","cups1"])
+    for arm in ("mixed","text","pause","old32"):
+        pair(f"cups-{arm}-17",arm)
+    test("cups-symbols-17","mixed","cups","test-open-vocabulary",4096)
+    for warm in ("text","distill"):
+        start=f"cups-warm-{warm}-17"
+        pair(start,warm=warm)
+        pair(start+"-rl",initial=start)
+    test("cups-symbols-17","symbols","cups","test-delayed",512,True)
+    pair("cups-bottleneck-17",delayed=True)
+    for arm in ("symbols","text"):
+        test(f"cups-{arm}-17",arm,"long","test-long",1024)
+        for seed in (29,43):
+            pair(f"cups-{arm}-{seed}",arm,seed=seed)
+    milestone("budget-math",lambda:calibrate("math"))
+    for arm in ("symbols","mixed","text"):
+        test(f"cups-{arm}-17",arm,"gsm","transfer-gsm",1319)
+    for arm in ("symbols","mixed","text"):
+        pair(f"gsm-{arm}-17",arm,"gsm",initial=f"cups-{arm}-17")
+    step_down("gsm-symbols-17",["math2","math1"],initial="cups-symbols-17")
+    milestone("campaign-complete",lambda:save_json(RESULTS/"campaign-status.json",{"current":"complete","time":now()}))

@@ -1,0 +1,180 @@
+"""Rebuild the explorer, paper and experiment directory from saved measurements."""
+import json
+import re
+from datetime import datetime
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from pathlib import Path
+from xml.sax.saxutils import escape
+from zoneinfo import ZoneInfo
+from .runtime import ROOT,RESULTS,atomic,now,save_json
+
+
+def read(path):
+    return json.loads(path.read_text("utf-8"))
+
+
+def collect():
+    runs,curves,examples=[],[],[]
+    for folder in sorted(RESULTS.glob("*")):
+        if not folder.is_dir():
+            continue
+        if (folder/"curves.json").exists():
+            curves.extend(read(folder/"curves.json"))
+        for path in sorted(folder.glob("*.json")):
+            if path.name in ("curves.json","complete.json","spec.json"):
+                continue
+            row=read(path)
+            if "accuracy" not in row:
+                continue
+            sample=row.pop("examples",[])
+            row.pop("token_counts",None)
+            runs.append(row)
+            for e in sample:
+                examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","donor_answer","expected_counterfactual","hybrid_answer")})
+    phase="Published measurements are available." if runs else "Preregistered. Model measurements are pending."
+    return dict(updated=now(),status=phase,runs=runs,curves=curves,examples=examples)
+
+
+def pct(x):
+    return "—" if x is None else f"{100*x:.2f}"
+
+
+def table(rows):
+    lines=["| Run | Evaluation | Problems | Accuracy % | Donor % | Difference pp | 95% CI pp |",
+           "|---|---|---:|---:|---:|---:|---|"]
+    for r in rows:
+        interval=r.get("ci")
+        ci="—" if not interval else " to ".join(pct(x) for x in interval)
+        lines.append(f"| {r['id']} | {r['stage']} | {r['n']} | {pct(r['accuracy'])} | {pct(r['donor_accuracy'])} | {pct(r['delta'])} | {ci} |")
+    return "\n".join(lines)
+
+
+def interpretations(rows):
+    out=[]
+    for r in rows:
+        if r["stage"].startswith("valid"):
+            continue
+        out.append(f"{r['id']} on {r['stage']} answered {pct(r['accuracy'])}% correctly with its own trace and {pct(r['donor_accuracy'])}% after the donor swap. The paired difference was {pct(r['delta'])} percentage points. The prespecified interval rule {r['verdict']}.")
+    return out or ["Confirmatory interpretation awaits the designated held-out evaluation."]
+
+
+def write(path,text):
+    atomic(path,(text.rstrip()+"\n").encode())
+
+
+def paper(data,figures):
+    """Generate an authored, dated PDF using flowables so tables can span pages."""
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
+    from reportlab.lib.utils import ImageReader
+    from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Image,LongTable,TableStyle,PageBreak
+    path=ROOT/"reports/paper.pdf"
+    temp=path.with_suffix(".tmp")
+    doc=SimpleDocTemplate(str(temp),pagesize=A4,leftMargin=48,rightMargin=48,topMargin=46,bottomMargin=48,
+                          title="Can a diffusion language model invent useful reasoning tokens?",author="Libor “Burny” Burian")
+    styles=getSampleStyleSheet()
+    styles.add(ParagraphStyle("SmallLab",parent=styles["BodyText"],fontSize=9,leading=12))
+    story=[]
+    def para(text,style="BodyText"):
+        story.append(Paragraph(text,styles[style]))
+    def aim(title,body):
+        para(title,"Heading2")
+        para(body)
+    def figure(key):
+        if key in figures:
+            img=str(figures[key])
+            w,h=ImageReader(img).getSize()
+            ratio=min(495/w,310/h)
+            story.extend([Spacer(1,8),Image(img,width=w*ratio,height=h*ratio)])
+    para("Can a diffusion language model invent useful reasoning tokens?","Title")
+    para("Libor “Burny” Burian · "+datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d %B %Y"))
+    aim("Abstract","We test whether terminal-answer reinforcement gives initially unassigned discrete tokens a causal role in a masked diffusion model. The primary comparison holds the recipient question and answer randomness fixed and exchanges written traces between puzzles. "+escape(data["status"]))
+    aim("Motivation and related work","Abstract-CoT introduced a learned discrete scratchpad with a demonstration warm-up. d1 demonstrated outcome-based reinforcement for diffusion models. Filler-token work motivates controlling extra computation. Our contribution is a within-checkpoint test of trace identity, a delayed-question test of state, and a comparison with voluntary symbol use. See references below.")
+    aim("Method","A pinned Tiny-A2D model receives exchangeably initialized symbol rows and rank-eight attention adapters. It writes eight positions in four rounds under a weight-independent reveal order. A fresh reader receives the committed IDs. Four independent rollouts per question give a leave-one-out policy gradient from final-answer correctness.")
+    figure("architecture")
+    story.append(PageBreak())
+    aim("Evaluation","The solver tracks the four contents through named swaps. We partition by move program before rendering questions. The main effect is intact minus donor exact-answer accuracy. Uncertainty uses a donor-pair bootstrap. A five-percentage-point target, alternative difficulty levels and the assessment of warm starts were fixed before measurement.")
+    rows=[r for r in data["runs"] if not r["stage"].startswith("valid")]
+    para("Results and claims","Heading2")
+    if rows:
+        content=[["Run / evaluation","n","Own %","Donor %","Effect pp","95% CI pp"]]
+        for r in rows:
+            interval=" to ".join(pct(x) for x in r["ci"]) if r["ci"] else "—"
+            content.append([Paragraph(escape(r["id"]+" / "+r["stage"]),styles["SmallLab"]),r["n"],pct(r["accuracy"]),pct(r["donor_accuracy"]),pct(r["delta"]),interval])
+        tab=LongTable(content,repeatRows=1,colWidths=[174,36,49,53,54,102])
+        tab.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#dce8f1")),("FONTSIZE",(0,0),(-1,-1),8),
+                                 ("VALIGN",(0,0),(-1,-1),"TOP"),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f1f5f7")])]))
+        story.append(tab)
+    for sentence in interpretations(rows):
+        para(escape(sentence),"SmallLab")
+    for key in ("accuracy","learning","examples"):
+        figure(key)
+    aim("Discussion and limitations","A trace-swap effect can arise from encoding a final answer. The delayed question examines whether the same IDs support a newly specified continuation. A small or imprecise intervention effect leaves room for redundant computation. Seed-specific intervals describe uncertainty over puzzles, and public math data may have appeared upstream. A bottleneck-trained checkpoint supports conclusions about that interface.")
+    aim("Conclusion","The claim about learned meaning depends on the direction and size of held-out interventions. The associated repository provides solver ground truth, individual outputs, checkpoints and the full prespecified comparison matrix.")
+    aim("Appendix and primary sources",'The <link href="https://github.com/BurnyCoder/novel-tokens-reasoning-diffusion-llm/tree/preregistration-v1/reports" color="blue">registered protocol and run matrix</link> give hyperparameters, selection rules and definitions.')
+    for name,url in [("Abstract-CoT","https://arxiv.org/abs/2604.22709"),("d1","https://arxiv.org/abs/2504.12216"),("Mask-aware policy gradients","https://arxiv.org/abs/2607.15200"),("RLOO","https://arxiv.org/abs/2402.14740"),("Filler tokens","https://arxiv.org/abs/2404.15758"),("Causal abstraction","https://arxiv.org/abs/2106.02997"),("Emergent communication measurement","https://arxiv.org/abs/1903.05168"),("GSM8K","https://github.com/openai/grade-school-math")]:
+        para(f'<link href="{url}" color="blue">{name}</link> &nbsp; {url}',"SmallLab")
+    aim("AI statement","Codex wrote this codebase and paper from the exact specification provided by a human. Human cleanup and rewriting are in progress.")
+    def footer(canvas,document):
+        canvas.setFont("Helvetica",8)
+        canvas.drawRightString(A4[0]-48,25,str(document.page))
+    doc.build(story,onFirstPage=footer,onLaterPages=footer)
+    temp.replace(path)
+
+
+def report():
+    from .figures import render_figures
+    data=collect()
+    save_json(ROOT/"docs/data.json",data)
+    figures=render_figures(data,ROOT/"docs/figures")
+    actual=[r for r in data["runs"] if not r["stage"].startswith("valid")]
+    summary=table(actual) if actual else data["status"]
+    figure_md="\n\n".join(f"![{name}](docs/figures/{Path(path).name})" for name,path in figures.items() if name!="architecture")
+    text=(ROOT/"README.md").read_text("utf-8")
+    section="<!-- RESULTS -->\n"+summary+"\n\n"+figure_md+"\n<!-- /RESULTS -->"
+    write(ROOT/"README.md",re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->",lambda _:section,text,flags=re.S))
+    write(ROOT/"reports/summary.md","# Study summary\n\n"+summary+"\n\n"+"\n\n".join(interpretations(actual)))
+    ex=ROOT/"reports/experiments"
+    all_runs=sorted({r["id"] for r in data["runs"]}|{p.parent.name for p in RESULTS.glob("*/spec.json")})
+    index=[]
+    learns=[]
+    for name in all_runs:
+        rows=[r for r in data["runs"] if r["id"]==name]
+        specpath=RESULTS/name/"spec.json"
+        spec=read(specpath) if specpath.is_file() else {}
+        write(ex/name/"experiment.md",f"# {name}\n\nConfiguration as executed\n\n```json\n{json.dumps(spec,indent=2)}\n```\n\n"+table(rows)+"\n\n[Raw measurements](../../../results/"+name+")")
+        learn="\n\n".join(interpretations(rows))
+        write(ex/name/"learnings.md",f"# {name} findings\n\n"+learn)
+        learns.append(f"## {name}\n\n{learn}")
+        index.append(f"- [{name}]({name}/experiment.md)")
+    write(ex/"experiments.md","# Experiment index\n\nAccuracy is the share of questions answered exactly. A donor trace comes from another puzzle. Effect is the paired difference in percentage points.\n\n"+("\n".join(index) or data["status"])+"\n\n"+summary)
+    write(ex/"learnings.md","# Experimental findings\n\n"+("\n\n".join(learns) or "The closest prior work motivates a warm-up and a pause-token comparison. [Literature review](../literature-review.md)"))
+    completed=list(RESULTS.glob("*/complete.json"))
+    budgets=[read(p) for p in RESULTS.glob("budget-*.json")]
+    statepath=RESULTS/"campaign-status.json"
+    state=read(statepath) if statepath.is_file() else {}
+    write(ROOT/"reports/progress.md","# Progress\n\nUpdated "+data["updated"]+". "+data["status"]+
+          f" Completed training checkpoints: {len(completed)}. Stored evaluation panels: {len(data['runs'])}.\n\n"+
+          "\n".join(f"- {b['domain']} locked budget: {b['updates']} updates, {b['slow_seconds_per_update']:.2f} measured seconds per update at the slower calibration condition." for b in budgets)+
+          "\n\nCurrent campaign milestone: "+str(state.get("current","preparing or validating the pipeline"))+". See [planned runs](planned-runs.md) and [experiments](experiments/experiments.md).")
+    paper(data,figures)
+    return data
+
+
+def dashboard(port):
+    """Serve static explorer assets and compute the live data response from atomic records."""
+    class Handler(SimpleHTTPRequestHandler):
+        def __init__(self,*args,**kwargs):
+            super().__init__(*args,directory=str(ROOT/"docs"),**kwargs)
+        def do_GET(self):
+            if self.path.split("?")[0]!="/data.json":
+                return super().do_GET()
+            payload=json.dumps(collect(),ensure_ascii=False).encode()
+            self.send_response(200)
+            self.send_header("Content-Type","application/json; charset=utf-8")
+            self.send_header("Cache-Control","no-store")
+            self.send_header("Content-Length",str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+    ThreadingHTTPServer(("127.0.0.1",port),Handler).serve_forever()

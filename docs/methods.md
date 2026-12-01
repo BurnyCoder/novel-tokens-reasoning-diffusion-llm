@@ -1,0 +1,32 @@
+# Reproducing the study
+
+The public [preregistration](../reports/preregistration.md) fixes the reward, estimator, checkpoint rule, primary comparison, threshold and treatment of fallback levels. The [run matrix](../reports/planned-runs.md) defines separate claims for ordinary and delayed settings.
+
+## Install
+
+Install [uv](https://docs.astral.sh/uv/) and a CUDA driver supporting the locked [PyTorch CUDA build](https://pytorch.org/get-started/previous-versions/). From the repository root run `uv sync --locked`. The project resolves Python 3.12. Copy `.env.example` to `.env`; choose a disk with storage for downloads and checkpoints. To place the package cache there set `UV_CACHE_DIR` in the shell before syncing. The experiment code loads `.env` when it starts.
+
+## Run and inspect
+
+```text
+uv run pytest -q
+uv run novel-tokens calibrate --domain cups
+uv run novel-tokens train --run cups-symbols-17 --arm symbols --seed 17
+uv run novel-tokens evaluate --checkpoint cups-symbols-17 --task cups --stage test-cups
+uv run novel-tokens solve --checkpoint cups-symbols-17 --question "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: AB. Which cup holds the red ball? Answer A, B, C or D."
+uv run novel-tokens dashboard --port 8765
+uv run novel-tokens report
+```
+
+In PowerShell set `$env:NTR_GPU_TEST='1'` to include the real-checkpoint acceptance test in pytest. To run the entire matrix, use `uv run novel-tokens campaign`. Rerunning the same command resumes durable milestones and training states. The project owner's `--publish` option also updates GitHub and the Hugging Face collection at each milestone. Publications require existing Git and Hugging Face authentication. Keep credentials outside the repository. Open the dashboard at `http://127.0.0.1:8765/`; public Pages snapshots refresh after publication.
+
+## Reading the data
+
+- Each experiment folder in `results` contains its run specification, training curve, panel metrics and compressed JSONL predictions. Accuracy is an exact fraction; subtracting donor accuracy from intact accuracy gives the trace effect. Convert the difference to percentage points by multiplying by 100.
+- Each prediction records the question, source and donor trace IDs, all intervened IDs, generated answers, solver answer, program and relevant counterfactual. Full timestamped rollouts also stream to stdout and compressed logs.
+- Variable `NTR_STORAGE` locates large artifacts. A checkpoint directory contains the pinned base identifier, trainable parameters in safetensors, tokenizer and a local restart file. The receiver reconstructs input embeddings from discrete IDs on every pass.
+- The [model card](https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1) documents the upstream training. The external GSM8K test assesses performance on a public benchmark and does not establish pretraining data isolation.
+
+## Mathematical check
+
+Condition on an exogenous reveal order. The trajectory log probability is the sum of the selected symbols' log probabilities at their respective masked states, plus the sampled answer log probabilities. For rollout i, subtract the mean reward over the other three rollouts of the same question. Their independence from rollout i makes this a valid baseline. Multiply this advantage by the complete log probability, negate and average over rollouts. Each reveal round backpropagates separately for memory efficiency. [RLOO](https://arxiv.org/abs/2402.14740) · [Mask-aware policy gradients](https://arxiv.org/html/2607.15200v1)
