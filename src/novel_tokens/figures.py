@@ -7,7 +7,6 @@ Matplotlib's object-oriented Agg example: https://matplotlib.org/stable/gallery/
 """
 import json
 import math
-import os
 import textwrap
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -19,6 +18,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch, Rectangle
 from matplotlib.ticker import MaxNLocator
 
+from .runtime import replace_ready
 from .tasks import normalize_number
 
 
@@ -49,7 +49,7 @@ def _save(fig, path):
         temporary = Path(tmp.name)
     try:
         fig.savefig(temporary, format="png", dpi=160, facecolor="white")
-        os.replace(temporary, path)
+        replace_ready(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
         fig.clear()

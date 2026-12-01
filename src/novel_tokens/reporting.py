@@ -7,7 +7,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from xml.sax.saxutils import escape
 from zoneinfo import ZoneInfo
-from .runtime import ROOT,RESULTS,atomic,now,save_json
+from .runtime import ROOT,RESULTS,atomic,now,replace_ready,save_json
 
 
 def read(path):
@@ -172,7 +172,7 @@ def paper(data,figures):
         canvas.setFont("Helvetica",8)
         canvas.drawRightString(A4[0]-48,25,str(document.page))
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
-    temp.replace(path)
+    replace_ready(temp,path)
 
 
 def report():
