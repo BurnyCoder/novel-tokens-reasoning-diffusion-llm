@@ -24,6 +24,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("interrupted", type=Path)
     parser.add_argument("resumed", type=Path)
+    parser.add_argument("--output",type=Path,default=RESULTS / "restart-audit.json",
+                        help="Use a distinct evidence file for each independent restart.")
     args = parser.parse_args()
     before = recorded_outputs(args.interrupted)
     after = recorded_outputs(args.resumed, max(before))
@@ -35,7 +37,7 @@ def main():
         "rollouts": sum(len(before[i]) for i in overlap),
         "mismatched_updates": [i for i in overlap if before[i] != after[i]],
     }
-    save_json(RESULTS / "restart-audit.json", report)
+    save_json(args.output,report)
     print(json.dumps(report, indent=2))
     if not overlap or report["mismatched_updates"]:
         raise SystemExit(1)

@@ -1,0 +1,10 @@
+{
+  "interrupted": "2026-12-01T03-41-21.253+00-00-recovered_cups-symbols-17--train.jsonl.gz",
+  "resumed": "2026-12-01T05-33-31.345+00-00_cups-symbols-17--train.jsonl.gz",
+  "overlapping_updates": [
+    625,
+    626
+  ],
+  "rollouts": 32,
+  "mismatched_updates": []
+}
