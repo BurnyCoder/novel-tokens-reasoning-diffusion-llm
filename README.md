@@ -1,0 +1,25 @@
+# Can a diffusion LLM invent useful reasoning tokens?
+
+We add an alphabet of previously unnamed symbols to a pretrained masked diffusion language model and reward it for correct answers. The test is concrete: give the same model another puzzle's scratchpad and measure whether its answer changes in the direction predicted by an exact solver. The primary task tracks colored objects as four cups exchange contents. Mixed-vocabulary, filler, matched ordinary-token and direct-answer comparisons test other explanations.
+
+[Interactive results explorer](https://burnycoder.github.io/novel-tokens-reasoning-diffusion-llm/) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/planned-runs.md) · [Literature review](reports/literature-review.md) · [State of the art](reports/state-of-the-art-review.md)
+
+![Question, denoising, committed symbols, fresh answer pass and verifier](docs/architecture.svg)
+
+## Method
+
+The model writes eight positions over four masked denoising rounds. A new forward pass reads the original question and the resulting IDs. The external solver assigns one for the correct answer and zero otherwise. Four independently sampled rollouts per prompt supply a leave-one-out policy-gradient baseline. The delayed-question experiment hides the earlier moves from the reader and tests the state implied by a donor trace. [Tiny-A2D](https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1) · [Abstract-CoT](https://arxiv.org/html/2604.22709v2) · [d1](https://arxiv.org/html/2504.12216v2)
+
+## Setup and entry points
+
+Use Python 3.12 and uv on a CUDA-capable machine. Clone the repository, run `uv sync --locked`, and copy `.env.example` to `.env` to choose storage. Run `uv run pytest` for the deterministic checks. The command `uv run novel-tokens --help` lists calibration, training, evaluation, interactive solving, dashboard and reporting. Large caches and resumable training checkpoints live under `NTR_STORAGE`. Public outputs and experiment records live in `results` and `reports`.
+
+## Results
+
+<!-- RESULTS -->
+The preregistration precedes model execution. Measured comparisons will populate this section from raw records.
+<!-- /RESULTS -->
+
+## Planned comparisons and reproduction
+
+Run the primary seed and controls, both warm-ups, independent seeds, longer puzzles and GSM8K transfer followed by math RL. Use validation to activate the easier-task ladders. [Detailed matrix](reports/planned-runs.md) · [Plan](reports/plan.md) · [Progress](reports/progress.md)

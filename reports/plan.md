@@ -1,0 +1,5 @@
+# Research plan
+
+Ask whether a masked diffusion model can learn its own discrete scratchpad language from reward on the final answer. First isolate causal use on a controlled full-question task; second measure voluntary use, generalization, and transfer; third test predictions about the state carried by the trace. The [preregistration](preregistration.md) defines hypotheses, statistical units, stopping rules, fallback rules and analysis choices. The [run matrix](planned-runs.md) defines the relationships among comparisons.
+
+Publish protocol, code and tests before model runs. Use an installable local project, a resumable single-GPU trainer, raw records, live metrics and a public explorer. Test both demonstration warm-ups; separate their supervision from cold-start RL. On failure verify pipeline invariants, shorten the task, preserve negative outcomes, and evaluate any successful curriculum back at original difficulty. Generate reports, paper, examples and figures from raw records after each milestone.
