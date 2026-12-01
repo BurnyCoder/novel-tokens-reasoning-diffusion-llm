@@ -4,6 +4,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 
 | Run | Evaluation | Problems | Own % | Donor % | Random % | Direct % | Difference pp | 95% CI pp |
 |---|---|---:|---:|---:|---:|---:|---:|---|
+| cups-bottleneck-17 | test-cups | 4096 | 25.00 | 25.00 | 25.00 | 25.00 | 0.00 | 0.00 to 0.00 |
 | cups-init-17 | test-cups | 4096 | 24.80 | 24.93 | 25.00 | 25.17 | -0.12 | -1.00 to 0.78 |
 | cups-init-17 | test-cups1-initialization | 96 | 33.33 | 31.25 | 32.29 | 29.17 | 2.08 | — |
 | cups-init-17 | test-cups2-initialization | 26 | 19.23 | 30.77 | 23.08 | 11.54 | -11.54 | -23.08 to 0.00 |
@@ -39,6 +40,8 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-symbols-17 | cups-warm-text-17-rl | test-cups | 0.00 | -2.17 to 2.12 |
 | cups-symbols-17 | cups-warm-distill-17-rl | test-cups | 0.05 | -2.12 to 2.20 |
 
+cups-bottleneck-17 on test-cups matched the solver's hybrid answer on 25.98% of 4096 eligible problems before the state exchange and 25.98% after it. The exchange moved 0 answers toward the prediction and 0 away from it.
+
 cups-mixed-17 on test-cups wrote a novel ID on 0 of 4096 questions. Resampling only novel positions changed 0 traces and 0 answers. The intact accuracy advantage was 0.00 pp.
 
 cups-symbols-17 on test-delayed matched the solver's hybrid answer on 22.75% of 1024 eligible problems before the state exchange and 22.75% after it. The exchange moved 0 answers toward the prediction and 0 away from it.
@@ -48,6 +51,8 @@ cups-symbols-17 on test-open-vocabulary wrote a novel ID on 2742 of 4096 questio
 cups-symbols-17. step 0: own 24.22%, difference 0.78 pp, step 768: own 25.00%, difference 0.00 pp, step 1024: own 25.00%, difference 0.00 pp. Advanced to cups2 because accuracy improved but both trace effects were below five percentage points.
 
 cups2-symbols-17. step 0: own 10.53%, difference -5.26 pp, step 768: own 31.58%, difference 0.00 pp, step 1024: own 31.58%, difference 0.00 pp. Advanced to cups1 because accuracy improved but both trace effects were below five percentage points.
+
+cups-bottleneck-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
 cups-init-17 on test-cups answered 24.80% correctly with its own trace and 24.93% after the donor swap. The paired difference was -0.12 percentage points. Interval classification: rules out material effect.
 

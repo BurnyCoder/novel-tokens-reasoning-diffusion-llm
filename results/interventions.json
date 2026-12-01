@@ -1,5 +1,16 @@
 [
   {
+    "id": "cups-bottleneck-17",
+    "stage": "test-cups",
+    "state": {
+      "n": 4096,
+      "before": 0.259765625,
+      "after": 0.259765625,
+      "toward": 0,
+      "away": 0
+    }
+  },
+  {
     "id": "cups-mixed-17",
     "stage": "test-cups",
     "targeted": {
