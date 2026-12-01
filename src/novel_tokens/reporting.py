@@ -32,6 +32,22 @@ def collect():
             for e in sample:
                 examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","correct","donor_answer","expected_counterfactual","hybrid_answer")})
     phase="Published measurements are available." if runs else "Preregistered. Model measurements are pending."
+    statusfile=RESULTS/"campaign-status.json"
+    if statusfile.is_file():
+        state=read(statusfile)
+        current=state.get("current","")
+        if current=="complete":
+            phase="Registered campaign complete."
+        elif current:
+            phase=f"Current stage: {current}."
+            if state.get("error"):
+                phase+=" Run interrupted. "+str(state["error"])
+            elif current.endswith("--train"):
+                run=current.removesuffix("--train")
+                specfile=RESULTS/run/"spec.json"
+                last=max((c["step"] for c in curves if c["id"]==run),default=0)
+                if specfile.is_file():
+                    phase+=f" Update {last} of {read(specfile)['updates']}."
     rules=[read(p) for p in sorted(RESULTS.glob("*/meaning.json"))]
     return dict(updated=now(),status=phase,runs=runs,curves=curves,examples=examples,rules=rules)
 

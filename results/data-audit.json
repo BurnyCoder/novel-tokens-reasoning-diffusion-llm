@@ -1,0 +1,36 @@
+{
+  "gsm_revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "file_sha256": {
+    "test.jsonl": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "train.jsonl": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  "split_sizes": {
+    "train": 6732,
+    "valid": 741,
+    "test": 1319
+  },
+  "exact_overlaps": {
+    "train-valid": 0,
+    "train-test": 0,
+    "valid-test": 0
+  },
+  "longest_numeric_target": 9,
+  "finite_test_panels": {
+    "cups2": {
+      "questions": 26,
+      "programs": 26
+    },
+    "cups1": {
+      "questions": 96,
+      "programs": 1
+    },
+    "math2": {
+      "questions": 848,
+      "programs": 848
+    },
+    "math1": {
+      "questions": 21,
+      "programs": 21
+    }
+  }
+}

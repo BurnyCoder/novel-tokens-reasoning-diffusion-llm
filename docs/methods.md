@@ -22,6 +22,8 @@ In PowerShell set `$env:NTR_GPU_TEST='1'` to include the real-checkpoint accepta
 
 ## Reading the data
 
+Run `uv run python scripts/audit_data.py` to reproduce input-file hashes, exact question-overlap checks and the effective size of finite fallback panels. [Data audit](../results/data-audit.json)
+
 - Each experiment folder in `results` contains its run specification, training curve, panel metrics and compressed JSONL predictions. Accuracy is an exact fraction; subtracting donor accuracy from intact accuracy gives the trace effect. Convert the difference to percentage points by multiplying by 100.
 - Each prediction records the question, source and donor trace IDs, all intervened IDs, generated answers, solver answer, program and relevant counterfactual. Full timestamped rollouts also stream to stdout and compressed logs.
 - Variable `NTR_STORAGE` locates large artifacts. A checkpoint directory contains the pinned base identifier, trainable parameters in safetensors, tokenizer and a local restart file. The receiver reconstructs input embeddings from discrete IDs on every pass.
