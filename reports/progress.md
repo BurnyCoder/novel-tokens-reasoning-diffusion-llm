@@ -1,7 +1,7 @@
 # Progress
 
-Updated 2026-12-01T03:03:34.539+00:00. Preregistered. Model measurements are pending. Completed training checkpoints: 0. Stored evaluation panels: 0.
+Updated 2026-12-01T03:19:20.258+00:00. Preregistered. Model measurements are pending. Completed training checkpoints: 0. Stored evaluation panels: 0.
 
+- cups locked budget: 1024 updates, 1.97 measured seconds per update at the slower calibration condition.
 
-
-Current campaign milestone: preparing or validating the pipeline. See [planned runs](planned-runs.md) and [experiments](experiments/experiments.md).
+Current campaign milestone: budget-cups. See [planned runs](planned-runs.md) and [experiments](experiments/experiments.md).
