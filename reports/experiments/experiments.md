@@ -4,6 +4,7 @@ Accuracy is the share of questions answered exactly. A donor trace comes from an
 
 | Run | Scratchpad | Reader | Objective | Training task | Initial checkpoint | Updates |
 |---|---|---|---|---|---|---:|
+| [cups-bottleneck-17](cups-bottleneck-17/experiment.md) | symbols | delayed query | outcome-only RLOO | cups | pinned base | 1024 |
 | [cups-init-17](cups-init-17/experiment.md) | symbols | full question | frozen | — | pinned base | 0 |
 | [cups-mixed-17](cups-mixed-17/experiment.md) | mixed | full question | outcome-only RLOO | cups | pinned base | 1024 |
 | [cups-old32-17](cups-old32-17/experiment.md) | old32 | full question | outcome-only RLOO | cups | pinned base | 1024 |

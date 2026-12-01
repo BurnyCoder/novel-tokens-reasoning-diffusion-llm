@@ -1,0 +1,14 @@
+{
+  "spec": {
+    "run": "cups-bottleneck-17",
+    "arm": "symbols",
+    "task": "cups",
+    "seed": 17,
+    "initial": null,
+    "delayed": true,
+    "warm": null,
+    "updates": 1024
+  },
+  "finished": "2026-12-01T18:10:06.425+00:00",
+  "trainable_parameters": 1179648
+}

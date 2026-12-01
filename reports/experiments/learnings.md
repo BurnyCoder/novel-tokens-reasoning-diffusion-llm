@@ -1,5 +1,11 @@
 # Experimental findings
 
+## cups-bottleneck-17
+
+Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 501 had both a correct and an incorrect rollout. The last 301 optimizer updates had zero leave-one-out advantage in every group.
+
 ## cups-init-17
 
 cups-init-17 on test-cups answered 24.80% correctly with its own trace and 24.93% after the donor swap. The paired difference was -0.12 percentage points. Interval classification: rules out material effect.

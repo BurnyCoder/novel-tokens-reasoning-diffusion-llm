@@ -1,0 +1,10 @@
+{
+  "run": "cups-bottleneck-17",
+  "arm": "symbols",
+  "task": "cups",
+  "seed": 17,
+  "initial": null,
+  "delayed": true,
+  "warm": null,
+  "updates": 1024
+}

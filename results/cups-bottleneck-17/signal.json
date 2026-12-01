@@ -1,0 +1,13 @@
+{
+  "updates": 1024,
+  "questions": 4096,
+  "informative_questions": 501,
+  "zero_advantage_updates": 781,
+  "last_informative_update": 723,
+  "trailing_zero_advantage_updates": 301,
+  "sources": [
+    "2026-12-01T17-36-38.227+00-00_cups-bottleneck-17--train.jsonl.gz"
+  ],
+  "incomplete_interrupted_segments": [],
+  "training_finished": "2026-12-01T18:10:06.425+00:00"
+}
