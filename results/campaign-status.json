@@ -1,4 +1,5 @@
 {
-  "current": "cups-init-17--save",
-  "time": "2026-12-01T03:19:29.354+00:00"
+  "current": "cups-init-17--test-cups",
+  "error": "event() got multiple values for argument 'kind'",
+  "time": "2026-12-01T03:21:56.206+00:00"
 }
