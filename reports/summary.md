@@ -13,6 +13,8 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 |---|---|---|---:|---|
 | cups-symbols-17 | cups-init-17 | test-cups | 0.20 | -1.66 to 2.03 |
 
+cups-symbols-17. step 0: own 24.22%, difference 0.78 pp, step 768: own 25.00%, difference 0.00 pp, step 1024: own 25.00%, difference 0.00 pp. Advanced to cups2 because accuracy improved but both trace effects were below five percentage points.
+
 cups-init-17 on test-cups answered 24.80% correctly with its own trace and 24.93% after the donor swap. The paired difference was -0.12 percentage points. Interval classification: rules out material effect.
 
 cups-symbols-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.

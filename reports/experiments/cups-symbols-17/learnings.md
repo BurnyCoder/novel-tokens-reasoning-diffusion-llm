@@ -5,3 +5,5 @@ cups-symbols-17 on test-cups answered 25.00% correctly with its own trace and 25
 cups-symbols-17 on test-cups produced 58 distinct scratchpads. Its most frequent answer was C (4096 of 4096). The donor swap changed 0 sampled answers.
 
 Across 4096 training questions, 455 had both a correct and an incorrect rollout. The last 768 optimizer updates had zero leave-one-out advantage in every group.
+
+cups-symbols-17. step 0: own 24.22%, difference 0.78 pp, step 768: own 25.00%, difference 0.00 pp, step 1024: own 25.00%, difference 0.00 pp. Advanced to cups2 because accuracy improved but both trace effects were below five percentage points.
