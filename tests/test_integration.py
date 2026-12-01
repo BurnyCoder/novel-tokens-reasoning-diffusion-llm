@@ -5,7 +5,7 @@ import torch
 
 
 @pytest.mark.skipif(os.environ.get("NTR_GPU_TEST")!="1",reason="set NTR_GPU_TEST=1 for the published real-checkpoint acceptance test")
-def test_real_checkpoint_replay_rows_and_restart(tmp_path):
+def test_real_checkpoint_replay_rows_and_restart(tmp_path,monkeypatch):
     from transformers import AutoTokenizer
     from novel_tokens.model import Policy,SYMBOLS
     from novel_tokens.policy import step,scratch
@@ -37,3 +37,8 @@ def test_real_checkpoint_replay_rows_and_restart(tmp_path):
     it,history=resume(tmp_path,model,optimizer,rng,spec)
     assert it==1 and history==[metrics]
     assert torch.equal(expected,scratch(model,pack,"symbols",rng).ids)
+    from novel_tokens import evaluation
+    monkeypatch.setattr(evaluation,"RESULTS",tmp_path/"panels")
+    result=evaluation.evaluate(model,"smoke","symbols","cups","smoke",count=4,batch=4)
+    assert result["n"]==4 and set(result["conditions"])=={"intact","donor","random","direct"}
+    assert (tmp_path/"panels"/"smoke"/result["raw"]).is_file()

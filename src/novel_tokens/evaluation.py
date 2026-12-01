@@ -123,7 +123,7 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
                        "hybrid_key":rows[changed[k]].key if delayed and changed[k] is not None else None,
                        "same_key":rows[same[k]].key if delayed and same[k] is not None else None}
                 raw.write(json.dumps(entry,ensure_ascii=False)+"\n")
-                event("evaluation_output",**entry)
+                event("evaluation_output",stage=stage,record=entry)
                 if len(examples)<12:
                     examples.append(entry)
     os.replace(temporary,path)
