@@ -1,0 +1,22 @@
+{
+  "programs": 4096,
+  "donor_pairs": 2048,
+  "gold_counts": {
+    "A": 1024,
+    "B": 1024,
+    "D": 1024,
+    "C": 1024
+  },
+  "own_answer_counts": {
+    "C": 4096
+  },
+  "correct_counts": {
+    "intact": 1024,
+    "donor": 1024,
+    "random": 1027,
+    "direct": 1025
+  },
+  "changed_answers": 0,
+  "nonzero_gradient_updates": 230,
+  "max_replay_error": 9.5367431640625e-07
+}
