@@ -34,6 +34,7 @@ To try a released adapter, pass its Hugging Face model ID to `uv run novel-token
 | cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
 | cups-symbols-17 | test-open-vocabulary | 4096 | 25.00 | 25.00 | 25.00 | 25.02 | 0.00 | 0.00 to 0.00 |
 | cups-text-17 | test-cups | 4096 | 23.97 | 24.44 | 24.85 | 24.78 | -0.46 | -1.37 to 0.42 |
+| cups-warm-distill-17 | test-cups | 4096 | 23.88 | 23.90 | 24.22 | 24.61 | -0.02 | -0.07 to 0.00 |
 | cups-warm-text-17 | test-cups | 4096 | 25.10 | 24.85 | 25.12 | 24.51 | 0.24 | -0.51 to 0.98 |
 | cups-warm-text-17-rl | test-cups | 4096 | 25.00 | 25.00 | 24.98 | 25.00 | 0.00 | 0.00 to 0.00 |
 | cups1-old32-17 | test-cups1 | 96 | 50.00 | 50.00 | 50.00 | 50.00 | 0.00 | — |
