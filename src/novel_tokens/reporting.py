@@ -45,7 +45,7 @@ def collect():
                 row.update(stored_summary(raw,(stat.st_mtime_ns,stat.st_size),novel_ids))
             runs.append(row)
             for e in sample:
-                examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","correct","donor_answer",
+                examples.append({k:e.get(k) for k in ("key","run","kind","prompt","reader","trace","gold","answer","correct","donor_answer",
                                                        "expected_counterfactual","hybrid_answer","outputs","intervention_ids")})
     phase="Published measurements are available." if runs else "Preregistered. Model measurements are pending."
     statusfile=RESULTS/"campaign-status.json"
@@ -102,9 +102,24 @@ def primary_finding(rows):
     if primary is None:
         return "The confirmatory trained-checkpoint comparison is pending."
     interval=primary["ci"]
+    classification={"rules out material effect":"Its upper bound is below the registered five-point target.",
+                    "supports material effect":"Its lower bound exceeds the registered five-point target.",
+                    "inconclusive":"The interval overlaps the registered five-point target."}
     return (f"On {primary['n']:,} held-out programs, the first trained checkpoint answered "
             f"{pct(primary['accuracy'])}% correctly with its own trace and {pct(primary['donor_accuracy'])}% after a donor swap. "
-            f"The difference was {pct(primary['delta'])} percentage points (paired 95% interval {pct(interval[0])} to {pct(interval[1])}).")
+            f"The difference was {pct(primary['delta'])} percentage points (paired 95% interval {pct(interval[0])} to {pct(interval[1])}). "
+            +classification[primary["verdict"]])
+
+
+def matched_example(examples):
+    """Compare the first designated held-out puzzle across the core seed-17 checkpoints."""
+    arms=["cups-symbols-17","cups-init-17","cups-text-17","cups-mixed-17","cups-pause-17","cups-old32-17",
+          "cups-warm-text-17-rl","cups-warm-distill-17-rl"]
+    primary=next((e for e in examples if e["run"]==arms[0] and e["kind"]=="test-cups"),None)
+    if not primary:
+        return []
+    eligible={e["run"]:e for e in examples if e["key"]==primary["key"] and e["kind"]=="test-cups"}
+    return [eligible[arm] for arm in arms if arm in eligible]
 
 
 def comparison_table(rows):
@@ -173,9 +188,11 @@ def paper(data,figures):
     aim("Abstract","We test whether terminal-answer reinforcement gives initially unassigned discrete tokens a causal role in a masked diffusion model. The primary comparison holds the recipient question and answer randomness fixed and exchanges written traces between puzzles. "+escape(primary_finding(data["runs"])))
     aim("Motivation and related work","Abstract-CoT introduced a learned discrete scratchpad with a demonstration warm-up. d1 demonstrated outcome-based reinforcement for diffusion models. Filler-token work motivates controlling extra computation. Our contribution is a within-checkpoint test of trace identity, a delayed-question test of state, and a comparison with voluntary symbol use. See references below.")
     aim("Method","A pinned Tiny-A2D model receives exchangeably initialized symbol rows and rank-eight attention adapters. It writes eight positions in four rounds under a weight-independent reveal order. A fresh reader receives the committed IDs. Four independent rollouts per question give a leave-one-out policy gradient from final-answer correctness.")
+    para('The <link href="https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1/tree/c8d24a3f4adaeef46881b450e1bf7d1005203bd7" color="blue">Qwen3-0.6B masked-diffusion checkpoint</link> supplies the original vocabulary and denoiser. The added rows share the model\'s effective input/output tying. We train the rows together with adapters on the attention query and value projections. The prompt, committed scratchpad and ordinary answer occupy distinct fields.')
     figure("architecture")
     story.append(PageBreak())
     aim("Evaluation","The solver tracks the four contents through named swaps. We partition by move program before rendering questions. The main effect is intact minus donor exact-answer accuracy. Uncertainty uses a donor-pair bootstrap. A five-percentage-point target, alternative difficulty levels and the assessment of warm starts were fixed before measurement.")
+    para("We sample one final answer per condition and reuse the recipient's answer sampling draws. Evaluated swap pairs stay together across 10,000 bootstrap resamples. A 95% interval wholly above five percentage points supports a material effect. An upper bound below five rules out an effect of that size for the checkpoint and task. Otherwise the result is inconclusive.")
     rows=[r for r in data["runs"] if not r["stage"].startswith("valid")]
     para("Results and claims","Heading2")
     if rows:
@@ -201,8 +218,32 @@ def paper(data,figures):
         para(escape(decision),"SmallLab")
     for key in ("accuracy","learning","examples"):
         figure(key)
+    matched=matched_example(data["examples"])
+    if matched:
+        para("One held-out puzzle across checkpoints","Heading2")
+        para(escape(matched[0]["prompt"]+" Solver answer: "+matched[0]["gold"]+"."))
+        content=[["Checkpoint","Committed token IDs","Own","Donor","Random","Direct"]]
+        for e in matched:
+            ids=" ".join(str(i) for i in e["intervention_ids"]["intact"])
+            content.append([Paragraph(escape(e["run"]),styles["SmallLab"]),Paragraph(ids,styles["SmallLab"]),
+                            *[e["outputs"].get(k,"—") for k in ("intact","donor","random","direct")]])
+        tab=LongTable(content,repeatRows=1,colWidths=[116,180,34,38,47,38])
+        tab.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#dce8f1")),
+                                 ("FONTSIZE",(0,0),(-1,-1),8),("VALIGN",(0,0),(-1,-1),"TOP")]))
+        story.append(tab)
+        para("This is the first puzzle in the fixed primary panel. The explorer includes additional successes, failures and the exact IDs passed to each reader.","SmallLab")
     aim("Discussion and limitations","A trace-swap effect can arise from encoding a final answer. The delayed question examines whether the same IDs support a newly specified continuation. A small or imprecise intervention effect leaves room for redundant computation. Seed-specific intervals describe uncertainty over puzzles, and public math data may have appeared upstream. A bottleneck-trained checkpoint supports conclusions about that interface.")
-    aim("Conclusion","The claim about learned meaning depends on the direction and size of held-out interventions. The associated repository provides solver ground truth, individual outputs, checkpoints and the full prespecified comparison matrix.")
+    aim("Conclusion",escape(primary_finding(rows))+" A candidate interpretation of a particular symbol also requires a validation-derived rule to predict held-out counterfactual answers.")
+    aim("Appendix · Data and training","In cup training, the generator samples an ordered program from its assigned split, chooses an initial arrangement and queries a color. For the primary evaluation, each distinct program contributes one question, with balanced answer classes. The random-trace reader uses independent uniform tokens from the permitted alphabet. In the delayed interface, the writer sees the prefix. A new reader receives only the trace, final swap and query. The oracle applies the recipient's suffix to the donor's state.")
+    para("The group advantage for rollout i is its reward minus the mean reward over its three siblings. Its score is the sum of the log probabilities of every committed scratchpad and answer token. Averaging the negative advantage times this score implements the loss. We use four questions per update, unit-temperature sampling and one on-policy replay. AdamW uses learning rates 0.0001 for the adapters and 0.0005 for the lexical rows, zero weight decay and a global gradient norm cap of one.")
+    for path_budget in sorted(RESULTS.glob("budget-*.json")):
+        b=read(path_budget)
+        para(escape(f"The {b['domain']} calibration on {b['gpu']} measured {b['slow_seconds_per_update']:.2f} seconds per update at the slower condition and fixed {b['updates']} updates per matched RL arm."),"SmallLab")
+    audit_path=RESULTS/"data-audit.json"
+    if audit_path.is_file():
+        audit=read(audit_path)
+        split=audit["split_sizes"]
+        para(escape(f"The pinned GSM8K files yield {split['train']:,} training questions, {split['valid']:,} development questions and {split['test']:,} official test questions. We found {sum(audit['exact_overlaps'].values())} exact question overlaps across these splits. Answers are compared as decimal values. The public benchmark may have appeared in upstream model training."))
     aim("Appendix and primary sources",'The <link href="https://github.com/BurnyCoder/novel-tokens-reasoning-diffusion-llm/tree/preregistration-v1/reports" color="blue">registered protocol and run matrix</link> give hyperparameters, selection rules and definitions.')
     for name,url in [("Abstract-CoT","https://arxiv.org/abs/2604.22709"),("d1","https://arxiv.org/abs/2504.12216"),("Mask-aware policy gradients","https://arxiv.org/abs/2607.15200"),("RLOO","https://arxiv.org/abs/2402.14740"),("Filler tokens","https://arxiv.org/abs/2404.15758"),("Causal abstraction","https://arxiv.org/abs/2106.02997"),("Emergent communication measurement","https://arxiv.org/abs/1903.05168"),("GSM8K","https://github.com/openai/grade-school-math")]:
         para(f'<link href="{url}" color="blue">{name}</link> &nbsp; {url}',"SmallLab")

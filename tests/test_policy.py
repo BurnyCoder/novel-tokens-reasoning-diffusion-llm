@@ -6,14 +6,44 @@ from novel_tokens.analysis import paired_interval, verdict, fallback_reason
 
 
 def test_rloo_matches_enumerated_expected_reward_gradient():
-    theta=torch.tensor(0.35,dtype=torch.double,requires_grad=True)
-    prob=theta.sigmoid()
-    estimator=theta*0
-    for pair in itertools.product((0,1), repeat=2):
-        x=torch.tensor(pair,dtype=torch.double)
-        p=torch.where(x.bool(),prob,1-prob)
-        estimator=estimator+p.prod().detach()*(advantages(x.reshape(1,2)).flatten()*p.log()).mean()
-    assert torch.allclose(torch.autograd.grad(estimator,theta)[0],prob.detach()*(1-prob.detach()))
+    # One writer bit and one answer bit give four possible trajectories per rollout.
+    # The reader's two logits intentionally differ, giving the writer a causal gradient.
+    theta=torch.tensor([.35,-.7,.8],dtype=torch.double,requires_grad=True)
+    z,a=torch.tensor(list(itertools.product((0,1),repeat=2))).T
+    writer=theta[0].sigmoid()
+    reader=theta[1:][z].sigmoid()
+    prob=torch.where(z.bool(),writer,1-writer)*torch.where(a.bool(),reader,1-reader)
+    exact=torch.autograd.grad((prob*a).sum(),theta,retain_graph=True)[0]
+    groups=torch.tensor(list(itertools.product(range(len(prob)),repeat=4)))
+    likelihood=prob[groups]
+    rewards=a[groups].double()
+    score=(advantages(rewards)*likelihood.log()).mean(dim=1)
+    expected_estimator=(likelihood.prod(dim=1).detach()*score).sum()
+    assert torch.allclose(torch.autograd.grad(expected_estimator,theta)[0],exact,atol=1e-12,rtol=0)
+
+
+def test_fresh_numeric_reader_exposes_only_committed_digits():
+    from types import SimpleNamespace
+    from novel_tokens.model import Canvas
+    from novel_tokens.policy import answer_states
+    mask=99
+    seen=[]
+
+    def logits(canvas,positions,mode):
+        seen.append((canvas.ids.clone(),positions.clone()))
+        return torch.zeros((1,1,13))
+
+    model=SimpleNamespace(device="cpu",tok=SimpleNamespace(mask_token_id=mask,pad_token_id=0,
+                          encode=lambda *args,**kwargs:[8]),constant=lambda ids,n:torch.tensor(ids).expand(n,-1),
+                          logits=logits,support=lambda mode:torch.arange(13))
+    reader=Canvas(torch.tensor([[33,34]]),torch.ones(1,2,dtype=torch.long))
+    machine=answer_states(model,reader,torch.tensor([[23,24]]),numeric=True)
+    first,_,_=next(machine)
+    assert first[0,12].isneginf() and first[0,11].isneginf()
+    machine.send(torch.tensor([7]))
+    assert seen[0][0].tolist()==[[33,34,23,24,8]+[mask]*12]
+    assert seen[1][0].tolist()==[[33,34,23,24,8,7]+[mask]*11]
+    assert [pos.item() for _,pos in seen]==[5,6]
 
 
 def test_sampling_replay_and_common_noise():

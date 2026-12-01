@@ -245,7 +245,9 @@ def _example_outcome(row):
 def _examples(rows):
     """Display the first saved success and failure in release order with solver ground truth."""
     selections = {}
-    for row in rows:
+    prioritized = sorted(rows, key=lambda row: (row.get("run") != PRIMARY or row.get("kind") != "test-cups",
+                                                str(row.get("kind","")).startswith("valid")))
+    for row in prioritized:
         outcome = _example_outcome(row)
         if outcome is not None and row.get("prompt"):
             selections.setdefault(outcome, row)
