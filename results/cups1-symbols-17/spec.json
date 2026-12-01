@@ -1,0 +1,10 @@
+{
+  "run": "cups1-symbols-17",
+  "arm": "symbols",
+  "task": "cups1",
+  "seed": 17,
+  "initial": null,
+  "delayed": false,
+  "warm": null,
+  "updates": 1024
+}
