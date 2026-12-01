@@ -1,0 +1,3 @@
+# Runtime verification notes
+
+The first real-checkpoint acceptance test stopped before inference. Transformers' dynamic import scanner requires the optional `dllm` import in the upstream model file's command-line demonstration. The model class itself uses PyTorch and Transformers. The loader now imports the authors' exact local file as a module, verifies its SHA-256 against the pinned Hub revision, and calls the released model class directly. This preserves the published bidirectional attention implementation and avoids installing unrelated training engines. Source: [pinned model implementation](https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1/blob/c8d24a3f4adaeef46881b450e1bf7d1005203bd7/modeling_qwen3.py).

@@ -4,6 +4,8 @@ The original model code lives at the revision in runtime.REV. Calling its
 backbone directly avoids the inherited causal language-model loss and projects
 only the positions that are actually revealed.
 """
+import hashlib
+import importlib.util
 import random
 from dataclasses import dataclass
 from functools import lru_cache
@@ -13,10 +15,26 @@ from torch import nn
 from torch.nn import functional as F
 from peft import LoraConfig, get_peft_model
 from safetensors.torch import load_file, save_file
-from transformers import AutoModelForMaskedLM, AutoTokenizer
+from huggingface_hub import snapshot_download
+from transformers import AutoTokenizer
 from .runtime import MODEL,REV,STORE,save_json
 
 SYMBOLS=tuple(f"<|z{i:02d}|>" for i in range(32))
+
+
+@lru_cache(maxsize=1)
+def released_model():
+    """Import the authors' byte-verified model class without scanning their optional CLI demo."""
+    snapshot=STORE/"hub"/("models--"+MODEL.replace("/","--"))/"snapshots"/REV
+    if not (snapshot/"model.safetensors").exists():
+        snapshot=Path(snapshot_download(MODEL,revision=REV,cache_dir=str(STORE/"hub")))
+    source=snapshot/"modeling_qwen3.py"
+    if hashlib.sha256(source.read_bytes()).hexdigest()!="624175f036b6552db473e911e5ec57a09d518c7241b11bc375a7b4bf558675ce":
+        raise ValueError("Pinned model implementation failed its SHA-256 integrity check.")
+    spec=importlib.util.spec_from_file_location("tiny_a2d_pinned_qwen3",source)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return snapshot,module
 
 
 @dataclass
@@ -39,10 +57,8 @@ class Policy(nn.Module):
         self.device=torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         torch.manual_seed(seed)
         dtype=torch.bfloat16 if self.device.type=="cuda" else torch.float32
-        cached=STORE/"hub"/("models--"+MODEL.replace("/","--"))/"snapshots"/REV
-        source=str(cached) if (cached/"model.safetensors").exists() else MODEL
-        options={"revision":REV,"trust_remote_code":True}
-        self.tok=AutoTokenizer.from_pretrained(source,**options)
+        source,module=released_model()
+        self.tok=AutoTokenizer.from_pretrained(source,local_files_only=True)
         self.old_size=self.tok.vocab_size
         count=self.tok.add_tokens(list(SYMBOLS),special_tokens=False)
         if count!=len(SYMBOLS):
@@ -50,7 +66,8 @@ class Policy(nn.Module):
         self.new_ids=self.tok.convert_tokens_to_ids(list(SYMBOLS))
         if any(self.tok.encode(s,add_special_tokens=False)!=[i] for s,i in zip(SYMBOLS,self.new_ids)):
             raise RuntimeError("A new symbol was split during encoding.")
-        base=AutoModelForMaskedLM.from_pretrained(source,dtype=dtype,attn_implementation="sdpa",**options)
+        config=module.A2DQwen3Config.from_pretrained(source,local_files_only=True)
+        base=module.A2DQwen3LMHeadModel.from_pretrained(source,config=config,dtype=dtype,attn_implementation="sdpa",local_files_only=True)
         base.requires_grad_(False)
         self.head=base.get_output_embeddings()
         self.embed=base.get_input_embeddings()
