@@ -2,7 +2,11 @@
 
 We add an alphabet of previously unnamed symbols to a pretrained masked diffusion language model and reward it for correct answers. The test is concrete: give the same model another puzzle's scratchpad and measure whether its answer changes in the direction predicted by an exact solver. The primary task tracks colored objects as four cups exchange contents. Mixed-vocabulary, filler, matched ordinary-token and direct-answer comparisons test other explanations.
 
-[Interactive results explorer](https://burnycoder.github.io/novel-tokens-reasoning-diffusion-llm/) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/planned-runs.md) · [Literature review](reports/literature-review.md) · [State of the art](reports/state-of-the-art-review.md)
+<!-- HIGHLIGHT -->
+Before RL the model answered 24.80% correctly with its own symbols and 24.93% after the trace exchange. The confirmatory trained-checkpoint comparison is pending.
+<!-- /HIGHLIGHT -->
+
+[Interactive results explorer](https://burnycoder.github.io/novel-tokens-reasoning-diffusion-llm/) · [Paper](reports/paper.pdf) · [Checkpoint collection](https://huggingface.co/collections/BurnyCoder/novel-tokens-reasoning-diffusion-llm-6b0e351201cd3f7e9c5f7cac) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/planned-runs.md) · [Literature review](reports/literature-review.md) · [State of the art](reports/state-of-the-art-review.md)
 
 ![Question, denoising, committed symbols, fresh answer pass and verifier](docs/architecture.svg)
 
@@ -13,6 +17,8 @@ The model writes eight positions over four masked denoising rounds. A new forwar
 ## Setup and entry points
 
 Use Python 3.12 and uv on a CUDA-capable machine. Clone the repository, run `uv sync --locked`, and copy `.env.example` to `.env` to choose storage. Run `uv run pytest` for the deterministic checks. The command `uv run novel-tokens --help` lists calibration, training, evaluation, interactive solving, dashboard and reporting. Large caches and resumable training checkpoints live under `NTR_STORAGE`. Public outputs and experiment records live in `results` and `reports`.
+
+To try a released adapter, pass its Hugging Face model ID to `uv run novel-tokens solve --checkpoint MODEL_ID --question "YOUR QUESTION"`. The command prints the raw scratchpad IDs, decoded tokens and answer. Run `uv run novel-tokens dashboard` to view live local measurements. Run `uv run novel-tokens report` to regenerate the tables, publication figures and dated PDF. [Installation, examples and full reproduction](docs/methods.md)
 
 ## Results
 
@@ -31,3 +37,5 @@ Use Python 3.12 and uv on a CUDA-capable machine. Clone the repository, run `uv 
 ## Planned comparisons and reproduction
 
 Run the primary seed and controls, both warm-ups, independent seeds, longer puzzles and GSM8K transfer followed by math RL. Use validation to activate the easier-task ladders. [Detailed matrix](reports/planned-runs.md) · [Plan](reports/plan.md) · [Progress](reports/progress.md)
+
+The project uses PyTorch and PEFT for the policy, a deterministic Python solver for the cup puzzles, NumPy for paired bootstrap intervals, and Matplotlib and ReportLab for the paper. The static explorer reads the same measured records as the local dashboard. [Implementation](src/novel_tokens) · [Raw evidence](results) · [Experiment records](reports/experiments/experiments.md)

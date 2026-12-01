@@ -9,6 +9,7 @@ from .evaluation import evaluate
 from .model import Policy
 from .reporting import report
 from .runtime import ROOT,RESULTS,STORE,event,now,open_log,run_lock,save_json
+from .schedule import CUP_COMPARISONS,EXTRA_SEEDS,MATH_ARMS,REPLICATED_ARMS,WARMUPS
 from .training import calibrate,checkpoint_path,from_checkpoint,train
 
 
@@ -44,10 +45,11 @@ def _run_campaign(publish):
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
-            report()
             if publish:
                 from .release import mirror
                 mirror("Record "+key,adapter,log,card=card)
+            else:
+                report()
             save_json(done,{"name":key,"time":now()})
         except Exception as exc:
             save_json(RESULTS/"campaign-status.json",{"current":key,"error":str(exc),"time":now()})
@@ -98,10 +100,10 @@ def _run_campaign(publish):
     test("cups-init-17","symbols","cups","test-cups",4096)
     pair("cups-symbols-17")
     step_down("cups-symbols-17",["cups2","cups1"])
-    for arm in ("mixed","text","pause","old32"):
+    for arm in CUP_COMPARISONS:
         pair(f"cups-{arm}-17",arm)
     test("cups-symbols-17","mixed","cups","test-open-vocabulary",4096)
-    for warm in ("text","distill"):
+    for warm in WARMUPS:
         start=f"cups-warm-{warm}-17"
         pair(start,warm=warm)
         pair(start+"-rl",initial=start)
@@ -112,14 +114,14 @@ def _run_campaign(publish):
     pair("cups-bottleneck-17",delayed=True)
     budget=json.loads((RESULTS/"budget-cups.json").read_text("utf-8"))["updates"]
     milestone("bottleneck-state-rule",lambda:test_candidate("cups-bottleneck-17",f"valid-{budget:05}","test-cups"))
-    for arm in ("symbols","text"):
+    for arm in REPLICATED_ARMS:
         test(f"cups-{arm}-17",arm,"long","test-long",1024)
-        for seed in (29,43):
+        for seed in EXTRA_SEEDS:
             pair(f"cups-{arm}-{seed}",arm,seed=seed)
     milestone("budget-math",lambda:calibrate("math"))
-    for arm in ("symbols","mixed","text"):
+    for arm in MATH_ARMS:
         test(f"cups-{arm}-17",arm,"gsm","transfer-gsm",1319)
-    for arm in ("symbols","mixed","text"):
+    for arm in MATH_ARMS:
         pair(f"gsm-{arm}-17",arm,"gsm",initial=f"cups-{arm}-17")
     step_down("gsm-symbols-17",["math2","math1"],initial="cups-symbols-17")
     milestone("campaign-complete",lambda:save_json(RESULTS/"campaign-status.json",{"current":"complete","time":now()}))

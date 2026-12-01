@@ -68,7 +68,7 @@ function runLabel(run) {
 
 function setTableHead() {
   const row = node("tr");
-  for (const label of ["Run", "Task", "Arm", "Seed", "Stage", "Puzzles", "Own", "Donor", "Difference (pp)", "95% interval (pp)", "Novel use", "Novel mass", "Hybrid accuracy", "Same-state accuracy"]) {
+  for (const label of ["Run", "Task", "Arm", "Seed", "Stage", "Questions", "Own", "Donor", "Difference (pp)", "95% interval (pp)", "Random", "Direct", "Novel use", "Novel mass", "Novel-only gap (pp)", "Changed / exposed traces", "Hybrid accuracy", "Same-state accuracy"]) {
     const cell = node("th", "", label);
     cell.scope = "col";
     row.append(cell);
@@ -84,8 +84,10 @@ function updateResults() {
     const row = node("tr");
     const ci = interval(run.ci) ? points(run.ci[0]) + " to " + points(run.ci[1]) : "—";
     const values = [run.id, pretty(run.task), pretty(run.arm), run.seed, pretty(run.stage), count(run.n),
-      percent(run.accuracy), percent(run.donor_accuracy), points(run.delta), ci, percent(run.novel_rate),
-      percent(run.novel_mass), percent(run.cf_accuracy), percent(run.same_accuracy)];
+      percent(run.accuracy), percent(run.donor_accuracy), points(run.delta), ci, percent(run.conditions?.random),
+      percent(run.conditions?.direct), percent(run.novel_rate), percent(run.novel_mass), points(run.targeted?.gap),
+      run.targeted ? count(run.targeted.changed) + " / " + count(run.targeted.exposed) : "—",
+      percent(run.cf_accuracy), percent(run.same_accuracy)];
     for (const value of values) row.append(node("td", "", present(value) ? value : "—"));
     return row;
   }));
@@ -343,7 +345,11 @@ function outcome(example) {
 function updateExample() {
   const selected = get("example-run").value;
   const requested = get("outcome").value;
-  const eligible = release.examples.filter(item => String(item.run) === selected && (!requested || outcome(item) === requested));
+  const stages = unique(release.examples.filter(item => String(item.run) === selected).map(item => item.kind))
+    .sort((a, b) => Number(a.startsWith("valid")) - Number(b.startsWith("valid")));
+  options("example-stage", stages.map(stage => [stage, pretty(stage)]));
+  const stage = get("example-stage").value;
+  const eligible = release.examples.filter(item => String(item.run) === selected && String(item.kind) === stage && (!requested || outcome(item) === requested));
   page = Math.max(0, Math.min(page, eligible.length - 1));
   get("prev").disabled = page === 0;
   get("next").disabled = page + 1 >= eligible.length;
@@ -359,6 +365,9 @@ function updateExample() {
   meta.append(node("span", "state " + result, result[0].toUpperCase() + result.slice(1)));
   if (present(example.kind)) meta.append(node("span", "", pretty(example.kind)));
   body.append(meta, node("h3", "", "Question"), node("p", "prompt", example.prompt || "Question unavailable"));
+  if (example.reader && example.reader !== example.prompt) {
+    body.append(node("h3", "", "Question shown to the reader"), node("p", "prompt", example.reader));
+  }
   if (Array.isArray(example.trace)) {
     body.append(node("h3", "", "Written trace"));
     if (example.trace.length) {
@@ -376,6 +385,27 @@ function updateExample() {
     answers.append(cell);
   }
   body.append(answers);
+  if (example.outputs && example.intervention_ids) {
+    const details = node("details");
+    const scroll = node("div", "scroll");
+    const table = node("table");
+    const header = node("tr");
+    for (const label of ["Condition", "Scratchpad IDs read", "Answer"]) header.append(node("th", "", label));
+    const head = node("thead");
+    head.append(header);
+    table.append(head);
+    const rows = node("tbody");
+    for (const [condition, ids] of Object.entries(example.intervention_ids)) {
+      const row = node("tr");
+      row.append(node("td", "", pretty(condition)), node("td", "", ids.length ? ids.join(" ") : "Empty scratchpad"),
+                 node("td", "", example.outputs[condition]));
+      rows.append(row);
+    }
+    table.append(rows);
+    scroll.append(table);
+    details.append(node("summary", "", "Inspect each intervention"), scroll);
+    body.append(details);
+  }
   get("example").replaceChildren(body);
 }
 
@@ -425,7 +455,7 @@ async function refresh() {
 for (const key of ["task", "arm", "seed"]) get(key).addEventListener("change", () => { page = 0; updateViews(); });
 get("symbol-eval").addEventListener("change", updateSymbols);
 for (const key of ["curve-run", "curve-metric"]) get(key).addEventListener("change", updateCurve);
-for (const key of ["example-run", "outcome"]) get(key).addEventListener("change", () => { page = 0; updateExample(); });
+for (const key of ["example-run", "example-stage", "outcome"]) get(key).addEventListener("change", () => { page = 0; updateExample(); });
 get("prev").addEventListener("click", () => { page--; updateExample(); });
 get("next").addEventListener("click", () => { page++; updateExample(); });
 get("refresh").addEventListener("click", refresh);
