@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01T18:18:03.947+00:00",
-  "status": "Current stage: cups-bottleneck-17--test-cups.",
+  "updated": "2026-12-01T18:18:26.440+00:00",
+  "status": "Current stage: bottleneck-state-rule.",
   "runs": [
     {
       "id": "cups-bottleneck-17",
@@ -261419,6 +261419,27 @@
     }
   ],
   "rules": [
+    {
+      "run": "cups-bottleneck-17",
+      "validation": "valid-01024",
+      "held_out": "test-cups",
+      "candidate": {
+        "slot": 0,
+        "token_id": 151679,
+        "color": 3,
+        "location": 0,
+        "dev_hits": 43,
+        "dev_n": 128
+      },
+      "supported": false,
+      "state_hits": 1038,
+      "state_n": 4096,
+      "state_lower95": 0.24033235688464097,
+      "intervention_n": 0,
+      "changed_toward": 0,
+      "changed_away": 0,
+      "one_sided_sign_p": 1.0
+    },
     {
       "run": "cups-symbols-17",
       "validation": "valid-delayed",
