@@ -8,6 +8,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-init-17 | test-cups1-initialization | 96 | 33.33 | 31.25 | 32.29 | 29.17 | 2.08 | — |
 | cups-init-17 | test-cups2-initialization | 26 | 19.23 | 30.77 | 23.08 | 11.54 | -11.54 | -23.08 to 0.00 |
 | cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
+| cups1-pause-17 | test-cups1 | 96 | 25.00 | 25.00 | 25.00 | 25.00 | 0.00 | — |
 | cups1-symbols-17 | test-cups1 | 96 | 25.00 | 25.00 | 26.04 | 25.00 | 0.00 | — |
 | cups1-text-17 | test-cups1 | 96 | 52.08 | 51.04 | 50.00 | 54.17 | 1.04 | — |
 | cups2-old32-17 | test-cups2 | 26 | 26.92 | 26.92 | 26.92 | 26.92 | 0.00 | 0.00 to 0.00 |
@@ -32,6 +33,8 @@ cups-init-17 on test-cups1-initialization answered 33.33% correctly with its own
 cups-init-17 on test-cups2-initialization answered 19.23% correctly with its own trace and 30.77% after the donor swap. The paired difference was -11.54 percentage points. Interval classification: rules out material effect.
 
 cups-symbols-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
+
+cups1-pause-17 on test-cups1 answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: insufficient independent groups.
 
 cups1-symbols-17 on test-cups1 answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: insufficient independent groups.
 
