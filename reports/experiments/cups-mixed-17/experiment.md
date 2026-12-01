@@ -17,6 +17,7 @@ Configuration as executed
 
 | Run | Evaluation | Problems | Own % | Donor % | Random % | Direct % | Difference pp | 95% CI pp |
 |---|---|---:|---:|---:|---:|---:|---:|---|
+| cups-mixed-17 | test-cups | 4096 | 23.44 | 24.27 | 25.17 | 24.68 | -0.83 | -2.37 to 0.66 |
 | cups-mixed-17 | valid-00000 | 128 | 25.00 | 25.00 | — | — | 0.00 | -7.03 to 7.03 |
 | cups-mixed-17 | valid-00512 | 128 | 29.69 | 23.44 | — | — | 6.25 | -0.78 to 13.28 |
 | cups-mixed-17 | valid-00768 | 128 | 17.97 | 18.75 | — | — | -0.78 | -3.91 to 2.34 |

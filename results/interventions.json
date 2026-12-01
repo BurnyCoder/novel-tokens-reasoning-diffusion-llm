@@ -1,0 +1,14 @@
+[
+  {
+    "id": "cups-mixed-17",
+    "stage": "test-cups",
+    "targeted": {
+      "n": 4096,
+      "exposed": 0,
+      "changed": 0,
+      "answers_changed": 0,
+      "gap": 0.0,
+      "gap_given_change": null
+    }
+  }
+]
