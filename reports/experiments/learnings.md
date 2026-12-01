@@ -24,6 +24,12 @@ Across 4096 training questions, 455 had both a correct and an incorrect rollout.
 
 cups-symbols-17. step 0: own 24.22%, difference 0.78 pp, step 768: own 25.00%, difference 0.00 pp, step 1024: own 25.00%, difference 0.00 pp. Advanced to cups2 because accuracy improved but both trace effects were below five percentage points.
 
+## cups1-pause-17
+
+Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 73 had both a correct and an incorrect rollout. The last 686 optimizer updates had zero leave-one-out advantage in every group.
+
 ## cups1-symbols-17
 
 cups1-symbols-17 on test-cups1 answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: insufficient independent groups.
