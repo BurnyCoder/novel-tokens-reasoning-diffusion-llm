@@ -17,7 +17,7 @@ from peft import LoraConfig, get_peft_model
 from safetensors.torch import load_file, save_file
 from huggingface_hub import snapshot_download
 from transformers import AutoTokenizer
-from .runtime import MODEL,REV,STORE,save_json
+from .runtime import MODEL,REV,STORE,replace_ready,save_json
 
 SYMBOLS=tuple(f"<|z{i:02d}|>" for i in range(32))
 
@@ -158,7 +158,7 @@ class Policy(nn.Module):
         path.mkdir(parents=True,exist_ok=True)
         weights={name:p.detach().cpu().contiguous() for name,p in self.named_parameters() if p.requires_grad}
         save_file(weights,str(path/"adapter.tmp"))
-        (path/"adapter.tmp").replace(path/"adapter.safetensors")
+        replace_ready(path/"adapter.tmp",path/"adapter.safetensors")
         if not (path/"tokenizer.json").exists():
             self.tok.save_pretrained(path)
         save_json(path/"experiment.json",{"model":MODEL,"revision":REV,"seed":self.seed,"arm":self.arm,"ids":self.new_ids,"tied":self.tied,"old_ids":self.old_ids})

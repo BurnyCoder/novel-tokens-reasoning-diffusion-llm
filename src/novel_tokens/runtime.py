@@ -3,6 +3,7 @@ import gzip
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from dotenv import load_dotenv
@@ -32,13 +33,28 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
+def replace_ready(source, target):
+    """Wait for short Windows read handles to close before atomically publishing a file."""
+    deadline = time.monotonic() + 10
+    delay = 0.02
+    while True:
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError as error:
+            if getattr(error, "winerror", None) not in (5, 32, 33) or time.monotonic() >= deadline:
+                raise
+            time.sleep(delay)
+            delay = min(delay * 2, 0.5)
+
+
 def atomic(path,data):
     """Replace completed files on the same filesystem so readers see a whole snapshot."""
     path=Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)
     temporary=path.with_name(f".{path.name}.{os.getpid()}.tmp")
     temporary.write_bytes(data)
-    os.replace(temporary,path)
+    replace_ready(temporary,path)
 
 
 def save_json(path,value):

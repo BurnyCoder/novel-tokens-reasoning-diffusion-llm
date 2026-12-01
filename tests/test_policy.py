@@ -32,3 +32,17 @@ def test_decision_rules():
     assert fallback_reason(.3,[{"accuracy":.3,"delta":.1},{"accuracy":.29,"delta":.09}])
     assert fallback_reason(.3,[{"accuracy":.4,"delta":0},{"accuracy":.4,"delta":.01}])
     assert fallback_reason(.3,[{"accuracy":.4,"delta":.09},{"accuracy":.42,"delta":.1}]) is None
+
+
+def test_odd_secondary_panels_use_only_other_traces():
+    from novel_tokens.evaluation import paired_donors, donor_blocks
+    for n in (2, 3, 5, 6, 21, 1319, 4096):
+        donors = paired_donors(n, 711)
+        assert sorted(donors) == list(range(n))
+        assert all(i != donor for i, donor in enumerate(donors))
+        groups = donor_blocks(donors)
+        assert sorted(i for group in groups for i in group) == list(range(n))
+        expected_sizes = [2] * (n // 2) if n % 2 == 0 else [2] * ((n - 3) // 2) + [3]
+        assert sorted(map(len, groups)) == expected_sizes
+        assert all({donors[i] for i in group} == set(group) for group in groups)
+    assert paired_interval([1., 1/3], block_sizes=[2, 3]) == (1/3, 1.)

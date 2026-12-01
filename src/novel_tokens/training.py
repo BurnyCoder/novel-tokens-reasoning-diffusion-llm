@@ -11,7 +11,7 @@ import torch
 from .evaluation import evaluate
 from .model import Canvas,Policy
 from .policy import Trace,inputs,reader_canvas,scratch,scratch_scores,step
-from .runtime import RESULTS,STORE,event,now,run_lock,save_json
+from .runtime import RESULTS,STORE,event,now,replace_ready,run_lock,save_json
 from .tasks import panel,stable
 
 
@@ -151,7 +151,7 @@ def save_restart(path,model,optimizer,rng,iteration,spec,curves):
              "python_rng":random.getstate(),"numpy_rng":np.random.get_state()}
     tmp=path/f"restart-{os.getpid()}.tmp"
     torch.save(payload,tmp)
-    os.replace(tmp,path/"restart.pt")
+    replace_ready(tmp,path/"restart.pt")
 
 
 def resume(path,model,optimizer,rng,spec):
