@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01T06:31:42.980+00:00",
-  "status": "Current stage: cups2-text-17--train. Postponed at the owner's request. This stage can resume.",
+  "updated": "2026-12-01T06:33:05.864+00:00",
+  "status": "Current stage: cups-init-17--test-cups2-initialization.",
   "runs": [
     {
       "id": "cups-init-17",
@@ -82,6 +82,88 @@
         },
         "distinct_traces": 4096,
         "donor_answer_changes": 720
+      }
+    },
+    {
+      "id": "cups-init-17",
+      "stage": "test-cups2-initialization",
+      "arm": "symbols",
+      "seed": 17,
+      "task": "cups2",
+      "split": "test",
+      "n": 26,
+      "independent_groups": 26,
+      "accuracy": 0.19230769230769232,
+      "donor_accuracy": 0.3076923076923077,
+      "delta": -0.11538461538461539,
+      "ci": [
+        -0.23076923076923078,
+        0.0
+      ],
+      "verdict": "rules out material effect",
+      "novel_rate": 1.0,
+      "novel_mass": 1.0,
+      "conditions": {
+        "intact": 0.19230769230769232,
+        "donor": 0.3076923076923077,
+        "random": 0.23076923076923078,
+        "direct": 0.11538461538461539
+      },
+      "condition_n": {
+        "intact": 26,
+        "donor": 26,
+        "random": 26,
+        "direct": 26
+      },
+      "cf_accuracy": null,
+      "same_accuracy": null,
+      "raw": "test-cups2-initialization.jsonl.gz",
+      "symbol_counts": {
+        "<|z00|>": 9,
+        "<|z01|>": 14,
+        "<|z02|>": 1,
+        "<|z03|>": 1,
+        "<|z04|>": 6,
+        "<|z05|>": 8,
+        "<|z06|>": 19,
+        "<|z07|>": 5,
+        "<|z08|>": 2,
+        "<|z09|>": 5,
+        "<|z10|>": 2,
+        "<|z11|>": 11,
+        "<|z12|>": 8,
+        "<|z13|>": 26,
+        "<|z14|>": 2,
+        "<|z15|>": 12,
+        "<|z16|>": 2,
+        "<|z17|>": 2,
+        "<|z18|>": 2,
+        "<|z19|>": 1,
+        "<|z20|>": 4,
+        "<|z21|>": 2,
+        "<|z22|>": 4,
+        "<|z23|>": 2,
+        "<|z24|>": 1,
+        "<|z25|>": 4,
+        "<|z26|>": 1,
+        "<|z27|>": 34,
+        "<|z28|>": 0,
+        "<|z29|>": 3,
+        "<|z30|>": 7,
+        "<|z31|>": 8
+      },
+      "symbol_entropy_bits": 4.268051200473656,
+      "effective_symbols": 19.266881858878772,
+      "sampled": {
+        "n": 26,
+        "answer_counts": {
+          "D": 14,
+          "C": 6,
+          "A": 2,
+          "B": 4
+        },
+        "distinct_traces": 26,
+        "donor_answer_changes": 5
       }
     },
     {
@@ -24792,6 +24874,750 @@
       }
     },
     {
+      "key": "(3, 1, 0, 2)/(3, 4, 3)/0",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: BC, BD, BC. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: BC, BD, BC. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z01|>",
+        "<|z06|>",
+        "<|z25|>",
+        "<|z12|>",
+        "<|z18|>",
+        "<|z06|>",
+        "<|z12|>",
+        "<|z25|>"
+      ],
+      "gold": "D",
+      "answer": "D",
+      "correct": true,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151676,
+          151695,
+          151682,
+          151688,
+          151676,
+          151682,
+          151695
+        ],
+        "donor": [
+          151671,
+          151683,
+          151697,
+          151691,
+          151700,
+          151683,
+          151677,
+          151685
+        ],
+        "random": [
+          151688,
+          151701,
+          151701,
+          151675,
+          151697,
+          151682,
+          151673,
+          151688
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(0, 1, 3, 2)/(3, 0, 3)/3",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=gold, D=green. Swap these pairs in order: BC, AB, BC. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=gold, D=green. Swap these pairs in order: BC, AB, BC. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z11|>",
+        "<|z27|>",
+        "<|z11|>",
+        "<|z11|>",
+        "<|z23|>",
+        "<|z11|>",
+        "<|z11|>",
+        "<|z27|>"
+      ],
+      "gold": "A",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C",
+        "random": "C",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151681,
+          151697,
+          151681,
+          151681,
+          151693,
+          151681,
+          151681,
+          151697
+        ],
+        "donor": [
+          151690,
+          151676,
+          151683,
+          151676,
+          151697,
+          151700,
+          151685,
+          151682
+        ],
+        "random": [
+          151698,
+          151687,
+          151682,
+          151670,
+          151678,
+          151692,
+          151699,
+          151671
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(0, 2, 1, 3)/(2, 0, 4)/1",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AD, AB, BD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=green, C=blue, D=gold. Swap these pairs in order: AD, AB, BD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z20|>",
+        "<|z06|>",
+        "<|z13|>",
+        "<|z06|>",
+        "<|z27|>",
+        "<|z30|>",
+        "<|z15|>",
+        "<|z12|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "C",
+        "random": "D",
+        "direct": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151690,
+          151676,
+          151683,
+          151676,
+          151697,
+          151700,
+          151685,
+          151682
+        ],
+        "donor": [
+          151681,
+          151697,
+          151681,
+          151681,
+          151693,
+          151681,
+          151681,
+          151697
+        ],
+        "random": [
+          151695,
+          151673,
+          151693,
+          151684,
+          151700,
+          151689,
+          151684,
+          151670
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(2, 3, 1, 0)/(4, 2, 0)/2",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=gold, C=blue, D=red. Swap these pairs in order: BD, AD, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=gold, C=blue, D=red. Swap these pairs in order: BD, AD, AB. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z01|>",
+        "<|z27|>",
+        "<|z27|>",
+        "<|z01|>",
+        "<|z27|>",
+        "<|z08|>",
+        "<|z27|>",
+        "<|z00|>"
+      ],
+      "gold": "D",
+      "answer": "D",
+      "correct": true,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151697,
+          151697,
+          151671,
+          151697,
+          151678,
+          151697,
+          151670
+        ],
+        "donor": [
+          151671,
+          151697,
+          151681,
+          151681,
+          151671,
+          151697,
+          151681,
+          151678
+        ],
+        "random": [
+          151674,
+          151683,
+          151683,
+          151675,
+          151698,
+          151671,
+          151696,
+          151683
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(3, 2, 1, 0)/(2, 1, 2)/0",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=green, C=blue, D=red. Swap these pairs in order: AD, AC, AD. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=green, C=blue, D=red. Swap these pairs in order: AD, AC, AD. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z30|>",
+        "<|z11|>",
+        "<|z05|>",
+        "<|z05|>",
+        "<|z05|>",
+        "<|z05|>",
+        "<|z10|>",
+        "<|z10|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151700,
+          151681,
+          151675,
+          151675,
+          151675,
+          151675,
+          151680,
+          151680
+        ],
+        "donor": [
+          151671,
+          151671,
+          151697,
+          151683,
+          151683,
+          151697,
+          151697,
+          151670
+        ],
+        "random": [
+          151694,
+          151697,
+          151693,
+          151692,
+          151691,
+          151670,
+          151693,
+          151697
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(1, 2, 3, 0)/(2, 0, 1)/0",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=blue, B=green, C=gold, D=red. Swap these pairs in order: AD, AB, AC. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=blue, B=green, C=gold, D=red. Swap these pairs in order: AD, AB, AC. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z00|>",
+        "<|z30|>",
+        "<|z22|>",
+        "<|z27|>",
+        "<|z01|>",
+        "<|z06|>",
+        "<|z21|>",
+        "<|z00|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151670,
+          151700,
+          151692,
+          151697,
+          151671,
+          151676,
+          151691,
+          151670
+        ],
+        "donor": [
+          151675,
+          151697,
+          151674,
+          151697,
+          151674,
+          151697,
+          151670,
+          151685
+        ],
+        "random": [
+          151696,
+          151693,
+          151688,
+          151684,
+          151688,
+          151686,
+          151701,
+          151697
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(2, 1, 3, 0)/(0, 5, 5)/2",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, CD, CD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=blue, C=gold, D=red. Swap these pairs in order: AB, CD, CD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z01|>",
+        "<|z13|>",
+        "<|z27|>",
+        "<|z21|>",
+        "<|z30|>",
+        "<|z13|>",
+        "<|z07|>",
+        "<|z15|>"
+      ],
+      "gold": "B",
+      "answer": "A",
+      "correct": false,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A",
+        "random": "A",
+        "direct": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151683,
+          151697,
+          151691,
+          151700,
+          151683,
+          151677,
+          151685
+        ],
+        "donor": [
+          151671,
+          151676,
+          151695,
+          151682,
+          151688,
+          151676,
+          151682,
+          151695
+        ],
+        "random": [
+          151687,
+          151673,
+          151680,
+          151679,
+          151670,
+          151682,
+          151701,
+          151677
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(2, 0, 1, 3)/(3, 5, 1)/2",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=red, C=blue, D=gold. Swap these pairs in order: BC, CD, AC. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=red, C=blue, D=gold. Swap these pairs in order: BC, CD, AC. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z17|>",
+        "<|z30|>",
+        "<|z09|>",
+        "<|z12|>",
+        "<|z06|>",
+        "<|z06|>",
+        "<|z12|>",
+        "<|z06|>"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "C",
+        "random": "B",
+        "direct": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          151687,
+          151700,
+          151679,
+          151682,
+          151676,
+          151676,
+          151682,
+          151676
+        ],
+        "donor": [
+          151697,
+          151676,
+          151681,
+          151674,
+          151684,
+          151671,
+          151701,
+          151672
+        ],
+        "random": [
+          151670,
+          151685,
+          151690,
+          151697,
+          151687,
+          151681,
+          151671,
+          151670
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(3, 2, 0, 1)/(5, 5, 5)/2",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=green, C=red, D=blue. Swap these pairs in order: CD, CD, CD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=green, C=red, D=blue. Swap these pairs in order: CD, CD, CD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z15|>",
+        "<|z13|>",
+        "<|z27|>",
+        "<|z13|>",
+        "<|z05|>",
+        "<|z15|>",
+        "<|z13|>",
+        "<|z15|>"
+      ],
+      "gold": "B",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "C",
+        "random": "D",
+        "direct": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151685,
+          151683,
+          151697,
+          151683,
+          151675,
+          151685,
+          151683,
+          151685
+        ],
+        "donor": [
+          151699,
+          151683,
+          151685,
+          151689,
+          151677,
+          151699,
+          151697,
+          151692
+        ],
+        "random": [
+          151692,
+          151700,
+          151695,
+          151701,
+          151698,
+          151693,
+          151691,
+          151681
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(3, 1, 4)/2",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, AC, BD. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: BC, AC, BD. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z01|>",
+        "<|z27|>",
+        "<|z11|>",
+        "<|z11|>",
+        "<|z01|>",
+        "<|z27|>",
+        "<|z11|>",
+        "<|z08|>"
+      ],
+      "gold": "D",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C",
+        "random": "C",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151671,
+          151697,
+          151681,
+          151681,
+          151671,
+          151697,
+          151681,
+          151678
+        ],
+        "donor": [
+          151671,
+          151697,
+          151697,
+          151671,
+          151697,
+          151678,
+          151697,
+          151670
+        ],
+        "random": [
+          151679,
+          151697,
+          151683,
+          151692,
+          151696,
+          151698,
+          151672,
+          151701
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(3, 2, 1, 0)/(1, 0, 0)/0",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=green, C=blue, D=red. Swap these pairs in order: AC, AB, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=green, C=blue, D=red. Swap these pairs in order: AC, AB, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z05|>",
+        "<|z27|>",
+        "<|z04|>",
+        "<|z27|>",
+        "<|z04|>",
+        "<|z27|>",
+        "<|z00|>",
+        "<|z15|>"
+      ],
+      "gold": "D",
+      "answer": "D",
+      "correct": true,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D",
+        "random": "D",
+        "direct": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          151675,
+          151697,
+          151674,
+          151697,
+          151674,
+          151697,
+          151670,
+          151685
+        ],
+        "donor": [
+          151670,
+          151700,
+          151692,
+          151697,
+          151671,
+          151676,
+          151691,
+          151670
+        ],
+        "random": [
+          151684,
+          151687,
+          151684,
+          151699,
+          151683,
+          151671,
+          151677,
+          151700
+        ],
+        "direct": []
+      }
+    },
+    {
+      "key": "(3, 0, 1, 2)/(3, 1, 1)/1",
+      "run": "cups-init-17",
+      "kind": "test-cups2-initialization",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: BC, AC, AC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=red, C=blue, D=green. Swap these pairs in order: BC, AC, AC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "<|z04|>",
+        "<|z13|>",
+        "<|z27|>",
+        "<|z13|>",
+        "<|z06|>",
+        "<|z04|>",
+        "<|z13|>",
+        "<|z26|>"
+      ],
+      "gold": "B",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C",
+        "random": "C",
+        "direct": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          151674,
+          151683,
+          151697,
+          151683,
+          151676,
+          151674,
+          151683,
+          151696
+        ],
+        "donor": [
+          151679,
+          151685,
+          151671,
+          151685,
+          151683,
+          151697,
+          151679,
+          151685
+        ],
+        "random": [
+          151697,
+          151692,
+          151683,
+          151699,
+          151677,
+          151695,
+          151684,
+          151695
+        ],
+        "direct": []
+      }
+    },
+    {
       "key": "(0, 3, 1, 2)/(5, 0, 3, 0)/2",
       "run": "cups-symbols-17",
       "kind": "test-cups",
@@ -31613,7 +32439,7 @@
       "trigger": "accuracy improved but both trace effects were below five percentage points",
       "next": "cups2",
       "source": "validation",
-      "time": "2026-12-01T05:54:24.601+00:00"
+      "time": "2026-12-01T06:32:49.088+00:00"
     }
   ],
   "comparisons": [
