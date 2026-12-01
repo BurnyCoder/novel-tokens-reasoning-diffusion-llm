@@ -63,6 +63,7 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
     if delayed:
         same,changed,expected=state_donors(rows,seed+20)
     empirical=[t for trace in traces for t in trace if t in model.new_ids]
+    random_support=model.support(arm).tolist() if controls else []
     random_ids=random.Random(seed+1)
     directory=RESULTS/run
     directory.mkdir(parents=True,exist_ok=True)
@@ -86,7 +87,7 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
             predictions={"intact":read_traces(intact),"donor":read_traces(donor)}
             intervention_ids={"intact":intact,"donor":donor}
             if controls:
-                randomized=[[random_ids.choice(model.new_ids) for _ in t] for t in intact]
+                randomized=[[random_ids.choice(random_support) for _ in t] for t in intact]
                 predictions["random"]=read_traces(randomized)
                 predictions["direct"]=read_traces([[] for _ in part])
                 intervention_ids.update(random=randomized,direct=[[] for _ in part])
