@@ -17,7 +17,9 @@ Use Python 3.12 and uv on a CUDA-capable machine. Clone the repository, run `uv 
 ## Results
 
 <!-- RESULTS -->
-The preregistration precedes model execution. Measured comparisons will populate this section from raw records.
+Preregistered. Model measurements are pending.
+
+
 <!-- /RESULTS -->
 
 ## Planned comparisons and reproduction

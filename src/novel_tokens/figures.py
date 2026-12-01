@@ -17,6 +17,7 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.ticker import MaxNLocator
 
 from .tasks import normalize_number
 
@@ -179,7 +180,7 @@ def _accuracy(rows, total):
     if handles:
         left.legend(handles, labels, frameon=False, loc="lower center", bbox_to_anchor=(.5, .99), ncol=len(handles),
                     fontsize=8, columnspacing=.65, handletextpad=.1, borderaxespad=0)
-    fig.text(.028, .065 / height, "Whiskers show available paired 95% intervals. The dashed line marks the +5 pp material-effect threshold.",
+    fig.text(.028, .065 / height, "Whiskers show available paired 95% intervals. The dashed line marks the primary +5 pp material-effect threshold.",
              color=GRAY, fontsize=8.6, va="bottom")
     return fig
 
@@ -224,6 +225,7 @@ def _learning(rows):
         _axis(ax)
         ax.grid(axis="y", color=GRID, linewidth=.55)
     axes[-1].set_xlabel("Optimizer step")
+    axes[-1].xaxis.set_major_locator(MaxNLocator(nbins=8, integer=True))
     fig.text(.03, .065 / height, f"Unsmoothed observations for {len(names)} of {len(series)} runs, prioritized by primary run then identifier.",
              color=GRAY, fontsize=8.5)
     return fig

@@ -111,7 +111,7 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
                     scores[key].append(int(correct(value,gold,numeric)))
                 differences.append(int(correct(out["intact"],p.answer,numeric))-int(correct(out["donor"],p.answer,numeric)))
                 entry={"key":p.key,"run":run,"prompt":p.writer if delayed else p.question,"reader":words[j],"trace_ids":traces[k],
-                       "trace":trace_strings(model,traces[k]),"gold":p.answer,"answer":out["intact"],"donor_answer":out["donor"],
+                       "trace":trace_strings(model,traces[k]),"gold":p.answer,"answer":out["intact"],"correct":correct(out["intact"],p.answer,numeric),"donor_answer":out["donor"],
                        "donor_key":rows[donors[k]].key,"program":p.program,"start":p.start,"mid":p.mid,"color":p.color,
                        "intervention_ids":{key:xs[j] for key,xs in intervention_ids.items()},"outputs":out,"kind":stage,
                        "expected_counterfactual":expected[k] if delayed else None,"hybrid_answer":out.get("hybrid"),

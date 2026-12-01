@@ -30,7 +30,7 @@ def collect():
             row.pop("token_counts",None)
             runs.append(row)
             for e in sample:
-                examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","donor_answer","expected_counterfactual","hybrid_answer")})
+                examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","correct","donor_answer","expected_counterfactual","hybrid_answer")})
     phase="Published measurements are available." if runs else "Preregistered. Model measurements are pending."
     return dict(updated=now(),status=phase,runs=runs,curves=curves,examples=examples)
 
