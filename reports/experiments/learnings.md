@@ -32,6 +32,12 @@ cups1-symbols-17 on test-cups1 produced 65 distinct scratchpads. Its most freque
 
 Across 4096 training questions, 98 had both a correct and an incorrect rollout. The last 582 optimizer updates had zero leave-one-out advantage in every group.
 
+## cups1-text-17
+
+Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 172 had both a correct and an incorrect rollout. The last 78 optimizer updates had zero leave-one-out advantage in every group.
+
 ## cups2-old32-17
 
 cups2-old32-17 on test-cups2 answered 26.92% correctly with its own trace and 26.92% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
