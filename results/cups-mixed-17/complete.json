@@ -1,0 +1,14 @@
+{
+  "spec": {
+    "run": "cups-mixed-17",
+    "arm": "mixed",
+    "task": "cups",
+    "seed": 17,
+    "initial": null,
+    "delayed": false,
+    "warm": null,
+    "updates": 1024
+  },
+  "finished": "2026-12-01T11:55:59.588+00:00",
+  "trainable_parameters": 1179648
+}

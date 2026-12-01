@@ -14,6 +14,12 @@ cups-init-17 on test-cups1-initialization produced 96 distinct scratchpads. Its 
 
 cups-init-17 on test-cups2-initialization produced 26 distinct scratchpads. Its most frequent answer was D (14 of 26). The donor swap changed 5 sampled answers.
 
+## cups-mixed-17
+
+Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 1873 had both a correct and an incorrect rollout. The last 0 optimizer updates had zero leave-one-out advantage in every group.
+
 ## cups-symbols-17
 
 cups-symbols-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
