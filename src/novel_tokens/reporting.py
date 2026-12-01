@@ -7,6 +7,8 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from xml.sax.saxutils import escape
 from zoneinfo import ZoneInfo
+from .interventions import stored_summary
+from .schedule import fixed_training_runs
 from .runtime import ROOT,RESULTS,atomic,now,replace_ready,save_json
 
 
@@ -18,6 +20,7 @@ def collect():
     runs,curves,examples=[],[],[]
     vocab_path=RESULTS/"vocabulary.json"
     alphabet=read(vocab_path)["symbols"] if vocab_path.is_file() else []
+    novel_ids=tuple(s["id"] for s in alphabet)
     for folder in sorted(RESULTS.glob("*")):
         if not folder.is_dir():
             continue
@@ -36,9 +39,14 @@ def collect():
                 total=sum(counts.values())
                 entropy=-sum((v/total)*math.log2(v/total) for v in counts.values() if v) if total else None
                 row.update(symbol_counts=counts,symbol_entropy_bits=entropy,effective_symbols=2**entropy if entropy is not None else None)
+            if {"novel_only","hybrid"} & row.get("conditions",{}).keys():
+                raw=folder/row["raw"]
+                stat=raw.stat()
+                row.update(stored_summary(raw,(stat.st_mtime_ns,stat.st_size),novel_ids))
             runs.append(row)
             for e in sample:
-                examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","correct","donor_answer","expected_counterfactual","hybrid_answer")})
+                examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","correct","donor_answer",
+                                                       "expected_counterfactual","hybrid_answer","outputs","intervention_ids")})
     phase="Published measurements are available." if runs else "Preregistered. Model measurements are pending."
     statusfile=RESULTS/"campaign-status.json"
     if statusfile.is_file():
@@ -57,7 +65,11 @@ def collect():
                 if specfile.is_file():
                     phase+=f" Update {last} of {read(specfile)['updates']}."
     rules=[read(p) for p in sorted(RESULTS.glob("*/meaning.json"))]
-    return dict(updated=now(),status=phase,runs=runs,curves=curves,examples=examples,rules=rules)
+    decisions=[]
+    for p in sorted(RESULTS.glob("*/fallback.json")):
+        checks=[c for c in curves if c["id"]==p.parent.name and "accuracy" in c]
+        decisions.append(dict(run=p.parent.name,checks=[checks[0],*checks[-2:]] if len(checks)>=3 else checks,**read(p)))
+    return dict(updated=now(),status=phase,runs=runs,curves=curves,examples=examples,rules=rules,decisions=decisions)
 
 
 def pct(x):
@@ -102,6 +114,29 @@ def comparison_table(rows):
     for r in rows:
         lines.append(f"| {r['first']} | {r['second']} | {r['stage']} | {pct(r['difference'])} | "+" to ".join(pct(v) for v in r['ci'])+" |")
     return "\n".join(lines)
+
+
+def intervention_findings(rows):
+    """Counts expose rare voluntary emissions and answer changes toward a donor state."""
+    observations=[]
+    for r in rows:
+        label=f"{r['id']} on {r['stage']}"
+        if "targeted" in r:
+            v=r["targeted"]
+            observations.append(f"{label} wrote a novel ID on {v['exposed']} of {v['n']} questions. Resampling only novel positions changed {v['changed']} traces and {v['answers_changed']} answers. The intact accuracy advantage was {pct(v['gap'])} pp.")
+        if "state" in r:
+            v=r["state"]
+            observations.append(f"{label} matched the solver's hybrid answer on {pct(v['before'])}% of {v['n']} eligible problems before the state exchange and {pct(v['after'])}% after it. The exchange moved {v['toward']} answers toward the prediction and {v['away']} away from it.")
+    return observations
+
+
+def fallback_findings(decisions):
+    observations=[]
+    for d in decisions:
+        checks=", ".join(f"step {c['step']}: own {pct(c['accuracy'])}%, difference {pct(c['delta'])} pp" for c in d["checks"])
+        decision=f"Advanced to {d['next']} because {d['trigger']}." if d["trigger"] else "The registered switch condition was not met."
+        observations.append(f"{d['run']}. {checks}. {decision}")
+    return observations
 
 
 def write(path,text):
@@ -160,6 +195,10 @@ def paper(data,figures):
     for r in data["rules"]:
         para(escape(r["run"]+" — "+r.get("description","The validation-selected interpretation did not meet the held-out evidence criteria.")+
                     f" Eligible interventions: {r.get('intervention_n',0)}."),"SmallLab")
+    for observation in intervention_findings(rows):
+        para(escape(observation),"SmallLab")
+    for decision in fallback_findings(data["decisions"]):
+        para(escape(decision),"SmallLab")
     for key in ("accuracy","learning","examples"):
         figure(key)
     aim("Discussion and limitations","A trace-swap effect can arise from encoding a final answer. The delayed question examines whether the same IDs support a newly specified continuation. A small or imprecise intervention effect leaves room for redundant computation. Seed-specific intervals describe uncertainty over puzzles, and public math data may have appeared upstream. A bottleneck-trained checkpoint supports conclusions about that interface.")
@@ -186,30 +225,61 @@ def report():
     summary=table(actual) if actual else data["status"]
     figure_md="\n\n".join(f"![{name}](docs/figures/{Path(path).name})" for name,path in figures.items() if name!="architecture")
     text=(ROOT/"README.md").read_text("utf-8")
+    highlight=primary_finding(actual)
+    if not any(r["id"]=="cups-symbols-17" and r["stage"]=="test-cups" for r in actual):
+        baseline=next((r for r in actual if r["id"]=="cups-init-17" and r["stage"]=="test-cups"),None)
+        if baseline:
+            highlight=(f"Before RL the model answered {pct(baseline['accuracy'])}% correctly with its own symbols and "
+                       f"{pct(baseline['donor_accuracy'])}% after the trace exchange. "+highlight)
+    text=re.sub(r"<!-- HIGHLIGHT -->.*?<!-- /HIGHLIGHT -->",lambda _:"<!-- HIGHLIGHT -->\n"+highlight+"\n<!-- /HIGHLIGHT -->",text,flags=re.S)
     section="<!-- RESULTS -->\n"+summary+"\n\n"+figure_md+"\n<!-- /RESULTS -->"
     write(ROOT/"README.md",re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->",lambda _:section,text,flags=re.S))
-    write(ROOT/"reports/summary.md","# Study summary\n\n"+primary_finding(actual)+"\n\n"+summary+"\n\n## Secondary checkpoint comparisons\n\n"+comparison_table(data["comparisons"])+"\n\n"+"\n\n".join(interpretations(actual)))
+    focused=intervention_findings(actual)
+    if focused:
+        save_json(RESULTS/"interventions.json",[{k:r[k] for k in ("id","stage","targeted","state") if k in r}
+                                                for r in actual if "targeted" in r or "state" in r])
+    focused.extend(fallback_findings(data["decisions"]))
+    write(ROOT/"reports/summary.md","# Study summary\n\n"+primary_finding(actual)+"\n\n"+summary+"\n\n## Secondary checkpoint comparisons\n\n"+comparison_table(data["comparisons"])+"\n\n"+"\n\n".join(focused+interpretations(actual)))
     ex=ROOT/"reports/experiments"
     all_runs=sorted({r["id"] for r in data["runs"]}|{p.parent.name for p in RESULTS.glob("*/spec.json")})
-    index=[]
     learns=[]
+    matrix=["| Run | Scratchpad | Reader | Objective | Training task | Initial checkpoint | Updates |",
+            "|---|---|---|---|---|---|---:|"]
     for name in all_runs:
         rows=[r for r in data["runs"] if r["id"]==name]
         specpath=RESULTS/name/"spec.json"
         spec=read(specpath) if specpath.is_file() else {}
+        warm=spec.get("warm")
+        objective={"text":"masked worked steps","distill":"selected symbol trace + answer"}.get(warm,"outcome-only RLOO" if spec else "frozen")
+        matrix.append(f"| [{name}]({name}/experiment.md) | {spec.get('arm','symbols')} | "
+                      f"{'delayed query' if spec.get('delayed') else 'full question'} | {objective} | {spec.get('task','—')} | "
+                      f"{spec.get('initial') or 'pinned base'} | {spec.get('updates',0)} |")
         write(ex/name/"experiment.md",f"# {name}\n\nConfiguration as executed\n\n```json\n{json.dumps(spec,indent=2)}\n```\n\n"+table(rows)+"\n\n[Raw measurements](../../../results/"+name+")")
-        learn="\n\n".join(interpretations(rows))
+        released=[r for r in rows if not r["stage"].startswith("valid")]
+        learn="\n\n".join(interpretations(rows)+intervention_findings(released)+fallback_findings([d for d in data["decisions"] if d["run"]==name]))
         write(ex/name/"learnings.md",f"# {name} findings\n\n"+learn)
         learns.append(f"## {name}\n\n{learn}")
-        index.append(f"- [{name}]({name}/experiment.md)")
-    write(ex/"experiments.md","# Experiment index\n\nAccuracy is the share of questions answered exactly. A donor trace comes from another puzzle. Effect is the paired difference in percentage points.\n\n"+("\n".join(index) or data["status"])+"\n\n"+summary)
+    write(ex/"experiments.md","# Experiment index\n\nAccuracy is the share of questions answered exactly. A donor trace comes from another puzzle. Effect is the paired difference in percentage points. Each row uses the same pretrained Tiny-A2D model. RLOO subtracts the mean reward of the other rollouts of the same question. A delayed reader sees only the written trace and a fresh continuation. [Methods](../../docs/methods.md) · [Hyperparameters and budgets](../preregistration.md)\n\n"+"\n".join(matrix)+"\n\n"+summary)
     write(ex/"learnings.md","# Experimental findings\n\n"+("\n\n".join(learns) or "The closest prior work motivates a warm-up and a pause-token comparison. [Literature review](../literature-review.md)"))
     completed=list(RESULTS.glob("*/complete.json"))
     budgets=[read(p) for p in RESULTS.glob("budget-*.json")]
     statepath=RESULTS/"campaign-status.json"
     state=read(statepath) if statepath.is_file() else {}
+    fixed=fixed_training_runs()
+    done={p.parent.name for p in completed}
+    fixed_done=len(done.intersection(fixed))
+    current=state.get("current","")
+    eta=""
+    if current.endswith("--train"):
+        run=current.removesuffix("--train")
+        path=RESULTS/run/"spec.json"
+        steps=[m for m in data["curves"] if m["id"]==run and "seconds" in m][-64:]
+        if path.is_file() and steps:
+            left=max(0,read(path)["updates"]-steps[-1]["step"])
+            minutes=left*sum(m["seconds"] for m in steps)/len(steps)/60
+            eta=f" At recent throughput, approximately {minutes:.0f} minutes of optimizer time remain in this run, plus validation and publication."
     write(ROOT/"reports/progress.md","# Progress\n\nUpdated "+data["updated"]+". "+data["status"]+
-          f" Completed training checkpoints: {len(completed)}. Stored evaluation panels: {len(data['runs'])}.\n\n"+
+          f" Completed {fixed_done} of {len(fixed)} fixed training runs ({100*fixed_done/len(fixed):.0f}%), plus {len(done)-fixed_done} conditional runs. Stored evaluation panels: {len(data['runs'])}."+eta+"\n\n"+
           "\n".join(f"- {b['domain']} locked budget: {b['updates']} updates, {b['slow_seconds_per_update']:.2f} measured seconds per update at the slower calibration condition." for b in budgets)+
           "\n\nCurrent campaign milestone: "+str(state.get("current","preparing or validating the pipeline"))+". See [planned runs](planned-runs.md) and [experiments](experiments/experiments.md).")
     paper(data,figures)

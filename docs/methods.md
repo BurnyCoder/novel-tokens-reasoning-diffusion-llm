@@ -20,6 +20,8 @@ uv run novel-tokens report
 
 In PowerShell set `$env:NTR_GPU_TEST='1'` to include the real-checkpoint acceptance test in pytest. To run the entire matrix, use `uv run novel-tokens campaign`. Rerunning the same command resumes durable milestones and training states. The project owner's `--publish` option also updates GitHub and the Hugging Face collection at each milestone. Publications require existing Git and Hugging Face authentication. Keep credentials outside the repository. Open the dashboard at `http://127.0.0.1:8765/`; public Pages snapshots refresh after publication.
 
+On a clean clone, pass a public adapter ID such as `BurnyCoder/ntrd-cups-init-17` to `--checkpoint` for immediate inference. The initial weights provide a frozen control. Later checkpoints appear in the [collection](https://huggingface.co/collections/BurnyCoder/novel-tokens-reasoning-diffusion-llm-6b0e351201cd3f7e9c5f7cac). For numeric answers add `--numeric`. For a delayed checkpoint, pass the writer's prefix in `--question` and the newly disclosed swap and query in `--reader-question`. Published metrics in a clone do not substitute for locally trained adapter weights when rerunning training.
+
 ## Reading the data
 
 Run `uv run python scripts/audit_data.py` to reproduce input-file hashes, exact question-overlap checks and the effective size of finite fallback panels. [Data audit](../results/data-audit.json)

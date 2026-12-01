@@ -1,6 +1,7 @@
 """Publish explicitly requested research milestones. Only allowlisted tracked artifacts are sent."""
 import json
 import subprocess
+import sys
 from pathlib import Path
 from huggingface_hub import HfApi,CommitOperationAdd,CommitOperationDelete
 from .runtime import COLLECTION,HF_REPO,RESULTS,ROOT,STORE,save_json
@@ -15,6 +16,8 @@ def mirror(message,checkpoint=None,log_path=None,card=None):
     api=HfApi()
     if git("branch","--show-current")!="main":
         raise RuntimeError("Run milestone publication from the project's main checkout.")
+    # A week-long driver can outlive reporting edits. Build each release using the current source.
+    subprocess.run([sys.executable,"-m","novel_tokens.cli","report"],cwd=ROOT,check=True)
     subprocess.run(["git","add","--","README.md","reports","results","docs"],cwd=ROOT,check=True)
     if subprocess.run(["git","diff","--cached","--quiet"],cwd=ROOT).returncode:
         subprocess.run(["git","commit","-m",message],cwd=ROOT,check=True)
