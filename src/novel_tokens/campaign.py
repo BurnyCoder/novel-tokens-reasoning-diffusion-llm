@@ -44,10 +44,10 @@ def _run_campaign(publish):
         except Exception as exc:
             save_json(RESULTS/"campaign-status.json",{"current":key,"error":str(exc),"time":now()})
             raise
-    def test(run,arm,task,stage,n,delayed=False):
+    def test(run,arm,task,stage,n,delayed=False,split="test"):
         def action():
             model=from_checkpoint(run)
-            evaluate(model,run,arm,task,stage,count=n,delayed=delayed)
+            evaluate(model,run,arm,task,stage,split=split,count=n,delayed=delayed)
         milestone(f"{run}--{stage}",action)
     def fit(run,arm="symbols",task="cups",seed=17,initial=None,delayed=False,warm=None):
         milestone(run+"--train",lambda:train(run,arm,task,seed,initial,delayed,warm),run)
@@ -96,8 +96,13 @@ def _run_campaign(publish):
         start=f"cups-warm-{warm}-17"
         pair(start,warm=warm)
         pair(start+"-rl",initial=start)
-    test("cups-symbols-17","symbols","cups","test-delayed",512,True)
+    from .meaning import test_candidate
+    test("cups-symbols-17","symbols","cups","valid-delayed",128,True,"valid")
+    test("cups-symbols-17","symbols","cups","test-delayed",1024,True)
+    milestone("ordinary-state-rule",lambda:test_candidate("cups-symbols-17","valid-delayed","test-delayed"))
     pair("cups-bottleneck-17",delayed=True)
+    budget=json.loads((RESULTS/"budget-cups.json").read_text("utf-8"))["updates"]
+    milestone("bottleneck-state-rule",lambda:test_candidate("cups-bottleneck-17",f"valid-{budget:05}","test-cups"))
     for arm in ("symbols","text"):
         test(f"cups-{arm}-17",arm,"long","test-long",1024)
         for seed in (29,43):

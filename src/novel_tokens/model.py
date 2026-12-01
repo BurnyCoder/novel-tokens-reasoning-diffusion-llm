@@ -60,7 +60,8 @@ class Policy(nn.Module):
         self.body=get_peft_model(base.model,LoraConfig(r=8,lora_alpha=16,lora_dropout=0,bias="none",target_modules=["q_proj","v_proj"]))
         self.answer_ids=self.tok.convert_tokens_to_ids(list("ABCD"))
         self.numeric_ids=self.tok.convert_tokens_to_ids(list("0123456789-."))+[self.tok.eos_token_id]
-        excluded=set(self.answer_ids+self.numeric_ids+self.tok.all_special_ids)
+        specials=set(self.tok.all_special_ids)
+        excluded=set(self.answer_ids+self.numeric_ids)|specials
         self.old_ids=random.Random(93811).sample([i for i in range(self.old_size) if i not in excluded],32)
         row_ids=self.new_ids+(self.old_ids if arm=="old32" else [])
         row_map=torch.full((self.head.weight.shape[0],),-1,dtype=torch.long)
@@ -72,7 +73,7 @@ class Policy(nn.Module):
             return torch.cat((fresh,weight[self.old_ids].detach().float()),0) if arm=="old32" else fresh
         self.input_rows=nn.Parameter(initial(self.embed.weight))
         self.output_rows=None if self.tied else nn.Parameter(initial(self.head.weight))
-        self.register_buffer("ordinary",torch.tensor([i for i in range(self.old_size) if i not in self.tok.all_special_ids]),persistent=False)
+        self.register_buffer("ordinary",torch.tensor([i for i in range(self.old_size) if i not in specials]),persistent=False)
         self.to(self.device)
         self.eval()
         # A process-wide method cache would retain obsolete GPU models across milestones.
