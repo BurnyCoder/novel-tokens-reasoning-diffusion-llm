@@ -1,0 +1,6 @@
+{
+  "trigger": "accuracy improved but both trace effects were below five percentage points",
+  "next": "cups1",
+  "source": "validation",
+  "time": "2026-12-01T08:15:19.537+00:00"
+}
