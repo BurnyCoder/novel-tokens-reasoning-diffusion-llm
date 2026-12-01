@@ -77,6 +77,17 @@
     ]
   },
   {
+    "first": "cups-symbols-29",
+    "second": "cups-text-29",
+    "stage": "test-cups",
+    "n": 4096,
+    "difference": -0.0009765625,
+    "ci": [
+      -0.021484375,
+      0.020263671875
+    ]
+  },
+  {
     "first": "cups-symbols-17",
     "second": "cups-text-17",
     "stage": "test-long",
