@@ -23,6 +23,18 @@
     }
   },
   {
+    "id": "cups-mixed-17",
+    "stage": "transfer-gsm",
+    "targeted": {
+      "n": 1319,
+      "exposed": 0,
+      "changed": 0,
+      "answers_changed": 0,
+      "gap": 0.0,
+      "gap_given_change": null
+    }
+  },
+  {
     "id": "cups-symbols-17",
     "stage": "test-delayed",
     "state": {

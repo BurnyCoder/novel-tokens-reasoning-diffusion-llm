@@ -9,6 +9,7 @@ On 4,096 held-out programs, the first trained checkpoint answered 25.00% correct
 | cups-init-17 | test-cups1-initialization | 96 | 33.33 | 31.25 | 32.29 | 29.17 | 2.08 | — |
 | cups-init-17 | test-cups2-initialization | 26 | 19.23 | 30.77 | 23.08 | 11.54 | -11.54 | -23.08 to 0.00 |
 | cups-mixed-17 | test-cups | 4096 | 23.44 | 24.27 | 25.17 | 24.68 | -0.83 | -2.37 to 0.66 |
+| cups-mixed-17 | transfer-gsm | 1319 | 5.08 | 1.59 | 6.60 | 5.23 | 3.49 | 2.20 to 4.78 |
 | cups-old32-17 | test-cups | 4096 | 25.00 | 25.00 | 24.95 | 25.00 | 0.00 | 0.00 to 0.00 |
 | cups-pause-17 | test-cups | 4096 | 25.00 | 25.00 | 25.00 | 25.05 | 0.00 | 0.00 to 0.00 |
 | cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
@@ -54,6 +55,8 @@ cups-bottleneck-17 on test-cups matched the solver's hybrid answer on 25.98% of 
 
 cups-mixed-17 on test-cups wrote a novel ID on 0 of 4096 questions. Resampling only novel positions changed 0 traces and 0 answers. The intact accuracy advantage was 0.00 pp.
 
+cups-mixed-17 on transfer-gsm wrote a novel ID on 0 of 1319 questions. Resampling only novel positions changed 0 traces and 0 answers. The intact accuracy advantage was 0.00 pp.
+
 cups-symbols-17 on test-delayed matched the solver's hybrid answer on 22.75% of 1024 eligible problems before the state exchange and 22.75% after it. The exchange moved 0 answers toward the prediction and 0 away from it.
 
 cups-symbols-17 on test-open-vocabulary wrote a novel ID on 2742 of 4096 questions. Resampling only novel positions changed 919 traces and 0 answers. The intact accuracy advantage was 0.00 pp.
@@ -71,6 +74,8 @@ cups-init-17 on test-cups1-initialization answered 33.33% correctly with its own
 cups-init-17 on test-cups2-initialization answered 19.23% correctly with its own trace and 30.77% after the donor swap. The paired difference was -11.54 percentage points. Interval classification: rules out material effect.
 
 cups-mixed-17 on test-cups answered 23.44% correctly with its own trace and 24.27% after the donor swap. The paired difference was -0.83 percentage points. Interval classification: rules out material effect.
+
+cups-mixed-17 on transfer-gsm answered 5.08% correctly with its own trace and 1.59% after the donor swap. The paired difference was 3.49 percentage points. Interval classification: rules out material effect.
 
 cups-old32-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
 
