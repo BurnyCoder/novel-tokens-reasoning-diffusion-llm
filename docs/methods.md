@@ -22,6 +22,8 @@ In PowerShell set `$env:NTR_GPU_TEST='1'` to include the real-checkpoint accepta
 
 On a clean clone, pass a public adapter ID such as `BurnyCoder/ntrd-cups-init-17` to `--checkpoint` for immediate inference. The initial weights provide a frozen control. Later checkpoints appear in the [collection](https://huggingface.co/collections/BurnyCoder/novel-tokens-reasoning-diffusion-llm-6b0e351201cd3f7e9c5f7cac). For numeric answers add `--numeric`. For a delayed checkpoint, pass the writer's prefix in `--question` and the newly disclosed swap and query in `--reader-question`. Published metrics in a clone do not substitute for locally trained adapter weights when rerunning training.
 
+To postpone a campaign, create an empty file named `postpone.request` inside the configured `NTR_STORAGE` directory. The trainer saves the current optimizer and generator state at the next update boundary. A held-out evaluation stops between batches and restarts from its fixed panel seed. To continue, remove that marker and rerun the original campaign command. Completed stage receipts prevent duplicate training or publication after an interruption.
+
 ## Reading the data
 
 Run `uv run python scripts/audit_data.py` to reproduce input-file hashes, exact question-overlap checks and the effective size of finite fallback panels. [Data audit](../results/data-audit.json)

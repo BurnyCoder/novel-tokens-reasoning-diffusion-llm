@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from .analysis import paired_interval, verdict
 from .policy import answer, correct, scratch, trace_strings, uniform
-from .runtime import RESULTS,event,replace_ready,save_json
+from .runtime import RESULTS,check_postponed,event,replace_ready,save_json
 from .tasks import CUPS,apply_moves,panel,stable
 
 
@@ -76,6 +76,8 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
     masses=[]
     orders=[]
     for i in range(0,len(rows),batch):
+        if split!="valid":
+            check_postponed()
         part=rows[i:i+batch]
         writer=model.pack([p.writer if delayed else p.question for p in part])
         tr=scratch(model,writer,arm,rng)
@@ -97,6 +99,8 @@ def evaluate(model,run,arm,task,stage,split="test",count=4096,delayed=False,batc
     examples=[]
     with gzip.open(temporary,"wt",encoding="utf-8",compresslevel=3) as raw:
         for i in range(0,len(rows),batch):
+            if split!="valid":
+                check_postponed()
             part=rows[i:i+batch]
             ix=list(range(i,i+len(part)))
             words=[p.reader if delayed else p.question for p in part]
