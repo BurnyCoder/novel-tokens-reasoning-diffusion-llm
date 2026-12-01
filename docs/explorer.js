@@ -20,6 +20,7 @@ const percent = value => number(value) ? (100 * value).toFixed(1) + "%" : "—";
 const points = value => number(value) ? (value > 0 ? "+" : "") + (100 * value).toFixed(1) : "—";
 const interval = ci => Array.isArray(ci) && ci.length === 2 && ci.every(number) && ci[0] <= ci[1];
 const count = value => number(value) ? value.toLocaleString() : "—";
+const symbolNames = Array.from({length: 32}, (_, i) => "<|z" + String(i).padStart(2, "0") + "|>");
 
 // Use text nodes for every experiment field, including untrusted generated tokens and prompts.
 function node(tag, className, value) {
@@ -131,6 +132,108 @@ function updateResults() {
   legend.append(node("b", "", "Dashed line"), document.createTextNode(" marks +5 pp."));
   chart.append(axis, legend);
   get("effects").replaceChildren(chart);
+}
+
+// A release can contain several tasks, splits, and stages for the same checkpoint.
+function evaluationKey(run) {
+  return JSON.stringify([run.id, run.stage, run.task, run.arm, run.seed, run.split]);
+}
+
+function updateSymbolPicker() {
+  const runs = filteredRuns();
+  const previous = get("symbol-eval").value;
+  options("symbol-eval", runs.map(run => [evaluationKey(run), [run.id, run.stage, run.task, run.split].filter(present).join(" · ")]));
+  if (!runs.some(run => evaluationKey(run) === previous)) {
+    const recorded = runs.find(run => run.symbol_counts && typeof run.symbol_counts === "object");
+    if (recorded) get("symbol-eval").value = evaluationKey(recorded);
+  }
+  updateSymbols();
+}
+
+function ruleEvidence(run) {
+  const region = get("symbol-rules");
+  region.replaceChildren();
+  region.hidden = !run;
+  if (!run) return;
+  const rules = Array.isArray(release.rules) ? release.rules.filter(rule => rule.run === run.id) : [];
+  region.append(node("h4", "", "Held-out interpretation tests for this run"));
+  if (!rules.length) {
+    region.append(node("p", "", "No held-out interpretation test has been published for this run."));
+    return;
+  }
+  for (const rule of rules) {
+    if (rule.supported === true && typeof rule.description === "string" && rule.description.trim()) {
+      region.append(node("p", "supported-rule", rule.description));
+    } else {
+      let status = "This test did not establish a symbol meaning.";
+      if (rule.supported === true) status = "The rule met the evidence threshold. Its description is unavailable.";
+      region.append(node("p", "", status));
+    }
+    const details = [];
+    if (present(rule.held_out)) details.push("Evaluation " + rule.held_out);
+    if (number(rule.state_n)) details.push(count(rule.state_n) + " state cases");
+    if (number(rule.intervention_n)) details.push(count(rule.intervention_n) + " eligible interventions");
+    if (details.length) region.append(node("p", "", details.join(" · ")));
+  }
+}
+
+function symbolShare(occurrences, total) {
+  if (!total) return "—";
+  const pct = 100 * occurrences / total;
+  return pct > 0 && pct < .01 ? "<0.01%" : pct.toLocaleString(undefined, {maximumFractionDigits: 2}) + "%";
+}
+
+function updateSymbols() {
+  const run = filteredRuns().find(item => evaluationKey(item) === get("symbol-eval").value);
+  ruleEvidence(run);
+  const counts = run?.symbol_counts;
+  const complete = counts && symbolNames.every(name => Number.isSafeInteger(counts[name]) && counts[name] >= 0);
+  get("symbol-details").hidden = !complete;
+  get("symbol-rows").replaceChildren();
+  if (!complete) {
+    message("symbol-distribution", run ? "A complete per-symbol count is unavailable for this evaluation." :
+      release.runs.length ? "No evaluation matches these filters." : "Symbol counts will appear after an evaluation records its traces.");
+    return;
+  }
+  const total = symbolNames.reduce((sum, name) => sum + counts[name], 0);
+  const observed = symbolNames.filter(name => counts[name] > 0).sort((a, b) => counts[b] - counts[a]);
+  const content = node("div", "symbol-content");
+  const statistics = node("dl", "symbol-totals");
+  const items = [["Novel emissions", count(total)], ["Symbols used", observed.length + " / " + symbolNames.length]];
+  if (number(run.novel_rate)) items.push(["Novel share of all slots", percent(run.novel_rate)]);
+  if (total && number(run.symbol_entropy_bits)) items.push(["Conditional entropy", run.symbol_entropy_bits.toFixed(2) + " bits"]);
+  if (total && number(run.effective_symbols)) items.push(["Effective symbols", run.effective_symbols.toFixed(2)]);
+  for (const [label, value] of items) {
+    const item = node("div");
+    item.append(node("dt", "", label), node("dd", "", value));
+    statistics.append(item);
+  }
+  content.append(statistics);
+  if (total) {
+    const max = counts[observed[0]];
+    const top = observed.slice(0, 6);
+    content.append(node("p", "", "Most frequent symbols by share of novel-token emissions. Bar scale runs from 0% to " + symbolShare(max, total) + "."));
+    const list = node("ol", "symbol-list");
+    for (const name of top) {
+      const item = node("li");
+      const track = node("span", "symbol-track");
+      track.setAttribute("aria-hidden", "true");
+      const bar = node("i");
+      bar.style.width = (100 * counts[name] / max) + "%";
+      track.append(bar);
+      item.append(node("code", "", name), track, node("span", "symbol-readout", count(counts[name]) + " · " + symbolShare(counts[name], total)));
+      list.append(item);
+    }
+    content.append(list);
+  } else content.append(node("p", "", "No novel tokens were emitted. Conditional shares and entropy are undefined."));
+  get("symbol-distribution").replaceChildren(content);
+  for (const name of symbolNames) {
+    const row = node("tr");
+    const label = node("th", "", name);
+    label.scope = "row";
+    row.append(label, node("td", "", count(counts[name])), node("td", "", symbolShare(counts[name], total)));
+    get("symbol-rows").append(row);
+  }
 }
 
 // When a training run has no evaluation row yet, its live curve is still visible by default.
@@ -278,6 +381,7 @@ function updateExample() {
 
 function updateViews() {
   updateResults();
+  updateSymbolPicker();
   const curveIds = included(release.curves.map(row => row.id));
   const exampleIds = included(release.examples.map(row => row.run));
   options("curve-run", curveIds.map(id => [id, pretty(id)]));
@@ -319,6 +423,7 @@ async function refresh() {
 }
 
 for (const key of ["task", "arm", "seed"]) get(key).addEventListener("change", () => { page = 0; updateViews(); });
+get("symbol-eval").addEventListener("change", updateSymbols);
 for (const key of ["curve-run", "curve-metric"]) get(key).addEventListener("change", updateCurve);
 for (const key of ["example-run", "outcome"]) get(key).addEventListener("change", () => { page = 0; updateExample(); });
 get("prev").addEventListener("click", () => { page--; updateExample(); });

@@ -17,9 +17,13 @@ Use Python 3.12 and uv on a CUDA-capable machine. Clone the repository, run `uv 
 ## Results
 
 <!-- RESULTS -->
-Preregistered. Model measurements are pending.
+| Run | Evaluation | Problems | Own % | Donor % | Random % | Direct % | Difference pp | 95% CI pp |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| cups-init-17 | test-cups | 4096 | 24.80 | 24.93 | 25.00 | 25.17 | -0.12 | -1.00 to 0.78 |
 
+![accuracy](docs/figures/accuracy.png)
 
+![examples](docs/figures/examples.png)
 <!-- /RESULTS -->
 
 ## Planned comparisons and reproduction

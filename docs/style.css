@@ -81,6 +81,23 @@ td { color: var(--ink); }
 .scale { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .legend { color: var(--muted); font-size: .86rem; margin: .55rem 0 .2rem; }
 .legend b { color: var(--amber); }
+.symbol-panel { margin-top: 1.15rem; }
+.symbol-panel .panel-title label { width: min(25rem, 100%); }
+.symbol-content, .symbol-rules { padding: .8rem 1.35rem 1rem; }
+.symbol-content > p, .symbol-rules p { margin: .25rem 0; color: var(--muted); font-size: .9rem; }
+.symbol-totals { display: flex; flex-wrap: wrap; column-gap: 2rem; row-gap: .4rem; margin: 0 0 .7rem; }
+.symbol-totals dt { font-size: .84rem; color: var(--muted); }
+.symbol-totals dd { margin: 0; font-size: 1.05rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.symbol-list { display: grid; list-style: none; padding: 0; margin: .65rem 0 .15rem; gap: .28rem; max-width: 46rem; }
+.symbol-list li { display: grid; grid-template-columns: 5.4rem minmax(2rem, 1fr) minmax(7.7rem, max-content); align-items: center; gap: .55rem; }
+.symbol-list code, #symbol-rows th { font: .9rem/1.35 "IBM Plex Mono", Consolas, monospace; }
+.symbol-track { height: .42rem; background: #e4efec; border-radius: .2rem; overflow: hidden; }
+.symbol-track i { display: block; height: 100%; background: var(--teal); }
+.symbol-readout { text-align: right; color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
+.symbol-rules { border-top: 1px solid var(--line); background: #f7faf9; }
+.symbol-rules h4 { font-size: .96rem; margin: 0 0 .25rem; }
+.symbol-rules .supported-rule { font-weight: 600; color: var(--ink); }
+#symbol-rows th { position: static; background: white; }
 .curve-head, .pager { row-gap: .8rem; }
 .curve-head { border-bottom: 1px solid #e6eceb; }
 .readout { font-variant-numeric: tabular-nums; }
@@ -119,7 +136,7 @@ footer p { margin: 0; }
   .section-heading { flex-wrap: wrap; gap: .55rem; } .release { display: flex; gap: .65rem; align-items: center; text-align: left; }
   .release p { margin: 0; } .filters, .chart-controls { gap: .55rem; width: 100%; }
   .filters label { flex: 1 1 8rem; } .chart-controls label { flex: 1 1 9rem; }
-  .panel-title, .curve-head, .example-body { padding: .9rem; } .effect-chart { padding-inline: .8rem; }
+  .panel-title, .curve-head, .example-body, .symbol-content, .symbol-rules { padding: .9rem; } .effect-chart { padding-inline: .8rem; }
   .effect-row { grid-template-columns: minmax(5rem, 27%) minmax(3rem, 1fr) 3.4rem; gap: .45rem; }
   .effect-value { font-size: .82rem; } .effect-label { font-size: .82rem; }
 }
