@@ -1,0 +1,14 @@
+{
+  "spec": {
+    "run": "cups-old32-17",
+    "arm": "old32",
+    "task": "cups",
+    "seed": 17,
+    "initial": null,
+    "delayed": false,
+    "warm": null,
+    "updates": 1024
+  },
+  "finished": "2026-12-01T15:40:31.327+00:00",
+  "trainable_parameters": 1212416
+}

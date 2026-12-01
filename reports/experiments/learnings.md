@@ -24,6 +24,12 @@ cups-mixed-17 on test-cups wrote a novel ID on 0 of 4096 questions. Resampling o
 
 Across 4096 training questions, 1873 had both a correct and an incorrect rollout. The last 0 optimizer updates had zero leave-one-out advantage in every group.
 
+## cups-old32-17
+
+Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 178 had both a correct and an incorrect rollout. The last 361 optimizer updates had zero leave-one-out advantage in every group.
+
 ## cups-pause-17
 
 cups-pause-17 on test-cups answered 25.00% correctly with its own trace and 25.00% after the donor swap. The paired difference was 0.00 percentage points. Interval classification: rules out material effect.
