@@ -10,6 +10,7 @@ Accuracy is the share of questions answered exactly. A donor trace comes from an
 | [cups-pause-17](cups-pause-17/experiment.md) | pause | full question | outcome-only RLOO | cups | pinned base | 1024 |
 | [cups-symbols-17](cups-symbols-17/experiment.md) | symbols | full question | outcome-only RLOO | cups | pinned base | 1024 |
 | [cups-text-17](cups-text-17/experiment.md) | text | full question | outcome-only RLOO | cups | pinned base | 1024 |
+| [cups-warm-text-17](cups-warm-text-17/experiment.md) | symbols | full question | masked worked steps | cups | pinned base | 256 |
 | [cups1-old32-17](cups1-old32-17/experiment.md) | old32 | full question | outcome-only RLOO | cups1 | pinned base | 1024 |
 | [cups1-pause-17](cups1-pause-17/experiment.md) | pause | full question | outcome-only RLOO | cups1 | pinned base | 1024 |
 | [cups1-symbols-17](cups1-symbols-17/experiment.md) | symbols | full question | outcome-only RLOO | cups1 | pinned base | 1024 |

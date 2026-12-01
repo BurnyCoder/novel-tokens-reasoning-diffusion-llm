@@ -1,0 +1,10 @@
+{
+  "run": "cups-warm-text-17",
+  "arm": "symbols",
+  "task": "cups",
+  "seed": 17,
+  "initial": null,
+  "delayed": false,
+  "warm": "text",
+  "updates": 256
+}
