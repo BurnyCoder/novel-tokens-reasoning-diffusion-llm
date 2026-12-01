@@ -3,7 +3,7 @@
 We add an alphabet of previously unnamed symbols to a pretrained masked diffusion language model and reward it for correct answers. The test is concrete: give the same model another puzzle's scratchpad and measure whether its answer changes in the direction predicted by an exact solver. The primary task tracks colored objects as four cups exchange contents. Mixed-vocabulary, filler, matched ordinary-token and direct-answer comparisons test other explanations.
 
 <!-- HIGHLIGHT -->
-Before RL the model answered 24.80% correctly with its own symbols and 24.93% after the trace exchange. The confirmatory trained-checkpoint comparison is pending.
+On 4,096 held-out programs, the first trained checkpoint answered 25.00% correctly with its own trace and 25.00% after a donor swap. The difference was 0.00 percentage points (paired 95% interval 0.00 to 0.00). Its upper bound is below the registered five-point target.
 <!-- /HIGHLIGHT -->
 
 [Interactive results explorer](https://burnycoder.github.io/novel-tokens-reasoning-diffusion-llm/) · [Paper](reports/paper.pdf) · [Checkpoint collection](https://huggingface.co/collections/BurnyCoder/novel-tokens-reasoning-diffusion-llm-6b0e351201cd3f7e9c5f7cac) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/planned-runs.md) · [Literature review](reports/literature-review.md) · [State of the art](reports/state-of-the-art-review.md)
@@ -26,6 +26,7 @@ To try a released adapter, pass its Hugging Face model ID to `uv run novel-token
 | Run | Evaluation | Problems | Own % | Donor % | Random % | Direct % | Difference pp | 95% CI pp |
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | cups-init-17 | test-cups | 4096 | 24.80 | 24.93 | 25.00 | 25.17 | -0.12 | -1.00 to 0.78 |
+| cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
 
 ![accuracy](docs/figures/accuracy.png)
 

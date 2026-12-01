@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "first": "cups-symbols-17",
+    "second": "cups-init-17",
+    "stage": "test-cups",
+    "n": 4096,
+    "difference": 0.001953125,
+    "ci": [
+      -0.0166015625,
+      0.020263671875
+    ]
+  }
+]
