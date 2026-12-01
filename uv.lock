@@ -377,6 +377,7 @@ name = "novel-tokens-reasoning-diffusion-llm"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "filelock" },
     { name = "huggingface-hub" },
     { name = "matplotlib" },
     { name = "numpy" },
@@ -393,6 +394,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "filelock", specifier = ">=3.16" },
     { name = "huggingface-hub", specifier = ">=0.34,<1" },
     { name = "matplotlib", specifier = ">=3.9" },
     { name = "numpy", specifier = ">=2,<3" },

@@ -40,12 +40,13 @@ def pct(x):
 
 
 def table(rows):
-    lines=["| Run | Evaluation | Problems | Accuracy % | Donor % | Difference pp | 95% CI pp |",
-           "|---|---|---:|---:|---:|---:|---|"]
+    lines=["| Run | Evaluation | Problems | Own % | Donor % | Random % | Direct % | Difference pp | 95% CI pp |",
+           "|---|---|---:|---:|---:|---:|---:|---:|---|"]
     for r in rows:
         interval=r.get("ci")
         ci="—" if not interval else " to ".join(pct(x) for x in interval)
-        lines.append(f"| {r['id']} | {r['stage']} | {r['n']} | {pct(r['accuracy'])} | {pct(r['donor_accuracy'])} | {pct(r['delta'])} | {ci} |")
+        controls=r.get("conditions",{})
+        lines.append(f"| {r['id']} | {r['stage']} | {r['n']} | {pct(r['accuracy'])} | {pct(r['donor_accuracy'])} | {pct(controls.get('random'))} | {pct(controls.get('direct'))} | {pct(r['delta'])} | {ci} |")
     return "\n".join(lines)
 
 

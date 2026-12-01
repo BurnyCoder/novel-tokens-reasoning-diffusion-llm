@@ -8,11 +8,16 @@ from .analysis import fallback_reason
 from .evaluation import evaluate
 from .model import Policy
 from .reporting import report
-from .runtime import ROOT,RESULTS,STORE,event,now,open_log,save_json
+from .runtime import ROOT,RESULTS,STORE,event,now,open_log,run_lock,save_json
 from .training import calibrate,checkpoint_path,from_checkpoint,train
 
 
 def campaign(publish=False):
+    with run_lock("campaign"):
+        _run_campaign(publish)
+
+
+def _run_campaign(publish):
     receipts=STORE/("published-milestones" if publish else "local-milestones")
     receipts.mkdir(parents=True,exist_ok=True)
     def milestone(key,call,adapter=None):

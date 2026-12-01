@@ -11,7 +11,7 @@ import torch
 from .evaluation import evaluate
 from .model import Canvas,Policy
 from .policy import Trace,inputs,reader_canvas,scratch,scratch_scores,step
-from .runtime import RESULTS,STORE,event,now,save_json
+from .runtime import RESULTS,STORE,event,now,run_lock,save_json
 from .tasks import panel,stable
 
 
@@ -176,6 +176,11 @@ def resume(path,model,optimizer,rng,spec):
 
 
 def train(run,arm="symbols",task="cups",seed=17,initial=None,delayed=False,warm=None,updates=None):
+    with run_lock("train-"+run):
+        return _train(run,arm,task,seed,initial,delayed,warm,updates)
+
+
+def _train(run,arm,task,seed,initial,delayed,warm,updates):
     directory=RESULTS/run
     directory.mkdir(parents=True,exist_ok=True)
     path=checkpoint_path(run)

@@ -6,6 +6,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from dotenv import load_dotenv
+from filelock import FileLock
 
 ROOT=Path.cwd()
 load_dotenv(ROOT/".env")
@@ -18,6 +19,13 @@ REV="c8d24a3f4adaeef46881b450e1bf7d1005203bd7"
 HF_REPO="BurnyCoder/novel-tokens-reasoning-diffusion-llm"
 COLLECTION="BurnyCoder/novel-tokens-reasoning-diffusion-llm-6b0e351201cd3f7e9c5f7cac"
 _stream=None
+
+
+def run_lock(name):
+    """Prevent concurrent writers while allowing an OS-restarted process to resume."""
+    directory=STORE/"locks"
+    directory.mkdir(parents=True,exist_ok=True)
+    return FileLock(str(directory/f"{name}.lock"),timeout=0)
 
 
 def now():
