@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01T06:27:19.256+00:00",
-  "status": "Current stage: cups2-symbols-17--test-cups2.",
+  "updated": "2026-12-01T06:28:51.929+00:00",
+  "status": "Current stage: cups2-text-17--train. Update 42 of 1024.",
   "runs": [
     {
       "id": "cups-init-17",
@@ -855,6 +855,84 @@
         },
         "distinct_traces": 1,
         "donor_answer_changes": 0
+      }
+    },
+    {
+      "id": "cups2-text-17",
+      "stage": "valid-00000",
+      "arm": "text",
+      "seed": 17,
+      "task": "cups2",
+      "split": "valid",
+      "n": 19,
+      "independent_groups": 19,
+      "accuracy": 0.10526315789473684,
+      "donor_accuracy": 0.15789473684210525,
+      "delta": -0.05263157894736842,
+      "ci": [
+        -0.16666666666666666,
+        0.0
+      ],
+      "verdict": "rules out material effect",
+      "novel_rate": 0.0,
+      "novel_mass": 0.0,
+      "conditions": {
+        "intact": 0.10526315789473684,
+        "donor": 0.15789473684210525
+      },
+      "condition_n": {
+        "intact": 19,
+        "donor": 19
+      },
+      "cf_accuracy": null,
+      "same_accuracy": null,
+      "raw": "valid-00000.jsonl.gz",
+      "symbol_counts": {
+        "<|z00|>": 0,
+        "<|z01|>": 0,
+        "<|z02|>": 0,
+        "<|z03|>": 0,
+        "<|z04|>": 0,
+        "<|z05|>": 0,
+        "<|z06|>": 0,
+        "<|z07|>": 0,
+        "<|z08|>": 0,
+        "<|z09|>": 0,
+        "<|z10|>": 0,
+        "<|z11|>": 0,
+        "<|z12|>": 0,
+        "<|z13|>": 0,
+        "<|z14|>": 0,
+        "<|z15|>": 0,
+        "<|z16|>": 0,
+        "<|z17|>": 0,
+        "<|z18|>": 0,
+        "<|z19|>": 0,
+        "<|z20|>": 0,
+        "<|z21|>": 0,
+        "<|z22|>": 0,
+        "<|z23|>": 0,
+        "<|z24|>": 0,
+        "<|z25|>": 0,
+        "<|z26|>": 0,
+        "<|z27|>": 0,
+        "<|z28|>": 0,
+        "<|z29|>": 0,
+        "<|z30|>": 0,
+        "<|z31|>": 0
+      },
+      "symbol_entropy_bits": null,
+      "effective_symbols": null,
+      "sampled": {
+        "n": 19,
+        "answer_counts": {
+          "D": 8,
+          "C": 5,
+          "B": 5,
+          "A": 1
+        },
+        "distinct_traces": 19,
+        "donor_answer_changes": 2
       }
     }
   ],
@@ -23410,6 +23488,474 @@
       "novel_mass": 1.0,
       "accuracy": 0.3157894736842105,
       "delta": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 0,
+      "accuracy": 0.10526315789473684,
+      "delta": -0.05263157894736842
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 1,
+      "seconds": 1.932080699999915,
+      "reward": 0.1875,
+      "loss": 0.46478891372680664,
+      "grad_norm": 3.54763126373291,
+      "replay_error": 1.430511474609375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 2,
+      "seconds": 1.7932725000000573,
+      "reward": 0.25,
+      "loss": -1.8178614377975464,
+      "grad_norm": 3.59163236618042,
+      "replay_error": 1.6689300537109375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 3,
+      "seconds": 1.7758508000001711,
+      "reward": 0.375,
+      "loss": -1.4047505855560303,
+      "grad_norm": 4.2484612464904785,
+      "replay_error": 1.9073486328125e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 4,
+      "seconds": 1.6712715999997272,
+      "reward": 0.125,
+      "loss": 0.1578681468963623,
+      "grad_norm": 2.4420177936553955,
+      "replay_error": 1.1324882507324219e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 5,
+      "seconds": 1.745496500000172,
+      "reward": 0.375,
+      "loss": -0.2501034736633301,
+      "grad_norm": 3.4420082569122314,
+      "replay_error": 1.7881393432617188e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 6,
+      "seconds": 1.868987500000003,
+      "reward": 0.5625,
+      "loss": 0.9367988109588623,
+      "grad_norm": 4.167229652404785,
+      "replay_error": 1.4603137969970703e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 7,
+      "seconds": 1.834364800000003,
+      "reward": 0.3125,
+      "loss": 0.6270986795425415,
+      "grad_norm": 2.859583854675293,
+      "replay_error": 1.519918441772461e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 8,
+      "seconds": 1.8723666999999296,
+      "reward": 0.375,
+      "loss": 0.6121372580528259,
+      "grad_norm": 4.324889659881592,
+      "replay_error": 1.430511474609375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 9,
+      "seconds": 1.8644987000002402,
+      "reward": 0.4375,
+      "loss": -2.804080009460449,
+      "grad_norm": 4.669819355010986,
+      "replay_error": 1.430511474609375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 10,
+      "seconds": 1.915677400000277,
+      "reward": 0.5,
+      "loss": 1.0202751159667969,
+      "grad_norm": 5.042168140411377,
+      "replay_error": 1.9073486328125e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 11,
+      "seconds": 1.860454799999843,
+      "reward": 0.1875,
+      "loss": -0.9405871629714966,
+      "grad_norm": 2.916973829269409,
+      "replay_error": 1.5497207641601562e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 12,
+      "seconds": 1.8380497000002833,
+      "reward": 0.0625,
+      "loss": -0.006913900375366211,
+      "grad_norm": 2.187901735305786,
+      "replay_error": 1.9073486328125e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 13,
+      "seconds": 1.906638799999655,
+      "reward": 0.0625,
+      "loss": 0.30959421396255493,
+      "grad_norm": 2.4055562019348145,
+      "replay_error": 1.430511474609375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 14,
+      "seconds": 1.8858061999999336,
+      "reward": 0.125,
+      "loss": -0.7837913036346436,
+      "grad_norm": 3.4250829219818115,
+      "replay_error": 1.1324882507324219e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 15,
+      "seconds": 1.9367244000000028,
+      "reward": 0.3125,
+      "loss": -0.8140448927879333,
+      "grad_norm": 3.75654935836792,
+      "replay_error": 1.7881393432617188e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 16,
+      "seconds": 1.963780300000053,
+      "reward": 0.1875,
+      "loss": 0.5612561702728271,
+      "grad_norm": 3.4060542583465576,
+      "replay_error": 1.430511474609375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 17,
+      "seconds": 1.862029700000221,
+      "reward": 0.1875,
+      "loss": 0.8426100015640259,
+      "grad_norm": 2.318474292755127,
+      "replay_error": 1.1026859283447266e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 18,
+      "seconds": 1.7534479000000829,
+      "reward": 0.125,
+      "loss": 0.8169643878936768,
+      "grad_norm": 2.5032739639282227,
+      "replay_error": 1.9073486328125e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 19,
+      "seconds": 1.9546393000000535,
+      "reward": 0.125,
+      "loss": 1.5727436542510986,
+      "grad_norm": 2.954864263534546,
+      "replay_error": 1.8775463104248047e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 20,
+      "seconds": 1.750134600000365,
+      "reward": 0.1875,
+      "loss": 0.9937779903411865,
+      "grad_norm": 3.7026543617248535,
+      "replay_error": 1.9073486328125e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 21,
+      "seconds": 1.7826442999999017,
+      "reward": 0.4375,
+      "loss": 1.4212239980697632,
+      "grad_norm": 3.8289296627044678,
+      "replay_error": 1.5497207641601562e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 22,
+      "seconds": 1.8681969999997818,
+      "reward": 0.4375,
+      "loss": 0.4795644283294678,
+      "grad_norm": 3.9247286319732666,
+      "replay_error": 9.5367431640625e-07,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 23,
+      "seconds": 1.7071387000000868,
+      "reward": 0.375,
+      "loss": 0.3808441162109375,
+      "grad_norm": 3.4687516689300537,
+      "replay_error": 1.6689300537109375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 24,
+      "seconds": 1.859404600000289,
+      "reward": 0.375,
+      "loss": -0.6493834257125854,
+      "grad_norm": 4.4453606605529785,
+      "replay_error": 1.7583370208740234e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 25,
+      "seconds": 1.8520260999998754,
+      "reward": 0.5625,
+      "loss": -1.0029851198196411,
+      "grad_norm": 4.601709842681885,
+      "replay_error": 1.6093254089355469e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 26,
+      "seconds": 1.817353599999933,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.4901161193847656e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 27,
+      "seconds": 1.7917466999997487,
+      "reward": 0.3125,
+      "loss": -0.43654441833496094,
+      "grad_norm": 2.533609390258789,
+      "replay_error": 1.5497207641601562e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 28,
+      "seconds": 1.875720999999885,
+      "reward": 0.1875,
+      "loss": -1.5793344974517822,
+      "grad_norm": 3.2904694080352783,
+      "replay_error": 1.564621925354004e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 29,
+      "seconds": 1.8208536999995886,
+      "reward": 0.1875,
+      "loss": -1.0453684329986572,
+      "grad_norm": 2.6214041709899902,
+      "replay_error": 1.9073486328125e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 30,
+      "seconds": 1.8129882000002908,
+      "reward": 0.1875,
+      "loss": 0.30285048484802246,
+      "grad_norm": 3.4525392055511475,
+      "replay_error": 1.043081283569336e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 31,
+      "seconds": 1.6768262000000504,
+      "reward": 0.3125,
+      "loss": 0.1570298671722412,
+      "grad_norm": 4.044705390930176,
+      "replay_error": 1.7136335372924805e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 32,
+      "seconds": 1.7568230000001677,
+      "reward": 0.5,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.1324882507324219e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 33,
+      "seconds": 1.6772151999998641,
+      "reward": 0.1875,
+      "loss": 0.9813467860221863,
+      "grad_norm": 3.4972214698791504,
+      "replay_error": 9.5367431640625e-07,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 34,
+      "seconds": 1.7646121000002495,
+      "reward": 0.25,
+      "loss": -0.49781107902526855,
+      "grad_norm": 3.042343854904175,
+      "replay_error": 1.817941665649414e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 35,
+      "seconds": 1.8267237000000023,
+      "reward": 0.4375,
+      "loss": 0.09569358825683594,
+      "grad_norm": 4.1290788650512695,
+      "replay_error": 1.6689300537109375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 36,
+      "seconds": 1.8501446999998734,
+      "reward": 0.375,
+      "loss": 0.7222176194190979,
+      "grad_norm": 3.205159902572632,
+      "replay_error": 8.791685104370117e-07,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 37,
+      "seconds": 1.8784983999998985,
+      "reward": 0.625,
+      "loss": 0.9672553539276123,
+      "grad_norm": 3.6909241676330566,
+      "replay_error": 1.6689300537109375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 38,
+      "seconds": 1.7687086999999337,
+      "reward": 0.3125,
+      "loss": -0.25139153003692627,
+      "grad_norm": 2.9320712089538574,
+      "replay_error": 1.8477439880371094e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 39,
+      "seconds": 1.7245438999998441,
+      "reward": 0.25,
+      "loss": 0.0,
+      "grad_norm": 0.0,
+      "replay_error": 1.430511474609375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 40,
+      "seconds": 1.7847901999998612,
+      "reward": 0.0625,
+      "loss": -0.17333471775054932,
+      "grad_norm": 2.500406265258789,
+      "replay_error": 1.6093254089355469e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 41,
+      "seconds": 1.8646906999997555,
+      "reward": 0.1875,
+      "loss": 0.33408617973327637,
+      "grad_norm": 4.325917720794678,
+      "replay_error": 1.430511474609375e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
+    },
+    {
+      "id": "cups2-text-17",
+      "step": 42,
+      "seconds": 1.6575258000002577,
+      "reward": 0.3125,
+      "loss": 2.0498509407043457,
+      "grad_norm": 2.3585779666900635,
+      "replay_error": 1.6540288925170898e-06,
+      "novel_rate": 0.0,
+      "novel_mass": 0.0
     }
   ],
   "examples": [
@@ -30346,6 +30892,594 @@
           151670,
           151670,
           151670
+        ]
+      }
+    },
+    {
+      "key": "(2, 0, 1, 3)/(3, 3, 5)/3",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=red, C=blue, D=gold. Swap these pairs in order: BC, BC, CD. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=red, C=blue, D=gold. Swap these pairs in order: BC, BC, CD. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "-----------Ċ",
+        "ĠA",
+        "Ċ",
+        ":",
+        "ĠD",
+        "ĠC",
+        "ĠB",
+        "Ċ"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          25910,
+          362,
+          198,
+          25,
+          422,
+          356,
+          425,
+          198
+        ],
+        "donor": [
+          16,
+          15,
+          4,
+          3207,
+          944,
+          1896,
+          2453,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(2, 0, 3, 1)/(5, 1, 0)/1",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AC, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=green, B=red, C=gold, D=blue. Swap these pairs in order: CD, AC, AB. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "ĠA",
+        "9",
+        "Ċ",
+        "Ċ",
+        "CP",
+        "9",
+        "Ċ",
+        "Ċ"
+      ],
+      "gold": "B",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          362,
+          24,
+          198,
+          198,
+          7123,
+          24,
+          198,
+          198
+        ],
+        "donor": [
+          17,
+          198,
+          50,
+          18,
+          20,
+          198,
+          17,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(1, 2, 3, 0)/(4, 1, 3)/2",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=blue, B=green, C=gold, D=red. Swap these pairs in order: BD, AC, BC. Which cup holds the green ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=blue, B=green, C=gold, D=red. Swap these pairs in order: BD, AC, BC. Which cup holds the green ball? Answer A, B, C or D.",
+      "trace": [
+        "2",
+        "Ċ",
+        "S",
+        "3",
+        "5",
+        "Ċ",
+        "2",
+        "Ċ"
+      ],
+      "gold": "D",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          17,
+          198,
+          50,
+          18,
+          20,
+          198,
+          17,
+          198
+        ],
+        "donor": [
+          362,
+          24,
+          198,
+          198,
+          7123,
+          24,
+          198,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(3, 2, 1, 0)/(0, 4, 0)/0",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=green, C=blue, D=red. Swap these pairs in order: AB, BD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=green, C=blue, D=red. Swap these pairs in order: AB, BD, AB. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "ĠCtrl",
+        "Ġ+",
+        "id",
+        "Ċ",
+        "Ġflow",
+        "ĠE",
+        "flow",
+        "Ċ"
+      ],
+      "gold": "A",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          37014,
+          488,
+          307,
+          198,
+          6396,
+          468,
+          4965,
+          198
+        ],
+        "donor": [
+          16,
+          356,
+          198,
+          35,
+          220,
+          18,
+          425,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(3, 2, 0, 1)/(1, 2, 3)/0",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=green, C=red, D=blue. Swap these pairs in order: AC, AD, BC. Which cup holds the red ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=green, C=red, D=blue. Swap these pairs in order: AC, AD, BC. Which cup holds the red ball? Answer A, B, C or D.",
+      "trace": [
+        "ĠEasy",
+        "Ġto",
+        "ĠBuild",
+        "Ċ",
+        "Ċ",
+        "Ġ",
+        "2",
+        "Ċ"
+      ],
+      "gold": "D",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          18609,
+          311,
+          7854,
+          198,
+          198,
+          220,
+          17,
+          198
+        ],
+        "donor": [
+          16,
+          13,
+          2308,
+          4362,
+          894,
+          12282,
+          13,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(3, 0, 2, 1)/(4, 5)/3",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=red, C=green, D=blue. Swap these pairs in order: BD, CD. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=red, C=green, D=blue. Swap these pairs in order: BD, CD. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "1",
+        "0",
+        "%",
+        "Ġdidn",
+        "'t",
+        "Ġtake",
+        "Ġcare",
+        "Ċ"
+      ],
+      "gold": "A",
+      "answer": "A",
+      "correct": true,
+      "donor_answer": "A",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "A",
+        "donor": "A"
+      },
+      "intervention_ids": {
+        "intact": [
+          16,
+          15,
+          4,
+          3207,
+          944,
+          1896,
+          2453,
+          198
+        ],
+        "donor": [
+          25910,
+          362,
+          198,
+          25,
+          422,
+          356,
+          425,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(0, 3, 2, 1)/(1, 2, 4)/1",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=gold, C=green, D=blue. Swap these pairs in order: AC, AD, BD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=gold, C=green, D=blue. Swap these pairs in order: AC, AD, BD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "0",
+        "x",
+        "0",
+        "1",
+        "6",
+        ".",
+        "9",
+        "Ċ"
+      ],
+      "gold": "A",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "D",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "D"
+      },
+      "intervention_ids": {
+        "intact": [
+          15,
+          87,
+          15,
+          16,
+          21,
+          13,
+          24,
+          198
+        ],
+        "donor": [
+          16,
+          10,
+          35,
+          10,
+          33,
+          198,
+          198,
+          144693
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 3, 2)/(0, 3)/1",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=gold, D=green. Swap these pairs in order: AB, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=gold, D=green. Swap these pairs in order: AB, BC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "1",
+        "+",
+        "D",
+        "+",
+        "B",
+        "Ċ",
+        "Ċ",
+        "âĻĤ"
+      ],
+      "gold": "A",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          16,
+          10,
+          35,
+          10,
+          33,
+          198,
+          198,
+          144693
+        ],
+        "donor": [
+          15,
+          87,
+          15,
+          16,
+          21,
+          13,
+          24,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(0, 1, 2, 3)/(5, 5)/3",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: CD, CD. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=red, B=blue, C=green, D=gold. Swap these pairs in order: CD, CD. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "1",
+        ".",
+        "ĠNo",
+        "Ġneeded",
+        "Ġany",
+        "Ġsizes",
+        ".",
+        "Ċ"
+      ],
+      "gold": "D",
+      "answer": "B",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "B",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          16,
+          13,
+          2308,
+          4362,
+          894,
+          12282,
+          13,
+          198
+        ],
+        "donor": [
+          18609,
+          311,
+          7854,
+          198,
+          198,
+          220,
+          17,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 2, 0)/(3, 4, 0)/3",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: BC, BD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=green, D=red. Swap these pairs in order: BC, BD, AB. Which cup holds the gold ball? Answer A, B, C or D.",
+      "trace": [
+        "2",
+        ",",
+        "Third",
+        "Ġsatisfies",
+        ":",
+        "ĠB",
+        "C",
+        "Ċ"
+      ],
+      "gold": "B",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          17,
+          11,
+          36975,
+          67901,
+          25,
+          425,
+          34,
+          198
+        ],
+        "donor": [
+          18,
+          374,
+          279,
+          14137,
+          13,
+          47901,
+          198,
+          198
+        ]
+      }
+    },
+    {
+      "key": "(3, 1, 0, 2)/(4, 2, 1)/1",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: BD, AD, AC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=blue, C=red, D=green. Swap these pairs in order: BD, AD, AC. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "1",
+        ".",
+        "ĠD",
+        "Ċ",
+        "B",
+        "Ċ",
+        "A",
+        "Ċ"
+      ],
+      "gold": "C",
+      "answer": "D",
+      "correct": false,
+      "donor_answer": "B",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "D",
+        "donor": "B"
+      },
+      "intervention_ids": {
+        "intact": [
+          16,
+          13,
+          422,
+          198,
+          33,
+          198,
+          32,
+          198
+        ],
+        "donor": [
+          16,
+          19,
+          362,
+          14,
+          425,
+          356,
+          198,
+          16141
+        ]
+      }
+    },
+    {
+      "key": "(3, 0, 2, 1)/(5, 1, 4)/1",
+      "run": "cups2-text-17",
+      "kind": "valid-00000",
+      "prompt": "Four cups hold colored balls. Start: A=gold, B=red, C=green, D=blue. Swap these pairs in order: CD, AC, BD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "reader": "Four cups hold colored balls. Start: A=gold, B=red, C=green, D=blue. Swap these pairs in order: CD, AC, BD. Which cup holds the blue ball? Answer A, B, C or D.",
+      "trace": [
+        "1",
+        "ĠC",
+        "Ċ",
+        "D",
+        "Ġ",
+        "3",
+        "ĠB",
+        "Ċ"
+      ],
+      "gold": "A",
+      "answer": "C",
+      "correct": false,
+      "donor_answer": "C",
+      "expected_counterfactual": null,
+      "hybrid_answer": null,
+      "outputs": {
+        "intact": "C",
+        "donor": "C"
+      },
+      "intervention_ids": {
+        "intact": [
+          16,
+          356,
+          198,
+          35,
+          220,
+          18,
+          425,
+          198
+        ],
+        "donor": [
+          37014,
+          488,
+          307,
+          198,
+          6396,
+          468,
+          4965,
+          198
         ]
       }
     }
