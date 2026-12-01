@@ -1,7 +1,7 @@
 # Progress
 
-Updated 2026-12-01T19:39:37.346+00:00. Current stage: cups-symbols-43--test-cups. Completed 12 of 17 fixed training runs (71%), plus 8 conditional runs. Stored evaluation panels: 107.
+Updated 2026-12-01T19:41:00.048+00:00. Current stage: cups-text-17--test-long. Completed 12 of 17 fixed training runs (71%), plus 8 conditional runs. Stored evaluation panels: 108.
 
 - cups locked budget: 1024 updates, 1.97 measured seconds per update at the slower calibration condition.
 
-Current campaign milestone: cups-symbols-43--test-cups. See [planned runs](planned-runs.md) and [experiments](experiments/experiments.md).
+Current campaign milestone: cups-text-17--test-long. See [planned runs](planned-runs.md) and [experiments](experiments/experiments.md).
