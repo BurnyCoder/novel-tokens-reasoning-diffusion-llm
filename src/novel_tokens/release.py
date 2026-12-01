@@ -59,6 +59,7 @@ The [experiment record](https://github.com/BurnyCoder/novel-tokens-reasoning-dif
         artifacts=[CommitOperationAdd(path_in_repo=f.name,path_or_fileobj=str(f)) for f in path.iterdir()
                    if f.is_file() and (f.suffix in (".safetensors",".json",".jinja",".txt"))]
         artifacts.append(CommitOperationAdd(path_in_repo="README.md",path_or_fileobj=readme.encode()))
+        artifacts.append(CommitOperationAdd(path_in_repo="LICENSE.base",path_or_fileobj=str(ROOT/"docs/upstream/Qwen-LICENSE.txt")))
         api.create_commit(repo_id=repo,operations=artifacts,commit_message=message)
         api.add_collection_item(collection_slug=COLLECTION,item_id=repo,item_type="model",exists_ok=True)
     save_json(cache,{"head":head})

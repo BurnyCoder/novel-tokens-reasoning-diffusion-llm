@@ -1,0 +1,5 @@
+# Upstream materials
+
+The base model is the [Tiny-A2D release](https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1/tree/c8d24a3f4adaeef46881b450e1bf7d1005203bd7). Its card identifies [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) as its base and Apache 2.0 as its license. Published adapters contain newly fitted weights and a tokenizer extended with the experimental symbols. The upstream [Qwen license](https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/LICENSE) is reproduced in this directory.
+
+The external arithmetic benchmark uses [OpenAI's original GSM8K release](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c) and its [MIT license](https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/LICENSE). The cup puzzle generator creates fresh programs inspired by [BIG-bench shuffled objects](https://github.com/google/BIG-bench/blob/main/bigbench/benchmark_tasks/tracking_shuffled_objects/README.md).
