@@ -22,7 +22,7 @@ def _run_campaign(publish):
     receipts.mkdir(parents=True,exist_ok=True)
     computed=STORE/"computed-milestones"
     computed.mkdir(parents=True,exist_ok=True)
-    def milestone(key,call,adapter=None):
+    def milestone(key,call,adapter=None,card=None):
         done=receipts/(key+".json")
         if done.exists():
             return
@@ -47,7 +47,7 @@ def _run_campaign(publish):
             report()
             if publish:
                 from .release import mirror
-                mirror("Record "+key,adapter,log)
+                mirror("Record "+key,adapter,log,card=card)
             save_json(done,{"name":key,"time":now()})
         except Exception as exc:
             save_json(RESULTS/"campaign-status.json",{"current":key,"error":str(exc),"time":now()})
@@ -56,7 +56,7 @@ def _run_campaign(publish):
         def action():
             model=from_checkpoint(run)
             evaluate(model,run,arm,task,stage,split=split,count=n,delayed=delayed)
-        milestone(f"{run}--{stage}",action)
+        milestone(f"{run}--{stage}",action,card=run)
     def fit(run,arm="symbols",task="cups",seed=17,initial=None,delayed=False,warm=None):
         milestone(run+"--train",lambda:train(run,arm,task,seed,initial,delayed,warm),run)
     def pair(run,arm="symbols",task="cups",seed=17,initial=None,delayed=False,warm=None):
