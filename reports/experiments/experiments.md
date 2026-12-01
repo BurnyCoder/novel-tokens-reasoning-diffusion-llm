@@ -3,6 +3,7 @@
 Accuracy is the share of questions answered exactly. A donor trace comes from another puzzle. Effect is the paired difference in percentage points.
 
 - [cups-init-17](cups-init-17/experiment.md)
+- [cups-symbols-17](cups-symbols-17/experiment.md)
 
 | Run | Evaluation | Problems | Own % | Donor % | Random % | Direct % | Difference pp | 95% CI pp |
 |---|---|---:|---:|---:|---:|---:|---:|---|
