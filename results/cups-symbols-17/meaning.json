@@ -1,0 +1,21 @@
+{
+  "run": "cups-symbols-17",
+  "validation": "valid-delayed",
+  "held_out": "test-delayed",
+  "candidate": {
+    "slot": 3,
+    "token_id": 151673,
+    "color": 3,
+    "location": 0,
+    "dev_hits": 43,
+    "dev_n": 126
+  },
+  "supported": false,
+  "state_hits": 255,
+  "state_n": 1019,
+  "state_lower95": 0.2246210844370972,
+  "intervention_n": 1,
+  "changed_toward": 0,
+  "changed_away": 0,
+  "one_sided_sign_p": 1.0
+}
