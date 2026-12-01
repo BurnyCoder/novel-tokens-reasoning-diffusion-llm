@@ -1,5 +1,6 @@
 """Rebuild the explorer, paper and experiment directory from saved measurements."""
 import json
+import math
 import re
 from datetime import datetime
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
@@ -15,6 +16,8 @@ def read(path):
 
 def collect():
     runs,curves,examples=[],[],[]
+    vocab_path=RESULTS/"vocabulary.json"
+    alphabet=read(vocab_path)["symbols"] if vocab_path.is_file() else []
     for folder in sorted(RESULTS.glob("*")):
         if not folder.is_dir():
             continue
@@ -27,7 +30,12 @@ def collect():
             if "accuracy" not in row:
                 continue
             sample=row.pop("examples",[])
-            row.pop("token_counts",None)
+            histogram=row.pop("token_counts",{})
+            if alphabet:
+                counts={s["token"]:histogram.get(str(s["id"]),0) for s in alphabet}
+                total=sum(counts.values())
+                entropy=-sum((v/total)*math.log2(v/total) for v in counts.values() if v) if total else None
+                row.update(symbol_counts=counts,symbol_entropy_bits=entropy,effective_symbols=2**entropy if entropy is not None else None)
             runs.append(row)
             for e in sample:
                 examples.append({k:e.get(k) for k in ("run","kind","prompt","reader","trace","gold","answer","correct","donor_answer","expected_counterfactual","hybrid_answer")})
