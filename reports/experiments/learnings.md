@@ -112,6 +112,12 @@ cups-text-29 on test-cups produced 4096 distinct scratchpads. Its most frequent 
 
 Across 4096 training questions, 1627 had both a correct and an incorrect rollout. The last 0 optimizer updates had zero leave-one-out advantage in every group.
 
+## cups-text-43
+
+Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 1776 had both a correct and an incorrect rollout. The last 0 optimizer updates had zero leave-one-out advantage in every group.
+
 ## cups-warm-distill-17
 
 cups-warm-distill-17 on test-cups answered 23.88% correctly with its own trace and 23.90% after the donor swap. The paired difference was -0.02 percentage points. Interval classification: rules out material effect.

@@ -1,0 +1,10 @@
+{
+  "run": "cups-text-43",
+  "arm": "text",
+  "task": "cups",
+  "seed": 43,
+  "initial": null,
+  "delayed": false,
+  "warm": null,
+  "updates": 1024
+}
