@@ -1,0 +1,10 @@
+{
+  "run": "cups2-pause-17",
+  "arm": "pause",
+  "task": "cups2",
+  "seed": 17,
+  "initial": null,
+  "delayed": false,
+  "warm": null,
+  "updates": 1024
+}
