@@ -23,6 +23,17 @@
   },
   {
     "first": "cups-symbols-17",
+    "second": "cups-pause-17",
+    "stage": "test-cups",
+    "n": 4096,
+    "difference": 0.0,
+    "ci": [
+      -0.021728515625,
+      0.021484375
+    ]
+  },
+  {
+    "first": "cups-symbols-17",
     "second": "cups-init-17",
     "stage": "test-cups",
     "n": 4096,
