@@ -192,7 +192,9 @@ def _train(run,arm,task,seed,initial,delayed,warm,updates):
     if (directory/"complete.json").exists():
         if json.loads((directory/"complete.json").read_text("utf-8"))["spec"]!=spec:
             raise ValueError("Completed run identifier has a different specification.")
-        return
+        # A clone includes the published measurements; its local weights may still need training.
+        if (path/"adapter.safetensors").is_file() and (path/"experiment.json").is_file():
+            return
     model=Policy(seed,arm)
     if initial:
         model.load_adapter(checkpoint_path(initial))
