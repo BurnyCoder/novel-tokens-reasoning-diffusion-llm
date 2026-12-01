@@ -13,6 +13,17 @@
   },
   {
     "id": "cups-symbols-17",
+    "stage": "test-delayed",
+    "state": {
+      "n": 1024,
+      "before": 0.2275390625,
+      "after": 0.2275390625,
+      "toward": 0,
+      "away": 0
+    }
+  },
+  {
+    "id": "cups-symbols-17",
     "stage": "test-open-vocabulary",
     "targeted": {
       "n": 4096,
