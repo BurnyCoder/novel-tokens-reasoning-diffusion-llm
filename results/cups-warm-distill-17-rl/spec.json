@@ -1,0 +1,10 @@
+{
+  "run": "cups-warm-distill-17-rl",
+  "arm": "symbols",
+  "task": "cups",
+  "seed": 17,
+  "initial": "cups-warm-distill-17",
+  "delayed": false,
+  "warm": null,
+  "updates": 1024
+}

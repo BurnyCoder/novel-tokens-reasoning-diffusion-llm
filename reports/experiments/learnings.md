@@ -70,6 +70,12 @@ cups-warm-distill-17 on test-cups answered 23.88% correctly with its own trace a
 
 cups-warm-distill-17 on test-cups produced 4 distinct scratchpads. Its most frequent answer was A (1528 of 4096). The donor swap changed 1 sampled answers.
 
+## cups-warm-distill-17-rl
+
+Confirmatory interpretation awaits the designated held-out evaluation.
+
+Across 4096 training questions, 1144 had both a correct and an incorrect rollout. The last 35 optimizer updates had zero leave-one-out advantage in every group.
+
 ## cups-warm-text-17
 
 cups-warm-text-17 on test-cups answered 25.10% correctly with its own trace and 24.85% after the donor swap. The paired difference was 0.24 percentage points. Interval classification: rules out material effect.
