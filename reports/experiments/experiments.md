@@ -15,3 +15,4 @@ Accuracy is the share of questions answered exactly. A donor trace comes from an
 | cups-init-17 | test-cups2-initialization | 26 | 19.23 | 30.77 | 23.08 | 11.54 | -11.54 | -23.08 to 0.00 |
 | cups-symbols-17 | test-cups | 4096 | 25.00 | 25.00 | 25.07 | 25.02 | 0.00 | 0.00 to 0.00 |
 | cups2-symbols-17 | test-cups2 | 26 | 30.77 | 30.77 | 30.77 | 30.77 | 0.00 | 0.00 to 0.00 |
+| cups2-text-17 | test-cups2 | 26 | 46.15 | 38.46 | 38.46 | 38.46 | 7.69 | 0.00 to 19.23 |
