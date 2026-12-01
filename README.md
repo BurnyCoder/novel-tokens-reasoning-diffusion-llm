@@ -23,6 +23,8 @@ Use Python 3.12 and uv on a CUDA-capable machine. Clone the repository, run `uv 
 
 ![accuracy](docs/figures/accuracy.png)
 
+![learning](docs/figures/learning.png)
+
 ![examples](docs/figures/examples.png)
 <!-- /RESULTS -->
 
