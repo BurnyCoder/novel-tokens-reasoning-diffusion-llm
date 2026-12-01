@@ -76,6 +76,26 @@ def interpretations(rows):
     return out or ["Confirmatory interpretation awaits the designated held-out evaluation."]
 
 
+def primary_finding(rows):
+    """Use only the designated full-question checkpoint and held-out panel in the abstract."""
+    primary=next((r for r in rows if r["id"]=="cups-symbols-17" and r["stage"]=="test-cups"),None)
+    if primary is None:
+        return "The confirmatory trained-checkpoint comparison is pending."
+    interval=primary["ci"]
+    return (f"On {primary['n']:,} held-out programs, the first trained checkpoint answered "
+            f"{pct(primary['accuracy'])}% correctly with its own trace and {pct(primary['donor_accuracy'])}% after a donor swap. "
+            f"The difference was {pct(primary['delta'])} percentage points (paired 95% interval {pct(interval[0])} to {pct(interval[1])}).")
+
+
+def comparison_table(rows):
+    if not rows:
+        return "Matched cross-checkpoint comparisons await both completed evaluation panels."
+    lines=["| First checkpoint | Comparison | Evaluation | Paired accuracy difference pp | 95% CI pp |","|---|---|---|---:|---|"]
+    for r in rows:
+        lines.append(f"| {r['first']} | {r['second']} | {r['stage']} | {pct(r['difference'])} | "+" to ".join(pct(v) for v in r['ci'])+" |")
+    return "\n".join(lines)
+
+
 def write(path,text):
     atomic(path,(text.rstrip()+"\n").encode())
 
@@ -107,7 +127,7 @@ def paper(data,figures):
             story.extend([Spacer(1,8),Image(img,width=w*ratio,height=h*ratio)])
     para("Can a diffusion language model invent useful reasoning tokens?","Title")
     para("Libor “Burny” Burian · "+datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d %B %Y"))
-    aim("Abstract","We test whether terminal-answer reinforcement gives initially unassigned discrete tokens a causal role in a masked diffusion model. The primary comparison holds the recipient question and answer randomness fixed and exchanges written traces between puzzles. "+escape(data["status"]))
+    aim("Abstract","We test whether terminal-answer reinforcement gives initially unassigned discrete tokens a causal role in a masked diffusion model. The primary comparison holds the recipient question and answer randomness fixed and exchanges written traces between puzzles. "+escape(primary_finding(data["runs"])))
     aim("Motivation and related work","Abstract-CoT introduced a learned discrete scratchpad with a demonstration warm-up. d1 demonstrated outcome-based reinforcement for diffusion models. Filler-token work motivates controlling extra computation. Our contribution is a within-checkpoint test of trace identity, a delayed-question test of state, and a comparison with voluntary symbol use. See references below.")
     aim("Method","A pinned Tiny-A2D model receives exchangeably initialized symbol rows and rank-eight attention adapters. It writes eight positions in four rounds under a weight-independent reveal order. A fresh reader receives the committed IDs. Four independent rollouts per question give a leave-one-out policy gradient from final-answer correctness.")
     figure("architecture")
@@ -124,8 +144,11 @@ def paper(data,figures):
         tab.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#dce8f1")),("FONTSIZE",(0,0),(-1,-1),8),
                                  ("VALIGN",(0,0),(-1,-1),"TOP"),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#f1f5f7")])]))
         story.append(tab)
-    for sentence in interpretations(rows):
-        para(escape(sentence),"SmallLab")
+    para(escape(primary_finding(rows)))
+    for c in data.get("comparisons",[]):
+        interval=c["ci"]
+        para(escape(f"Secondary paired comparison, {c['first']} minus {c['second']} on {c['stage']}: "
+                    f"{pct(c['difference'])} pp, 95% interval {pct(interval[0])} to {pct(interval[1])}."),"SmallLab")
     for r in data["rules"]:
         para(escape(r["run"]+" — "+r.get("description","The validation-selected interpretation did not meet the held-out evidence criteria.")+
                     f" Eligible interventions: {r.get('intervention_n',0)}."),"SmallLab")
@@ -146,7 +169,9 @@ def paper(data,figures):
 
 def report():
     from .figures import render_figures
+    from .comparisons import paired_comparisons
     data=collect()
+    data["comparisons"]=paired_comparisons()
     save_json(ROOT/"docs/data.json",data)
     figures=render_figures(data,ROOT/"docs/figures")
     actual=[r for r in data["runs"] if not r["stage"].startswith("valid")]
@@ -155,7 +180,7 @@ def report():
     text=(ROOT/"README.md").read_text("utf-8")
     section="<!-- RESULTS -->\n"+summary+"\n\n"+figure_md+"\n<!-- /RESULTS -->"
     write(ROOT/"README.md",re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->",lambda _:section,text,flags=re.S))
-    write(ROOT/"reports/summary.md","# Study summary\n\n"+summary+"\n\n"+"\n\n".join(interpretations(actual)))
+    write(ROOT/"reports/summary.md","# Study summary\n\n"+primary_finding(actual)+"\n\n"+summary+"\n\n## Secondary checkpoint comparisons\n\n"+comparison_table(data["comparisons"])+"\n\n"+"\n\n".join(interpretations(actual)))
     ex=ROOT/"reports/experiments"
     all_runs=sorted({r["id"] for r in data["runs"]}|{p.parent.name for p in RESULTS.glob("*/spec.json")})
     index=[]
