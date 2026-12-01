@@ -20,19 +20,27 @@ def campaign(publish=False):
 def _run_campaign(publish):
     receipts=STORE/("published-milestones" if publish else "local-milestones")
     receipts.mkdir(parents=True,exist_ok=True)
+    computed=STORE/"computed-milestones"
+    computed.mkdir(parents=True,exist_ok=True)
     def milestone(key,call,adapter=None):
         done=receipts/(key+".json")
         if done.exists():
             return
         save_json(RESULTS/"campaign-status.json",{"current":key,"time":now()})
-        open_log(key)
-        event("milestone_start",name=key)
+        finished=computed/(key+".json")
         try:
-            call()
-            event("milestone_complete",name=key)
-            log=runtime._stream.name
-            runtime._stream.close()
-            runtime._stream=None
+            if finished.exists():
+                log=json.loads(finished.read_text("utf-8"))["log"]
+            else:
+                open_log(key)
+                event("milestone_start",name=key)
+                call()
+                event("milestone_complete",name=key)
+                log=str(runtime._stream.name)
+                runtime._stream.close()
+                runtime._stream=None
+                # Remote release retries must preserve the original logs and completed computation.
+                save_json(finished,{"name":key,"time":now(),"log":log})
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
