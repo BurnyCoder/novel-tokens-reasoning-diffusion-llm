@@ -33,6 +33,7 @@ def main():
     solve=sub.add_parser("solve")
     solve.add_argument("--checkpoint",default="cups-symbols-17",help="Local run, downloaded adapter directory or Hugging Face model ID")
     solve.add_argument("--question",required=True)
+    solve.add_argument("--reader-question",help="Give a delayed reader only this continuation and the committed scratchpad")
     solve.add_argument("--numeric",action="store_true")
     solve.add_argument("--seed",type=int,default=17)
     solve.add_argument("--arm",choices=("symbols","text","mixed","pause","old32"))
@@ -72,8 +73,10 @@ def main():
             rng=torch.Generator(device=model.device).manual_seed(args.seed)
             writer=model.pack([args.question])
             trace=scratch(model,writer,arm,rng)
-            out=answer(model,writer,trace.ids,args.numeric,uniform((1,12),rng,model.device))
-            event("solution",prompt=args.question,trace_ids=trace.ids[0].tolist(),trace=trace_strings(model,trace.ids[0].tolist()),answer=out.text[0])
+            reader=model.pack([args.reader_question]) if args.reader_question is not None else writer
+            out=answer(model,reader,trace.ids,args.numeric,uniform((1,12),rng,model.device))
+            event("solution",prompt=args.question,reader=args.reader_question or args.question,
+                  trace_ids=trace.ids[0].tolist(),trace=trace_strings(model,trace.ids[0].tolist()),answer=out.text[0])
 
 
 if __name__=="__main__":
