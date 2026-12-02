@@ -213,6 +213,9 @@ def _train(run,arm,task,seed,initial,delayed,warm,updates):
         if run=="cups-symbols-17":
             model.save_adapter(checkpoint_path("cups-init-17"))
     checks={max(1,updates//2),max(1,3*updates//4),updates}
+    memory_record=RESULTS/"math-memory.json"
+    memory=json.loads(memory_record.read_text("utf-8")) if domain=="math" and memory_record.is_file() else {}
+    first_chunked=memory.get("first_update",{}).get(run,1)
     for it in range(done+1,updates+1):
         if (STORE/"postpone.request").is_file():
             save_restart(path,model,optimizer,rng,it-1,spec,curves)
@@ -224,7 +227,15 @@ def _train(run,arm,task,seed,initial,delayed,warm,updates):
         elif warm=="distill":
             metrics,outputs=distill_step(model,optimizer,batch,rng)
         else:
-            metrics,outputs=step(model,optimizer,batch,arm,rng,domain=="math",delayed)
+            # The physical batch setting applies to sampling and replay within the same update.
+            # Validation and inference use their original forward shapes.
+            model.forward_rows=memory.get("forward_rows") if it>=first_chunked else None
+            try:
+                metrics,outputs=step(model,optimizer,batch,arm,rng,domain=="math",delayed)
+                if memory:
+                    metrics["forward_rows"]=model.forward_rows or len(batch)*4
+            finally:
+                model.forward_rows=None
         event("training_outputs",run=run,step=it,outputs=outputs)
         item=dict(id=run,step=it,seconds=time.perf_counter()-started,**metrics)
         if it in checks:
