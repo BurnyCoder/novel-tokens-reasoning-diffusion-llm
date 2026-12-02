@@ -1,0 +1,22 @@
+{
+  "run": "gsm-symbols-17",
+  "stopped_utc": "2026-12-02T00:30:55.673+00:00",
+  "reason": "Operational usage budget, independent of model scores.",
+  "completed_updates": 224,
+  "planned_updates": 1024,
+  "next_update": 225,
+  "verified_state_fields": [
+    "trainable",
+    "optimizer",
+    "generator",
+    "cpu_rng",
+    "cuda_rng",
+    "python_rng",
+    "numpy_rng"
+  ],
+  "restart_sha256": "75817f5b7600f1599c760ef7c75ce178975500f69a2eba4d86d47b7620efbed5",
+  "log": "2026-12-01T21-19-16.829+00-00_gsm-symbols-17--train.jsonl.gz",
+  "log_sha256": "d0218bf0dffb9d7b635add907338b6341a736d38d3a1ff2be7e1adcb3beb9e0f",
+  "logged_training_rollouts": 3584,
+  "memory_probe": "deferred before GPU comparison"
+}
