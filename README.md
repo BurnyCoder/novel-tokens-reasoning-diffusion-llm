@@ -1,6 +1,6 @@
 # Can a diffusion LLM invent useful reasoning tokens?
 
-We add an alphabet of previously unnamed symbols to a pretrained masked diffusion language model and reward it for correct answers. The test is concrete: give the same model another puzzle's scratchpad and measure whether its answer changes in the direction predicted by an exact solver. The primary task tracks colored objects as four cups exchange contents. Mixed-vocabulary, filler, matched ordinary-token and direct-answer comparisons test other explanations.
+We train a masked diffusion language model to write a scratchpad using newly added symbols, rewarding only correct final answers. The primary task asks which cup holds a colored ball after a sequence of swaps. We compare novel symbols with ordinary text and test whether giving the same model another puzzle's scratchpad changes its answer.
 
 <!-- HIGHLIGHT -->
 On 4,096 held-out programs, the first trained checkpoint answered 25.00% correctly with its own trace and 25.00% after a donor swap. The difference was 0.00 percentage points (paired 95% interval 0.00 to 0.00). Its upper bound is below the registered five-point target.

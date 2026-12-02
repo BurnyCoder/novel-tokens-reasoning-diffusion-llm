@@ -113,6 +113,76 @@ def primary_finding(rows):
             +classification[primary["verdict"]])
 
 
+def baseline_overview(rows, comparisons):
+    """Use matched held-out checkpoints for accuracy and each symbol model's own donor test for causality."""
+    panels = {(r["id"], r["stage"]): r for r in rows}
+    labels = {"test-cups": "Four cups", "transfer-gsm": "GSM8K, frozen", "test-gsm": "GSM8K, math-trained"}
+    matched = []
+    scores = {}
+    for pair in comparisons:
+        stage = pair["stage"]
+        if stage not in labels:
+            continue
+        novel = panels.get((pair["first"], stage))
+        ordinary = panels.get((pair["second"], stage))
+        if not novel or not ordinary or novel["arm"] != "symbols" or ordinary["arm"] != "text":
+            continue
+        matched.append((pair, novel, ordinary))
+        low, high = pair["ci"]
+        scores[(pair["first"], pair["second"], stage)] = [
+            labels[stage], str(novel["seed"]), f"{pair['n']:,}", pct(novel["accuracy"]),
+            pct(ordinary["accuracy"]), f"{100 * pair['difference']:+.2f} [{100 * low:+.2f}, {100 * high:+.2f}]",
+        ]
+
+    findings = []
+    cups = [(pair, novel) for pair, novel, _ in matched if pair["stage"] == "test-cups"]
+    if cups:
+        if all(pair["ci"][0] <= 0 <= pair["ci"][1] for pair, _ in cups):
+            title = "Four-cup tracking showed no clear accuracy advantage for novel tokens over ordinary text."
+        else:
+            title = "The paired intervals below show how novel tokens compared with ordinary text on four-cup tracking."
+        changes = sum(novel["sampled"]["donor_answer_changes"] for _, novel in cups)
+        details = (f"We evaluated each checkpoint on the same {cups[0][0]['n']:,} held-out puzzles. "
+                   f"Giving the novel-token models another puzzle's scratchpad changed {changes:,} answers.")
+        controls = [panels.get((f"cups-{arm}-17", "test-cups")) for arm in ("symbols", "pause", "old32")]
+        if all(controls):
+            symbol, pause, old = controls
+            details += (f" At seed {symbol['seed']}, novel tokens scored {pct(symbol['accuracy'])}%, "
+                        f"a repeated pause scored {pct(pause['accuracy'])}%, and an equally sized alphabet "
+                        f"of existing tokens scored {pct(old['accuracy'])}%.")
+            if symbol["verdict"] == "rules out material effect":
+                details += " The primary trace-swap interval rules out the preregistered five-point benefit for this seed."
+        findings.append((title, details))
+
+    for pair, novel, ordinary in matched:
+        if pair["stage"] == "test-cups":
+            continue
+        task = "GSM8K transfer before math training" if pair["stage"] == "transfer-gsm" else "GSM8K after math training"
+        low, high = pair["ci"]
+        verdict = "showed no clear difference"
+        if low > 0:
+            verdict = "favored novel tokens"
+        elif high < 0:
+            verdict = "favored ordinary text"
+        title = f"{task} {verdict} ({pct(novel['accuracy'])}% with novel tokens versus {pct(ordinary['accuracy'])}% with ordinary text)."
+        low, high = novel["ci"]
+        details = (f"Replacing each scratchpad with another problem's symbols changed "
+                   f"{novel['sampled']['donor_answer_changes']:,} numerical answers and yielded "
+                   f"{pct(novel['donor_accuracy'])}% accuracy. The same checkpoint scored "
+                   f"{pct(novel['conditions']['direct'])}% when answering directly. "
+                   f"Its own scratchpad changed accuracy by {100 * novel['delta']:+.2f} percentage points "
+                   f"relative to a donor scratchpad (paired 95% CI {pct(low)} to {pct(high)}).")
+        if pair["ci"][0] > 0 and low <= 0 <= high:
+            details += " The experiments leave the cause of the checkpoint's advantage unresolved."
+        if pair["stage"] == "transfer-gsm" and not any(p["stage"] == "test-gsm" for p, _, _ in matched):
+            details += " The comparison after training on GSM8K is pending."
+        findings.append((title, details))
+    return findings, scores
+
+
+BASELINE_COLUMNS = ["Evaluation", "Seed", "Problems", "Novel tokens %", "Ordinary text %", "Difference, pp [95% CI]"]
+
+
 def matched_example(examples):
     """Compare the first designated held-out puzzle across the core seed-17 checkpoints."""
     arms=["cups-symbols-17","cups-init-17","cups-text-17","cups-mixed-17","cups-pause-17","cups-old32-17",
@@ -199,7 +269,15 @@ def paper(data,figures):
             story.extend([Spacer(1,8),Image(img,width=w*ratio,height=h*ratio)])
     para("Can a diffusion language model invent useful reasoning tokens?","Title")
     para("Libor “Burny” Burian · "+datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d %B %Y"))
-    aim("Abstract","We test whether terminal-answer reinforcement gives initially unassigned discrete tokens a causal role in a masked diffusion model. The primary comparison holds the recipient question and answer randomness fixed and exchanges written traces between puzzles. "+escape(primary_finding(data["runs"])))
+    rows=[r for r in data["runs"] if not r["stage"].startswith("valid")]
+    findings, scores = baseline_overview(rows, data.get("comparisons", []))
+    headlines = " ".join(title for title, _ in findings)
+    transfer = next((r for r in rows if r["id"] == "cups-symbols-17" and r["stage"] == "transfer-gsm"), None)
+    direct_math = (f" On GSM8K, the frozen novel-token checkpoint scored {pct(transfer['conditions']['direct'])}% "
+                   "when it answered without a scratchpad.") if transfer else ""
+    aim("Abstract", "We trained a masked diffusion language model to write with a new alphabet using a reward for correct "
+        "final answers. To test whether its symbols helped, we exchanged scratchpads between problems while holding the "
+        "question and answer sampling draw fixed. " + escape(primary_finding(rows) + " " + headlines + direct_math))
     aim("Motivation and related work","Abstract-CoT introduced a learned discrete scratchpad with a demonstration warm-up. d1 demonstrated outcome-based reinforcement for diffusion models. Filler-token work motivates controlling extra computation. Our contribution is a within-checkpoint test of trace identity, a delayed-question test of state, and a comparison with voluntary symbol use. See references below.")
     aim("Method","A pinned Tiny-A2D model receives exchangeably initialized symbol rows and rank-eight attention adapters. It writes eight positions in four rounds under a weight-independent reveal order. A fresh reader receives the committed IDs. Four independent rollouts per question give a leave-one-out policy gradient from final-answer correctness.")
     para('The <link href="https://huggingface.co/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1/tree/c8d24a3f4adaeef46881b450e1bf7d1005203bd7" color="blue">Qwen3-0.6B masked-diffusion checkpoint</link> supplies the original vocabulary and denoiser. The added rows share the model\'s effective input/output tying. We train the rows together with adapters on the attention query and value projections. The prompt, committed scratchpad and ordinary answer occupy distinct fields.')
@@ -207,8 +285,18 @@ def paper(data,figures):
     story.append(PageBreak())
     aim("Evaluation","The solver tracks the four contents through named swaps. We partition by move program before rendering questions. The main effect is intact minus donor exact-answer accuracy. Uncertainty uses a donor-pair bootstrap. A five-percentage-point target, alternative difficulty levels and the assessment of warm starts were fixed before measurement.")
     para("We sample one final answer per condition and reuse the recipient's answer sampling draws. Evaluated swap pairs stay together across 10,000 bootstrap resamples. A 95% interval wholly above five percentage points supports a material effect. An upper bound below five rules out an effect of that size for the checkpoint and task. Otherwise the result is inconclusive.")
-    rows=[r for r in data["runs"] if not r["stage"].startswith("valid")]
     para("Results and claims","Heading2")
+    if scores:
+        for title, details in findings:
+            para("<b>" + escape(title) + "</b> " + escape(details))
+        para("Accuracy against the matched ordinary-text checkpoint", "Heading3")
+        tab = LongTable([BASELINE_COLUMNS, *scores.values()], repeatRows=1, colWidths=[90,30,47,73,73,123])
+        tab.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#dce8f1")),
+                                 ("FONTSIZE",(0,0),(-1,-1),8), ("ALIGN",(1,0),(-1,-1),"RIGHT")]))
+        story.append(tab)
+        para('Differences are novel-token minus ordinary-text accuracy in percentage points. The paired 95% intervals '
+             'resample the same problems for both checkpoints. <link href="https://github.com/BurnyCoder/novel-tokens-reasoning-diffusion-llm/blob/main/results/paired-comparisons.json" color="blue">Paired results</link>.', "SmallLab")
+        para("Accuracy with the original and exchanged scratchpads", "Heading3")
     if rows:
         content=[["Run / evaluation","n","Own %","Donor %","Effect pp","95% CI pp"]]
         for r in rows:
@@ -225,6 +313,8 @@ def paper(data,figures):
         if primary["id"] in data["signals"]:
             para(escape(signal_finding(data["signals"][primary["id"]])),"SmallLab")
     for c in data.get("comparisons",[]):
+        if (c["first"], c["second"], c["stage"]) in scores:
+            continue
         interval=c["ci"]
         para(escape(f"Secondary paired comparison, {c['first']} minus {c['second']} on {c['stage']}: "
                     f"{pct(c['difference'])} pp, 95% interval {pct(interval[0])} to {pct(interval[1])}."),"SmallLab")
@@ -252,7 +342,9 @@ def paper(data,figures):
         story.append(tab)
         para("This is the first puzzle in the fixed primary panel. The explorer includes additional successes, failures and the exact IDs passed to each reader.","SmallLab")
     aim("Discussion and limitations","A trace-swap effect can arise from encoding a final answer. The delayed question examines whether the same IDs support a newly specified continuation. A small or imprecise intervention effect leaves room for redundant computation. Seed-specific intervals describe uncertainty over puzzles, and public math data may have appeared upstream. A bottleneck-trained checkpoint supports conclusions about that interface.")
-    aim("Conclusion",escape(primary_finding(rows))+" A candidate interpretation of a particular symbol also requires a validation-derived rule to predict held-out counterfactual answers.")
+    aim("Conclusion", escape(headlines + direct_math if findings else primary_finding(rows))
+        + " The within-checkpoint interventions test whether the written symbols improve the reader's answers. "
+        "A proposed meaning for a symbol also has to predict held-out counterfactual answers.")
     aim("Appendix · Data and training","In cup training, the generator samples an ordered program from its assigned split, chooses an initial arrangement and queries a color. For the primary evaluation, each distinct program contributes one question, with balanced answer classes. The random-trace reader uses independent uniform tokens from the permitted alphabet. In the delayed interface, the writer sees the prefix. A new reader receives only the trace, final swap and query. The oracle applies the recipient's suffix to the donor's state.")
     para("The group advantage for rollout i is its reward minus the mean reward over its three siblings. Its score is the sum of the log probabilities of every committed scratchpad and answer token. Averaging the negative advantage times this score implements the loss. We use four questions per update, unit-temperature sampling and one on-policy replay. AdamW uses learning rates 0.0001 for the adapters and 0.0005 for the lexical rows, zero weight decay and a global gradient norm cap of one.")
     for path_budget in sorted(RESULTS.glob("budget-*.json")):
@@ -296,6 +388,17 @@ def report():
         if baseline:
             highlight=(f"Before RL the model answered {pct(baseline['accuracy'])}% correctly with its own symbols and "
                        f"{pct(baseline['donor_accuracy'])}% after the trace exchange. "+highlight)
+    findings, scores = baseline_overview(actual, data["comparisons"])
+    if findings:
+        lines = ["## Did novel tokens beat the baselines?", ""]
+        for title, details in findings:
+            lines.extend([f"**{title}** {details}", ""])
+        lines.extend(["| " + " | ".join(BASELINE_COLUMNS) + " |", "|---|---:|---:|---:|---:|---:|"])
+        lines.extend("| " + " | ".join(row) + " |" for row in scores.values())
+        lines.extend(["", "Differences are novel-token minus ordinary-text accuracy in percentage points, "
+                      "with paired 95% confidence intervals. [Paired comparisons](results/paired-comparisons.json) · "
+                      "[Scratchpad interventions and controls](reports/summary.md)"])
+        highlight = "\n".join(lines)
     text=re.sub(r"<!-- HIGHLIGHT -->.*?<!-- /HIGHLIGHT -->",lambda _:"<!-- HIGHLIGHT -->\n"+highlight+"\n<!-- /HIGHLIGHT -->",text,flags=re.S)
     section="<!-- RESULTS -->\n"+summary+"\n\n"+figure_md+"\n<!-- /RESULTS -->"
     write(ROOT/"README.md",re.sub(r"<!-- RESULTS -->.*?<!-- /RESULTS -->",lambda _:section,text,flags=re.S))
