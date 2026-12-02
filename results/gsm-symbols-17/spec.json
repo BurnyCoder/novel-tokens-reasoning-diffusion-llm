@@ -1,0 +1,10 @@
+{
+  "run": "gsm-symbols-17",
+  "arm": "symbols",
+  "task": "gsm",
+  "seed": 17,
+  "initial": "cups-symbols-17",
+  "delayed": false,
+  "warm": null,
+  "updates": 1024
+}
