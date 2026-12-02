@@ -3,7 +3,20 @@
 We train a masked diffusion language model to write a scratchpad using newly added symbols, rewarding only correct final answers. The primary task asks which cup holds a colored ball after a sequence of swaps. We compare novel symbols with ordinary text and test whether giving the same model another puzzle's scratchpad changes its answer.
 
 <!-- HIGHLIGHT -->
-On 4,096 held-out programs, the first trained checkpoint answered 25.00% correctly with its own trace and 25.00% after a donor swap. The difference was 0.00 percentage points (paired 95% interval 0.00 to 0.00). Its upper bound is below the registered five-point target.
+## Did novel tokens beat the baselines?
+
+**Four-cup tracking showed no clear accuracy advantage for novel tokens over ordinary text.** Across 3 training seeds on the same 4,096 held-out puzzles, giving the novel-token model another puzzle's scratchpad changed 0 answers. At seed 17, novel tokens, a repeated pause, and an equally sized alphabet of existing tokens all scored 25.00%. The primary trace-swap interval rules out the preregistered five-point benefit for this seed.
+
+**GSM8K transfer before math training favored novel tokens (6.82% for the novel-token checkpoint, 3.79% for ordinary text).** Replacing each scratchpad with another problem's symbols changed 268 numerical answers and yielded 6.44% accuracy. The same checkpoint scored 8.34% when answering directly. Its own scratchpad changed accuracy by +0.38 percentage points relative to a donor scratchpad (paired 95% CI -0.23 to 1.06). The experiments leave the cause of the checkpoint's advantage unresolved. The comparison after training on GSM8K is pending.
+
+| Evaluation | Seed | Problems | Novel tokens % | Ordinary text % | Difference, pp [95% CI] |
+|---|---:|---:|---:|---:|---:|
+| Four cups | 17 | 4,096 | 25.00 | 23.97 | +1.03 [-0.95, +3.03] |
+| Four cups | 29 | 4,096 | 25.05 | 25.15 | -0.10 [-2.15, +2.03] |
+| Four cups | 43 | 4,096 | 25.00 | 25.17 | -0.17 [-1.88, +1.54] |
+| GSM8K, frozen | 17 | 1,319 | 6.82 | 3.79 | +3.03 [+1.59, +4.55] |
+
+Differences are novel-token minus ordinary-text accuracy in percentage points, with paired 95% confidence intervals. [Paired comparisons](results/paired-comparisons.json) · [Scratchpad interventions and controls](reports/summary.md)
 <!-- /HIGHLIGHT -->
 
 [Interactive results explorer](https://burnycoder.github.io/novel-tokens-reasoning-diffusion-llm/) · [Paper](reports/paper.pdf) · [Checkpoint collection](https://huggingface.co/collections/BurnyCoder/novel-tokens-reasoning-diffusion-llm-6b0e351201cd3f7e9c5f7cac) · [Preregistration](reports/preregistration.md) · [Run matrix](reports/planned-runs.md) · [Literature review](reports/literature-review.md) · [State of the art](reports/state-of-the-art-review.md)

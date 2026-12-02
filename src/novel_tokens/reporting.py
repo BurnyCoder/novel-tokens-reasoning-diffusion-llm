@@ -142,14 +142,18 @@ def baseline_overview(rows, comparisons):
         else:
             title = "The paired intervals below show how novel tokens compared with ordinary text on four-cup tracking."
         changes = sum(novel["sampled"]["donor_answer_changes"] for _, novel in cups)
-        details = (f"We evaluated each checkpoint on the same {cups[0][0]['n']:,} held-out puzzles. "
-                   f"Giving the novel-token models another puzzle's scratchpad changed {changes:,} answers.")
+        seed_label = "seed" if len(cups) == 1 else "seeds"
+        details = (f"Across {len(cups)} training {seed_label} on the same {cups[0][0]['n']:,} held-out puzzles, "
+                   f"giving the novel-token model another puzzle's scratchpad changed {changes:,} answers.")
         controls = [panels.get((f"cups-{arm}-17", "test-cups")) for arm in ("symbols", "pause", "old32")]
         if all(controls):
             symbol, pause, old = controls
-            details += (f" At seed {symbol['seed']}, novel tokens scored {pct(symbol['accuracy'])}%, "
-                        f"a repeated pause scored {pct(pause['accuracy'])}%, and an equally sized alphabet "
-                        f"of existing tokens scored {pct(old['accuracy'])}%.")
+            if symbol["accuracy"] == pause["accuracy"] == old["accuracy"]:
+                details += (f" At seed {symbol['seed']}, novel tokens, a repeated pause, and an equally sized "
+                            f"alphabet of existing tokens all scored {pct(symbol['accuracy'])}%.")
+            else:
+                details += (f" At seed {symbol['seed']}, novel tokens scored {pct(symbol['accuracy'])}%, "
+                            f"a repeated pause {pct(pause['accuracy'])}%, and existing tokens {pct(old['accuracy'])}%.")
             if symbol["verdict"] == "rules out material effect":
                 details += " The primary trace-swap interval rules out the preregistered five-point benefit for this seed."
         findings.append((title, details))
@@ -164,7 +168,7 @@ def baseline_overview(rows, comparisons):
             verdict = "favored novel tokens"
         elif high < 0:
             verdict = "favored ordinary text"
-        title = f"{task} {verdict} ({pct(novel['accuracy'])}% with novel tokens versus {pct(ordinary['accuracy'])}% with ordinary text)."
+        title = f"{task} {verdict} ({pct(novel['accuracy'])}% for the novel-token checkpoint, {pct(ordinary['accuracy'])}% for ordinary text)."
         low, high = novel["ci"]
         details = (f"Replacing each scratchpad with another problem's symbols changed "
                    f"{novel['sampled']['donor_answer_changes']:,} numerical answers and yielded "
