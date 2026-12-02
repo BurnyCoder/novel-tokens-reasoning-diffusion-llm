@@ -13,6 +13,7 @@ from pathlib import Path
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
 from peft import LoraConfig, get_peft_model
 from safetensors.torch import load_file, save_file
 from huggingface_hub import snapshot_download
@@ -54,6 +55,7 @@ class Policy(nn.Module):
         super().__init__()
         self.seed=seed
         self.arm=arm
+        self.forward_rows=None
         self.device=torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         torch.manual_seed(seed)
         dtype=torch.bfloat16 if self.device.type=="cuda" else torch.float32
@@ -135,7 +137,25 @@ class Policy(nn.Module):
         return torch.tensor(options[mode],device=self.device)
 
     def logits(self,canvas,positions,mode):
-        """Return normalized-policy inputs on the exact allowed support."""
+        """Split physical forwards while keeping the same logical rows, positions and action space."""
+        width=self.forward_rows
+        if width is None or canvas.ids.shape[0]<=width:
+            return self._project(canvas,positions,mode)
+        parts=[]
+        for start in range(0,canvas.ids.shape[0],width):
+            rows=slice(start,start+width)
+            part=Canvas(canvas.ids[rows],canvas.visible[rows])
+            if torch.is_grad_enabled():
+                # Integer inputs carry no gradient. Non-reentrant checkpointing still trains the model.
+                # Each chunk recomputes its own activations during backward. See PyTorch checkpoint docs.
+                values=checkpoint(self._project,part,positions[rows],mode,use_reentrant=False)
+            else:
+                values=self._project(part,positions[rows],mode)
+            parts.append(values)
+        return torch.cat(parts,dim=0)
+
+    def _project(self,canvas,positions,mode):
+        """Return logits over the chosen vocabulary for one independent set of model inputs."""
         hidden=self.hidden(canvas,positions)
         ids=self.support(mode)
         if mode in ("mixed","text"):
